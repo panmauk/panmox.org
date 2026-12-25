@@ -359,7 +359,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
         <text x="665" y="138" text-anchor="middle">open with box key</text>
         <text x="665" y="156" text-anchor="middle">check chain</text>
         <path class="ln" d="M180 100 L290 70" marker-end="url(#ar)"/>
-        <text class="s" x="200" y="72">1 &middot; store first</text>
+        <text class="s" x="200" y="72">1 &middot; store</text>
         <path class="ln" d="M470 70 L580 100" marker-end="url(#ar)"/>
         <text class="s" x="490" y="66">2 &middot; watch push (10-min TTL)</text>
         <path class="ln dash c" d="M180 150 L580 150" marker-end="url(#arc)"/>
@@ -376,7 +376,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li>Values are replicated to the closest nodes, and each node has a storage budget.</li>
       <li>Connections between live peers use a <strong>Noise-XK-style</strong> handshake: X25519 + Ed25519 + AES-256-GCM, with forward secrecy.</li>
       <li>Computers behind home routers are reached through a <strong>rendezvous relay</strong> that forwards only encrypted bytes.</li>
-      <li>When both people are online, a message is also delivered directly. It is always stored to the network first, so nothing is lost if the app is closed.</li>
+      <li>When both people are online, a message is also handed over directly, straight away. It is stored on the network too, so someone who is offline can still get it.</li>
       <li>New messages arrive push-style, through short-lived <strong>watch registrations</strong> (10-minute TTL), with periodic reconciliation.</li>
     </ul>
 
@@ -436,7 +436,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <h3 id="relay-moderation">Moderation</h3>
     <ul class="facts">
       <li><strong>Reports:</strong> a report may include up to the last 10 messages of that conversation, decrypted on the reporter&rsquo;s own computer and sent only if the reporter chooses.</li>
-      <li><strong>Automatic bans:</strong> three distinct reporters within 30 days ban an account automatically. Reporter accounts must be at least 72 hours old, and at most 5 different accounts per reporter count in 30 days.</li>
+      <li><strong>Automatic bans:</strong> three distinct reporters within 30 days ban an account automatically. Reporter accounts must be at least 72 hours old. Reports from someone who has reported more than 5 different accounts in 30 days don&rsquo;t count.</li>
       <li><strong>Strikes:</strong> a reporter whose reports led to bans that were later overturned gets a strike. At 2 strikes their reports no longer count.</li>
       <li><strong>Ban list:</strong> bans are published as an operator-signed ban list on the network, and the person banned is shown a statement of reasons.</li>
       <li><strong>Workspace reports</strong> go, sealed, to the workspace owner only. They are limited to 3 a day, and 1 per person a day.</li>
@@ -515,7 +515,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
         <tr><td>Messages a report may include</td><td class="v">10</td></tr>
         <tr><td>Distinct reporters for an automatic ban</td><td class="v">3 in 30 days</td></tr>
         <tr><td>Minimum reporter account age</td><td class="v">72 h</td></tr>
-        <tr><td>Accounts one reporter can count against</td><td class="v">5 per 30 days</td></tr>
+        <tr><td>Accounts a person can report before their reports stop counting</td><td class="v">5 in 30 days</td></tr>
         <tr><td>Strikes before reports stop counting</td><td class="v">2</td></tr>
         <tr><td>Workspace reports</td><td class="v">3 a day &middot; 1 per person</td></tr>
       </tbody>
@@ -665,7 +665,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <ul class="facts">
       <li>The model is <strong>Qwen2.5-0.5B-Instruct</strong>, quantised to GGUF <strong>Q2_K</strong> (about 415 MB), and loaded from a local file. A smaller SmolLM-135M model is used if it is present instead.</li>
       <li>For every answer the window starts <code>llama-simple-chat-headless.exe</code> with a <strong>512-token</strong> context, at most <strong>80</strong> new tokens and temperature <strong>0.8</strong>, under a fixed system prompt. When you reopen a saved chat, your last messages in it are passed along as short context.</li>
-      <li>Chats are saved as plain <code>.txt</code> files in a <code>chats</code> folder next to the program on Windows, and in <code>~/.local/share/neuralxp/chats</code> on Linux.</li>
+      <li>Chats are saved as plain <code>.txt</code> files in a <code>chats</code> folder next to the program on Windows, and in <code>~/.local/share/neuralxp/chats</code> on Linux. On Windows Vista or newer, or without administrator rights, Windows may not let the app write next to the program: chats can then end up in another folder or not be saved, unless NeuralXP is installed in a folder you can write to.</li>
       <li>The Windows XP program contains no networking code. The Linux Lite edition downloads the model once. Prompts stay on the machine.</li>
     </ul>
 
