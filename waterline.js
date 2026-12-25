@@ -80,7 +80,7 @@
 
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  var FX_KEY = 'pmx-fx';
+  var FX_KEY = 'pmx-fx-2';
 
   function fxEnabled() {
     try { return localStorage.getItem(FX_KEY) === 'on'; } catch (e) { return false; }
@@ -157,6 +157,8 @@
 
     btn.addEventListener('click', function () {
       var turningOn = toggleBtn.dataset.on !== 'true';
+      // The effect needs a library from an outside service, so ask before the first request.
+      if (turningOn && !window.confirm('The water effect loads a graphics library from jsDelivr, an outside service. It will see your IP address. Switch it on?')) return;
       try {
         if (turningOn) {
           localStorage.setItem(FX_KEY, 'on');

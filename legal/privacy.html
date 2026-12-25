@@ -57,7 +57,8 @@
 <p><strong>Visitor statistics.</strong> This website uses Cloudflare Web Analytics to count visits. Your browser loads a script from Cloudflare and sends it the page address, the page you came from and loading times. Cloudflare also sees your IP address. Cloudflare says it keeps the full visit data for 7 days and a reduced sample for longer. We can see statistics for the past six months. Legal basis: our legitimate interest in knowing how many people visit. You can object at any time (section 10), or block the script in your browser. The website works without it.</p>
 <p><strong>Fonts</strong> come from our own website.</p>
 <p><strong>Videos</strong> load from YouTube (Google) only after you click play. Google then receives your IP address and may store data in your browser. Until you click, nothing is sent to YouTube. Legal basis: your consent, given by clicking.</p>
-<p><strong>Cookies and browser storage.</strong> We set no advertising or tracking cookies. Cloudflare may set a short-lived security cookie to tell people from bots. If you switch on the water effect, your browser remembers that choice. You can clear it in your browser settings.</p>
+<p><strong>Cookies and browser storage.</strong> We set no advertising or tracking cookies. Cloudflare may set a short-lived security cookie to tell people from bots. If you switch on the water effect, your browser remembers that choice until you switch it off or clear it in your browser settings.</p>
+<p><strong>Water effect.</strong> It is off unless you switch it on. While it is on, your browser loads a graphics library from jsDelivr, a public file-delivery network, which then receives your IP address. Until you switch it on, nothing is sent to jsDelivr. Legal basis: your consent, given by switching it on. Switching it off withdraws it.</p>
 <p><strong>Downloads.</strong> Our installers are hosted on GitHub (Microsoft). When you download one, GitHub receives your IP address and handles it under its own privacy statement. Legal basis: our legitimate interest in giving you the file you asked for.</p>
 <h2>4. Your AltNet account</h2>
 <p>You need an account to request a <code>.alt</code> name, to use “Report a site” in Studio, or to use Relay. You don’t need one to browse <code>.alt</code> sites, run a node or report by email.</p>
@@ -83,7 +84,7 @@
   <li><strong>An older copy.</strong> We made a copy of the account data on 30 September 2026, before a server update. It may contain accounts deleted since. We will delete it when we no longer need it for recovery.</li>
 </ul>
 <h2>5. Publishing on AltNet and running a node</h2>
-<p><strong>If you publish a site,</strong> you make it public. Its files are cut into pieces and stored on other people’s computers, including computers we run. The pieces are not encrypted. Your <code>.alt</code> name and the record that points to your site are also public. Don’t publish personal data about yourself or others that you want to keep private.</p>
+<p><strong>If you publish a site,</strong> you make it public. Its files are cut into pieces and stored on other people’s computers, which can be anywhere in the world, including outside the EU, and on computers we run. The pieces are not encrypted. Your <code>.alt</code> name and the record that points to your site are also public. Don’t publish personal data about yourself or others that you want to keep private.</p>
 <p><strong>We can’t recall everything.</strong> If you take a site down, or we revoke it, its name is no longer renewed and expires within about 7 days, unless it is published again. We also send a signed delete order. Computers running AltNet Studio follow it if they are online. Computers running AltNet Relay don’t follow these orders yet and may keep pieces. Computers that were offline, and people who made copies, may keep them too.</p>
 <p><strong>If you run a node,</strong> your computer stores and passes on pieces of other people’s sites, and records and encrypted pieces for Relay. The app doesn’t show you which site a piece belongs to. By default it uses up to 1 GiB of disk space. Other computers on the network see your IP address and when you are online.</p>
 <p><strong>Browsing <code>.alt</code> sites.</strong> Your own computer fetches the pieces. The computers that supply them can see your IP address and which pieces you asked for.</p>
@@ -107,8 +108,10 @@
 <tr><td>Google</td><td>YouTube, after you click play</td><td>Worldwide</td></tr>
 <tr><td>GitHub (Microsoft)</td><td>Downloads and source code</td><td>Worldwide</td></tr>
 <tr><td>Groq, DuckDuckGo, Microsoft Bing</td><td>LostEngine searches</td><td>Worldwide</td></tr>
+<tr><td>jsDelivr</td><td>Water effect, while you have it switched on</td><td>Worldwide</td></tr>
+<tr><td>Other AltNet users’ computers</td><td>Pieces of public sites, network records and your IP address</td><td>Anywhere in the world</td></tr>
 </tbody></table></div>
-<p>Oracle, Zoho and Cloudflare process data for us under data-processing agreements. Where they move data outside the EU, it is protected by an adequacy decision, such as the EU–US Data Privacy Framework for certified companies, or by the EU’s standard contractual clauses. Write to us if you want a copy. For LostEngine, Groq’s data-processing terms include the EU’s standard contractual clauses. DuckDuckGo and Bing get only search words from our server, not your IP address. Google and GitHub handle data under their own privacy policies.</p>
+<p>Oracle, Zoho and Cloudflare process data for us under data-processing agreements. Where they move data outside the EU, it is protected by an adequacy decision, such as the EU–US Data Privacy Framework for certified companies, or by the EU’s standard contractual clauses. Write to us if you want a copy. For LostEngine, Groq’s data-processing terms include the EU’s standard contractual clauses. DuckDuckGo and Bing get only search words from our server, not your IP address. Google, GitHub and jsDelivr handle data under their own privacy policies.</p>
 <p>We also give data to courts, police and other authorities when the law requires it, and to authorities when we report a serious crime.</p>
 <h2>9. Automatic decisions</h2>
 <ul>
@@ -136,6 +139,6 @@
 (function(){var c=document.getElementById('stars');for(var i=0;i<60;i++){var s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.width=s.style.height=(Math.random()*2+.4)+'px';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(Math.random()*3+2.5)+'s';c.appendChild(s);}})();
 (function(){var dot=document.getElementById('cDot'),ring=document.getElementById('cRing');if(!dot||!ring)return;var x=0,y=0,rx=0,ry=0;window.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;dot.style.left=x+'px';dot.style.top=y+'px';});function tick(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);}requestAnimationFrame(tick);document.querySelectorAll('a, button').forEach(function(el){el.addEventListener('mouseenter',function(){dot.classList.add('hover');ring.classList.add('hover');});el.addEventListener('mouseleave',function(){dot.classList.remove('hover');ring.classList.remove('hover');});});})();
 </script>
-<script src="../waterline.js?v=2"></script>
+<script src="../waterline.js?v=3"></script>
 </body>
 </html>
