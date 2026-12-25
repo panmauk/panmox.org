@@ -325,7 +325,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li>Each user has an <strong>Ed25519</strong> key pair, made on their own computer.</li>
       <li>Their ID (&ldquo;username&rdquo;) is the 64-character hex <strong>SHA-256</strong> of the public key.</li>
       <li>This identity is separate from the computer&rsquo;s network node key, so it isn&rsquo;t the node&rsquo;s address on the network. Computers that store message records can see the sender&rsquo;s and recipient&rsquo;s IDs.</li>
-      <li>An <strong>X25519 &ldquo;box&rdquo; key</strong> for receiving is published in a signed profile record. The record is findable only by someone who already knows the ID; the network can&rsquo;t be browsed or searched.</li>
+      <li>An <strong>X25519 &ldquo;box&rdquo; key</strong> for receiving is published in a signed profile record. The record is looked up by ID, which an @name also leads to, and it contains the @name if there is one. The network can&rsquo;t be browsed or searched.</li>
     </ul>
 
     <!-- ─────────── Messages ─────────── -->
@@ -333,7 +333,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <ul class="facts">
       <li>Each message is sealed to the recipient with an <strong>ephemeral X25519</strong> key exchange and <strong>AES-256-GCM</strong>.</li>
       <li>It is signed with <strong>Ed25519</strong> and kept in a per-conversation chain: hash-linked, sequence-numbered per direction.</li>
-      <li>Storage addresses are derived by hashing the two IDs (domain-separated), so nothing about a user can be found without their ID.</li>
+      <li>Storage addresses are derived by hashing the two IDs (domain-separated), so the addresses can&rsquo;t be worked out without the IDs.</li>
       <li>First contact goes through a <strong>&ldquo;doorbell&rdquo; address</strong>. The recipient&rsquo;s app shows at most the first 3 messages until accepted; this is enforced by the receiver.</li>
       <li>Text is limited to <strong>16 KiB</strong> per message. Data is stored in <strong>64 KiB</strong> pieces, sealed before splitting.</li>
     </ul>
@@ -417,7 +417,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
         <text class="s" x="90" y="130" text-anchor="middle">WebRTC</text>
         <rect class="box hl" x="590" y="80" width="160" height="70" rx="8"/>
         <text class="t" x="670" y="110" text-anchor="middle">Callee</text>
-        <text class="s" x="670" y="130" text-anchor="middle">accepted contacts only</text>
+        <text class="s" x="670" y="130" text-anchor="middle">contacts and members only</text>
         <path class="ln" d="M170 92 L590 92" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
         <text x="380" y="84" text-anchor="middle">offer / answer as sealed, signed messages &middot; one round trip</text>
         <path class="ln m" d="M170 132 L590 132" marker-start="url(#arm)" marker-end="url(#arm)"/>
@@ -533,6 +533,8 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <dd>An account is in use on one computer at a time (signing in on another moves it there). There is no simultaneous multi-device use yet.</dd>
       <dt>The locked copy relies on the password</dt>
       <dd>Someone who steals a copy has to guess the password, which PBKDF2 makes slow but not impossible for a weak one. The account server receives the password at sign-in and doesn&rsquo;t store it, so this lock also relies on that server being honest and secure.</dd>
+      <dt>No calls on Linux yet</dt>
+      <dd>Voice and video calls work only in the Windows version. The Linux version uses the system&rsquo;s own web component (WebKitGTK), which doesn&rsquo;t give the app the calling technology it needs.</dd>
       <dt>No phone apps yet</dt>
       <dd>AltNet Relay runs on Windows and Linux. A Mac version is planned.</dd>
       <dt>Unsigned installers</dt>
@@ -715,18 +717,18 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <div class="prod-meta"><span>v1.0.1</span><span>C# &middot; .NET 10</span><span>Windows: WinForms &middot; Linux: Avalonia</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/OverByte" rel="noopener">Source</a></div>
     <h3 id="overbyte-padding">Padding that many formats skip</h3>
     <ul class="facts">
-      <li>The original bytes are left intact. The padding goes where many formats&rsquo; readers skip it, chosen by file extension:</li>
+      <li>The original content is left intact; in ZIP-based files, only the stored position of the file list is updated. The padding goes where many formats&rsquo; readers skip it, chosen by file extension:</li>
       <li><strong>PNG:</strong> private <code>paDd</code> chunks (16 MiB each, with correct CRCs) before <code>IEND</code>, up to 2.5 GB; anything beyond that as zeros after <code>IEND</code>.</li>
       <li><strong>JPEG:</strong> comment (<code>COM</code>) segments of spaces before <code>EOI</code>, up to 2.5 GB; then zeros after <code>EOI</code>.</li>
       <li><strong>MP4 / MOV and relatives:</strong> an appended <code>free</code> box, which ISO/IEC 14496-12 parsers skip by definition.</li>
-      <li><strong>ZIP-based files</strong> (ZIP, DOCX, XLSX, PPTX, ODF, JAR, APK, EPUB, &hellip;): padding goes before the end-of-central-directory record, which is moved to the very end where readers look for it.</li>
+      <li><strong>ZIP-based files</strong> (ZIP, DOCX, XLSX, PPTX, ODF, JAR, APK, EPUB, &hellip;): padding goes before the central directory (the file list), which moves to the very end together with its end record, where readers look for it.</li>
       <li><strong>PDF:</strong> an incremental update: the padding is a stream object, followed by a new xref and trailer that point back to the original.</li>
       <li><strong>Everything else:</strong> zeros appended to the end (works for WAV, BMP, GIF, FLAC, ISO, EXE and others).</li>
       <li><strong>Folders:</strong> either zipped and padded as one file, or every file padded to a per-file target size.</li>
     </ul>
     <dl class="limits">
       <dt>No undo button</dt>
-      <dd>The app has no &ldquo;restore&rdquo; function. Because the original data is untouched, many files still open normally, but removing the padding is up to you.</dd>
+      <dd>The app has no &ldquo;restore&rdquo; function. Because the original content is untouched, many files still open normally, but removing the padding is up to you.</dd>
     </dl>
 
   </section>
