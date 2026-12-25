@@ -447,7 +447,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <ul class="facts">
       <li><strong>The account:</strong> email and password, held by the AltNet account service, shared with AltNet Studio.</li>
       <li><strong>Sessions:</strong> the app stores a session token and a key made from the password, which locks the copy. That key stays on the computer even if the copy is turned off. The password itself is never stored.</li>
-      <li><strong>Conversations, contacts and keys</strong> live on the user&rsquo;s computer. Apart from messages someone chooses to attach to a report, the only copy that leaves it is the locked copy below. PANMOX doesn&rsquo;t store the password that opens it.</li>
+      <li><strong>Conversations, contacts and keys</strong> live on the user&rsquo;s computer. Messages also leave it in sealed form: they are stored on the network, on other people&rsquo;s computers and ours. Apart from that, and from messages someone chooses to attach to a report, the only copy that leaves it is the locked copy below. PANMOX doesn&rsquo;t store the password that opens it.</li>
       <li><strong>Notifications</strong> never contain message text.</li>
       <li><strong>Deleting an account</strong> needs an emailed code, the password, the account&rsquo;s name and a final confirmation. Each step is checked on the server. It removes the account and the server&rsquo;s record, erases the local data folder, and keeps the @name reserved forever.</li>
       <li><strong>Signing in on another computer:</strong> the app keeps a locked copy of the account on the Relay server: identity keys, contacts and conversations. It is sealed on the user&rsquo;s computer with <strong>AES-256-GCM</strong> under a key from <strong>PBKDF2-SHA256</strong> (600,000 rounds, random salt), refreshed automatically after changes, and at most 8 MB. Signing in elsewhere downloads and unlocks it with the password. One computer at a time: each install has a random device ID, signing in claims the account, and the previous computer signs itself out. Before sending, the new computer catches up each conversation&rsquo;s outgoing chain from the network. Users can turn the copy off (it is deleted), or start fresh with new keys and the same @name.</li>
@@ -590,7 +590,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <section class="p" id="studio">
     <h2 class="prod">AltNet <em>Studio</em></h2>
     <p class="prod-sum">The desktop app that runs an AltNet node, makes <code>.alt</code> addresses open in your browser, and lets people with an approved name publish sites. Plain-words version: the <a href="studio.html">Studio page</a>.</p>
-    <div class="prod-meta"><span>v1.0</span><span>Go 1.23 &middot; Wails v2 &middot; vanilla JS</span><span>Windows &middot; Linux</span><span>GPL-3.0</span><a href="https://github.com/panmauk/AltNet-Studio" rel="noopener">Source</a></div>
+    <div class="prod-meta"><span>v1.0.1</span><span>Go 1.23 &middot; Wails v2 &middot; vanilla JS</span><span>Windows &middot; Linux</span><span>GPL-3.0</span><a href="https://github.com/panmauk/AltNet-Studio" rel="noopener">Source</a></div>
     <h3 id="studio-arch">How it is put together</h3>
     <ul class="facts">
       <li>One codebase for Windows and Linux. Operating-system-specific parts live in build-tagged files (for example <code>nrpt_windows.go</code> and <code>nrpt_linux.go</code>); Go compiles only the ones for the target system.</li>
@@ -629,7 +629,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <dt>Chrome and Firefox on Linux</dt>
       <dd>They keep their own certificate stores, so they don&rsquo;t trust the AltNet CA yet. WebKit-based browsers do.</dd>
       <dt>No automatic updates</dt>
-      <dd>Version 1.0 doesn&rsquo;t update itself; new versions are published on panmox.org.</dd>
+      <dd>Version 1.0.1 doesn&rsquo;t update itself; new versions are published on panmox.org.</dd>
     </dl>
 
   </section>
@@ -640,8 +640,8 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <div class="prod-meta"><span>C# &middot; .NET 8 (Windows), .NET 10 (Linux)</span><span>Windows: WPF &middot; Linux: Avalonia 11</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/LinuxSimplify" rel="noopener">Source</a></div>
     <ul class="facts">
       <li>Supports Ubuntu, Lubuntu, Linux Mint, Fedora, Pop!_OS, Zorin OS, Arch Linux, EndeavourOS, Debian and Trisquel.</li>
-      <li>Finds the latest ISO by reading each project&rsquo;s official release directory or mirror (for example <code>releases.ubuntu.com</code>, the kernel.org Linux Mint mirror, <code>dl.fedoraproject.org</code>), so links don&rsquo;t go stale.</li>
-      <li>Each distribution has minimum and recommended RAM and disk figures; the scanned hardware gives every distribution a fit score, and the list is sorted by it. Distributions that don&rsquo;t fit are left out, and recommended ones come first. The Linux versions LinuxSimplify downloads are for 64-bit Intel and AMD PCs. On an ARM computer you can make a USB stick for such a PC, but not for the ARM computer itself.</li>
+      <li>Finds a current ISO from each project&rsquo;s release directory, a mirror or, for Pop!_OS, its build API (for example <code>releases.ubuntu.com</code>, the kernel.org Linux Mint mirror, <code>dl.fedoraproject.org</code>). If that fails, it uses a link built into the app, which can be older.</li>
+      <li>Each distribution has a minimum and a recommended RAM figure and a minimum disk figure; the scanned hardware gives every distribution a fit score, and the list is sorted by it. Distributions that don&rsquo;t fit are left out, and recommended ones come first. The Linux versions LinuxSimplify downloads are for 64-bit Intel and AMD PCs. On an ARM computer you can make a USB stick for such a PC, but not for the ARM computer itself.</li>
       <li>Downloads are checked against SHA-256 or SHA-512 checksums where the project publishes them, and the ISO is deleted after flashing.</li>
       <li><strong>Windows:</strong> reads the hardware through WMI (<code>Win32_Processor</code>, <code>Win32_PhysicalMemory</code>, <code>Win32_VideoController</code>, <code>Win32_DiskDrive</code>), clears the stick with <code>diskpart clean</code>, locks and dismounts its volumes, and writes the image raw to <code>\\.\PhysicalDriveN</code>. Needs administrator rights.</li>
       <li><strong>Linux:</strong> lists drives with <code>lsblk</code>, unmounts the stick&rsquo;s partitions, writes with <code>dd bs=4M conv=fsync</code>, then <code>sync</code> and <code>blockdev --rereadpt</code>, elevating through <code>pkexec</code>.</li>
