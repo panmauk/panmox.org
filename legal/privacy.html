@@ -64,8 +64,8 @@
 <div class="table-scroll"><table><thead><tr><th>Data</th><th>Why</th><th>Legal basis</th><th>How long</th></tr></thead><tbody>
 <tr><td>Email address, password (stored only as a bcrypt hash), whether the email is verified, creation date</td><td>To create your account, sign you in and contact you about it</td><td>Contract, Art. 6(1)(b)</td><td>Until you delete the account</td></tr>
 <tr><td>Email verification code</td><td>To check that the address is yours</td><td>Contract</td><td>Until you use it or delete the account</td></tr>
-<tr><td>Password-reset code</td><td>To let you set a new password</td><td>Contract</td><td>Valid for 15 minutes</td></tr>
-<tr><td>Sign-in sessions</td><td>To keep you signed in</td><td>Contract</td><td>30 days after you sign in, or until you delete the account</td></tr>
+<tr><td>Password-reset code</td><td>To let you set a new password</td><td>Contract</td><td>It works for 15 minutes. We delete it when you use it or delete the account</td></tr>
+<tr><td>Sign-in sessions</td><td>To keep you signed in</td><td>Contract</td><td>30 days after you sign in, or until you reset your password or delete the account. Signing out removes the session from your computer, not from our server</td></tr>
 <tr><td><code>.alt</code> name requests: name, description, address of the content, status and dates</td><td>To review and register names</td><td>Contract</td><td>Until you delete the account or take the site down</td></tr>
 <tr><td>Name registry: each registered name with its owner’s email address</td><td>To know whose name it is</td><td>Contract</td><td>While the name is registered. <strong>Deleting your account doesn’t remove this</strong></td></tr>
 <tr><td>Reports: the name, your reason and your email address</td><td>To handle reports about illegal content, and appeals</td><td>Legitimate interest in a safe network; legal obligation where a law requires it</td><td>See section 7</td></tr>
@@ -84,7 +84,7 @@
 </ul>
 <h2>5. Publishing on AltNet and running a node</h2>
 <p><strong>If you publish a site,</strong> you make it public. Its files are cut into pieces and stored on other people’s computers, including computers we run. The pieces are not encrypted. Your <code>.alt</code> name and the record that points to your site are also public. Don’t publish personal data about yourself or others that you want to keep private.</p>
-<p><strong>We can’t recall everything.</strong> If you take a site down, or we revoke it, its name is no longer renewed and expires within about 7 days. We also send a signed delete order. Computers running AltNet Studio follow it if they are online. Computers running AltNet Relay don’t follow these orders yet and may keep pieces. Computers that were offline, and people who made copies, may keep them too.</p>
+<p><strong>We can’t recall everything.</strong> If you take a site down, or we revoke it, its name is no longer renewed and expires within about 7 days, unless it is published again. We also send a signed delete order. Computers running AltNet Studio follow it if they are online. Computers running AltNet Relay don’t follow these orders yet and may keep pieces. Computers that were offline, and people who made copies, may keep them too.</p>
 <p><strong>If you run a node,</strong> your computer stores and passes on pieces of other people’s sites, and records and encrypted pieces for Relay. The app doesn’t show you which site a piece belongs to. By default it uses up to 1 GiB of disk space. Other computers on the network see your IP address and when you are online.</p>
 <p><strong>Browsing <code>.alt</code> sites.</strong> Your own computer fetches the pieces. The computers that supply them can see your IP address and which pieces you asked for.</p>
 <p><strong>Our own network computers</strong> help others connect and also store pieces. They see the IP addresses of computers that connect to them. Legal basis: our legitimate interest in running and protecting the network.</p>
@@ -93,9 +93,9 @@
 <ul>
   <li><strong>Windows components.</strong> Studio and Relay show their windows with Microsoft Edge WebView2, which collects diagnostic data for Microsoft. You can control the optional part in the Windows privacy settings, under <em>Diagnostics &amp; feedback</em>. Windows may also send Microsoft a crash report when an app fails. We receive none of this data.</li>
   <li><strong>NeuralXP</strong> runs on your computer. Your prompts are not sent to us. The Lite edition downloads its AI model from Hugging Face on first start, and Hugging Face then receives your IP address.</li>
-  <li><strong>LinuxSimplify</strong> contacts Google or Apple to test your internet connection, and downloads Linux from each project’s own servers. They receive your IP address. We don’t.</li>
+  <li><strong>LinuxSimplify</strong> contacts Google or Apple to test your internet connection, and downloads Linux from the projects’ servers or public mirrors. They receive your IP address. We don’t.</li>
   <li><strong>OverByte</strong> works on your computer and sends us nothing.</li>
-  <li><strong>LostEngine</strong> is a joke website that makes up wrong answers with AI. It sends your search words through Cloudflare to Groq, which writes the answer, and to DuckDuckGo and Bing for links, videos and pictures. Your browser may load the pictures directly from other websites, which then receive your IP address. Our code doesn’t store your searches. Don’t type personal data. Legal basis: our legitimate interest in answering the search you asked for.</li>
+  <li><strong>LostEngine</strong> is a joke website that makes up wrong answers with AI. It sends your search words through Cloudflare to Groq, which writes the answer. To find videos and pictures, it sends DuckDuckGo and Bing search words that can be yours, a related word or a random one. Your browser may load the pictures directly from other websites, which then receive your IP address. Our code doesn’t store your searches. Cloudflare may use your IP address to limit how many searches you can make. Don’t type personal data. Legal basis: our legitimate interest in answering the search you asked for.</li>
 </ul>
 <h2>7. How long we keep reports and decisions</h2>
 <p>We review stored reports at least once a year and delete what we no longer need. When you delete your account, reports you made about <code>.alt</code> sites keep your email address, so that we can show how we handled them. Reports you made in Relay stay without it. Relay’s older moderation log entries may still contain it until they are deleted.</p>
@@ -113,7 +113,7 @@
 <h2>9. Automatic decisions</h2>
 <ul>
   <li><strong>Relay:</strong> when three different people report the same account within 30 days, it is banned automatically. No person decides first. The ban stops you using Relay.</li>
-  <li><strong>AltNet account:</strong> it is suspended automatically after three of its names were revoked for abuse. A person decides each of those revocations.</li>
+  <li><strong>AltNet account:</strong> it is suspended automatically after we upheld three reports about its names, even about the same name. A person decides each report. While it is suspended, you can’t sign in to Studio or Relay.</li>
 </ul>
 <p>In both cases you can write to <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a>, ask a person to review the decision, give your view and challenge it. Relay also refuses vulgar @names and leaves some reports out of the count automatically. We make no other automatic decision that has a legal or similarly serious effect on you.</p>
 <h2>10. Your rights</h2>

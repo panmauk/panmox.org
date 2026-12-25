@@ -450,7 +450,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li><strong>Conversations, contacts and keys</strong> live on the user&rsquo;s computer. The only copy that leaves it is the locked copy below, which PANMOX can&rsquo;t open.</li>
       <li><strong>Notifications</strong> never contain message text.</li>
       <li><strong>Deleting an account</strong> needs an emailed code, the password, the account&rsquo;s name and a final confirmation. Each step is checked on the server. It removes the account and the server&rsquo;s record, erases the local data folder, and keeps the @name reserved forever.</li>
-      <li><strong>Signing in on another computer:</strong> the app keeps a locked copy of the account on the Relay server: identity keys, contacts, conversations and settings. It is sealed on the user&rsquo;s computer with <strong>AES-256-GCM</strong> under a key from <strong>PBKDF2-SHA256</strong> (600,000 rounds, random salt), refreshed automatically after changes, and at most 8 MB. Signing in elsewhere downloads and unlocks it with the password. One computer at a time: each install has a random device ID, signing in claims the account, and the previous computer signs itself out. Before sending, the new computer catches up each conversation&rsquo;s outgoing chain from the network. Users can turn the copy off (it is deleted), or start fresh with new keys and the same @name.</li>
+      <li><strong>Signing in on another computer:</strong> the app keeps a locked copy of the account on the Relay server: identity keys, contacts and conversations. It is sealed on the user&rsquo;s computer with <strong>AES-256-GCM</strong> under a key from <strong>PBKDF2-SHA256</strong> (600,000 rounds, random salt), refreshed automatically after changes, and at most 8 MB. Signing in elsewhere downloads and unlocks it with the password. One computer at a time: each install has a random device ID, signing in claims the account, and the previous computer signs itself out. Before sending, the new computer catches up each conversation&rsquo;s outgoing chain from the network. Users can turn the copy off (it is deleted), or start fresh with new keys and the same @name.</li>
       <li><strong>Infrastructure:</strong> one VPS (Oracle Cloud, Frankfurt) runs the seed node, the Relay server (names, reports, bans), the account service and the call relay. Email is sent through Zoho (EU).</li>
     </ul>
 
@@ -534,7 +534,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <dt>The locked copy relies on the password</dt>
       <dd>A stolen copy can only be opened by guessing the password, which PBKDF2 makes slow but not impossible for a weak one.</dd>
       <dt>No phone apps yet</dt>
-      <dd>AltNet Relay runs on Windows, Linux and macOS only.</dd>
+      <dd>AltNet Relay runs on Windows and Linux. A Mac version is planned.</dd>
       <dt>Unsigned installers</dt>
       <dd>The installers aren&rsquo;t code-signed yet, and the Mac app is built on the user&rsquo;s Mac.</dd>
       <dt>Not yet audited</dt>
@@ -635,7 +635,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <section class="p" id="linuxsimplify">
     <h2 class="prod">Linux<em>Simplify</em></h2>
     <p class="prod-sum">Helps people move from Windows to another Linux distribution. Plain-words version: the <a href="linuxsimplify.html">LinuxSimplify page</a>.</p>
-    <div class="prod-meta"><span>C# &middot; .NET 8</span><span>Windows: WPF &middot; Linux: Avalonia 11</span><span>GPL-3.0</span><a href="https://github.com/panmauk/LinuxSimplify" rel="noopener">Source</a></div>
+    <div class="prod-meta"><span>C# &middot; .NET 8</span><span>Windows: WPF &middot; Linux: Avalonia 11</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/LinuxSimplify" rel="noopener">Source</a></div>
     <ul class="facts">
       <li>Supports Ubuntu, Lubuntu, Linux Mint, Fedora, Pop!_OS, Zorin OS, Arch Linux, EndeavourOS, Debian and Trisquel.</li>
       <li>Finds the latest ISO by reading each project&rsquo;s official release directory or mirror (for example <code>releases.ubuntu.com</code>, the kernel.org Linux Mint mirror, <code>dl.fedoraproject.org</code>), so links don&rsquo;t go stale.</li>
@@ -704,7 +704,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     </ul>
     <dl class="limits">
       <dt>Your query leaves the site</dt>
-      <dd>To make the answers, your search text is sent to Groq, and to DuckDuckGo or Bing for results. The front-end code sets no cookies, uses no local storage and has no analytics.</dd>
+      <dd>To make the answers, your search text is sent to Groq. To find videos and pictures, DuckDuckGo and Bing receive search words that can be yours, a related word or a random one. The front-end code sets no cookies, uses no local storage and has no analytics.</dd>
     </dl>
 
   </section>
@@ -712,7 +712,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <section class="p" id="overbyte">
     <h2 class="prod">Over<em>Byte</em></h2>
     <p class="prod-sum">Makes files bigger on purpose, while keeping them usable. Plain-words version: the <a href="overbyte.html">OverByte page</a>.</p>
-    <div class="prod-meta"><span>v1.0.1</span><span>C# &middot; .NET 10 &middot; WinForms</span><span>Windows x64</span><span>GPL-3.0</span><a href="https://github.com/panmauk/OverByte" rel="noopener">Source</a></div>
+    <div class="prod-meta"><span>v1.0.1</span><span>C# &middot; .NET 10 &middot; WinForms</span><span>Windows x64</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/OverByte" rel="noopener">Source</a></div>
     <h3 id="overbyte-padding">Padding that keeps the file valid</h3>
     <ul class="facts">
       <li>The original bytes are left intact. The padding goes where each format&rsquo;s readers skip it, chosen by file extension:</li>
