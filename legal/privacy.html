@@ -65,7 +65,7 @@
 <div class="table-scroll"><table><thead><tr><th>Data</th><th>Why</th><th>Legal basis</th><th>How long</th></tr></thead><tbody>
 <tr><td>Email address, password (stored only as a bcrypt hash), whether the email is verified, creation date</td><td>To create your account, sign you in and contact you about it</td><td>Contract, Art. 6(1)(b)</td><td>Until you delete the account</td></tr>
 <tr><td>Email verification code</td><td>To check that the address is yours</td><td>Contract</td><td>Until you use it or delete the account</td></tr>
-<tr><td>Password-reset code</td><td>To let you set a new password</td><td>Contract</td><td>It works for 15 minutes. We delete it when you use it or delete the account</td></tr>
+<tr><td>Password-reset code</td><td>To let you set a new password</td><td>Contract</td><td>It works for 15 minutes. We delete it when you use it, ask for a new one or delete the account, or after 5 wrong tries</td></tr>
 <tr><td>Sign-in sessions</td><td>To keep you signed in</td><td>Contract</td><td>30 days after you sign in, or until you reset your password or delete the account. Signing out removes the session from your computer, not from our server</td></tr>
 <tr><td><code>.alt</code> name requests: name, description, address of the content, status and dates</td><td>To review and register names</td><td>Contract</td><td>Until you delete the account or take the site down</td></tr>
 <tr><td>Name registry: each registered name with its owner’s email address</td><td>To know whose name it is</td><td>Contract</td><td>While the name is registered. <strong>Deleting your account doesn’t remove this</strong></td></tr>
@@ -73,8 +73,11 @@
 <tr><td>Suspensions</td><td>To enforce the rules and answer appeals</td><td>Legitimate interest</td><td>Until the suspension is lifted or the account is deleted</td></tr>
 <tr><td>Emails you send us</td><td>To answer you</td><td>Legitimate interest; legal obligation for rights requests</td><td>While needed, and up to 2 years after the matter is closed</td></tr>
 <tr><td>Technical logs on our server. They can contain your email address and IP address</td><td>To find faults and abuse</td><td>Legitimate interest in running and protecting the service</td><td>About 30 days</td></tr>
+<tr><td>Limits on wrong passwords and reset codes: a scrambled (SHA-256) form of the email address typed in, the IP address, how many tries, and when the first one was. For reset codes, also how many wrong codes were tried for your account</td><td>To stop people from guessing passwords and codes</td><td>Legitimate interest in keeping accounts safe</td><td>Only in the server’s memory. Sign-in tries: about 15 minutes. Requests for a reset code: about an hour. Wrong codes: until the code is used, cancelled or replaced. A server restart clears all of it</td></tr>
+<tr><td>Server backups: older copies of the account database. They can still contain an account that was deleted later</td><td>To restore the service if something breaks</td><td>Legitimate interest in keeping the service working</td><td>Until they are no longer needed for that. We delete them by hand, not automatically</td></tr>
 </tbody></table></div>
 <p>You must give us an email address and a password to have an account. Without them we can’t create one. Your password reaches our server when you sign in. The server compares it with the stored hash and doesn’t save the password itself.</p>
+<p>After 10 wrong passwords for one email address from one internet connection, sign-in for that address from that connection stops until 15 minutes after the first wrong one. There is also a limit of 50 wrong passwords per connection. You can ask for at most 3 reset codes an hour.</p>
 <h3>Deleting your account</h3>
 <p>You can delete your account in the app. That removes your email address, password hash, sessions and name requests from the account database. It does not do everything:</p>
 <ul>
