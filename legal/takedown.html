@@ -41,15 +41,15 @@
 
   <div class="doc">
 
-    <p>AltNet is an intermediary: content is published by users and served by a decentralised network of nodes. We do not host or pre-screen content, but we operate the <code>.alt</code> registration service and act on valid notices about illegal or infringing content. This page is our <strong>notice-and-action</strong> mechanism under the EU Digital Services Act (DSA) and our <strong>DMCA</strong> process for copyright claims.</p>
+    <p>AltNet is an intermediary: content is published by users and served by a decentralised network of nodes. Users publish the sites. Pieces are stored on many computers, including computers we run. We approve names, but we don’t check sites before they are published. We act on valid notices about illegal or infringing content. This page is our <strong>notice-and-action</strong> mechanism under the EU Digital Services Act (DSA) and our <strong>DMCA</strong> process for copyright claims.</p>
 
     <h2>Designated point of contact</h2>
     <blockquote>
-      <a href="mailto:abuse.report@panmox.org"><strong>abuse.report@panmox.org</strong></a><br>
+      <a href="mailto:panmauk@panmox.org"><strong>panmauk@panmox.org</strong></a><br>
       Gabriel Wenzel (operating as PANMOX), Prague, Czech Republic<br>
       (full postal address available on request)
     </blockquote>
-    <p>This is our single point of contact for authorities, copyright holders, and the public, and our DSA point of contact (Art. 11&ndash;12). Notices may be sent in <strong>English or Czech</strong>.</p>
+    <p>This is our single point of contact for authorities, copyright holders, and the public, and our DSA point of contact (Art. 11&ndash;12). Notices may be sent in <strong>English or Czech</strong>. We follow official removal orders within the time the law sets, as far as we technically can. Appeals: <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a>.</p>
 
     <hr>
 
@@ -59,22 +59,22 @@
       <li>The <strong><code>.alt</code> name</strong> (and path, if relevant).</li>
       <li>An <strong>explanation of why</strong> the content is illegal.</li>
       <li>Enough detail to <strong>locate</strong> the content.</li>
-      <li>Your <strong>name and email</strong> (you may request confidentiality; reports may be made in good faith).</li>
+      <li>Your <strong>name and email</strong>. They are not needed if you report sexual abuse of children.</li>
       <li>A statement that you believe the report is <strong>accurate and complete</strong>.</li>
     </ol>
 
     <h3>What happens next</h3>
     <ul>
       <li>We acknowledge receipt and <strong>review within 72 hours</strong>.</li>
-      <li>If upheld, we <strong>revoke</strong> the name &mdash; broadcasting a signed deletion record that purges the content&rsquo;s chunks from nodes network-wide &mdash; and it stops resolving.</li>
-      <li>We provide the affected publisher a <strong>statement of reasons</strong> (DSA Art. 17) where applicable, and they may <strong>appeal</strong> to the contact above.</li>
+      <li>If upheld, we <strong>revoke</strong> the name and send a signed delete order. The name expires within about 7 days. Computers running Studio follow the order if they are online; computers running Relay don’t yet.</li>
+      <li>We provide the affected publisher a <strong>statement of reasons</strong> (DSA Art. 17) where applicable, and they may <strong>appeal</strong> to <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a>.</li>
       <li>We act against <strong>misuse</strong> of this mechanism (repeated bad-faith reports).</li>
     </ul>
 
     <hr>
 
     <h2>B. Copyright takedown (DMCA, 17 U.S.C. &sect; 512)</h2>
-    <p>If you are a copyright owner (or authorised agent) and believe content on a <code>.alt</code> name infringes your copyright, send a notice to <a href="mailto:abuse.report@panmox.org"><strong>abuse.report@panmox.org</strong></a> containing all of the following:</p>
+    <p>If you are a copyright owner (or authorised agent) and believe content on a <code>.alt</code> name infringes your copyright, send a notice to <a href="mailto:panmauk@panmox.org"><strong>panmauk@panmox.org</strong></a> containing all of the following:</p>
     <ol>
       <li>A <strong>physical or electronic signature</strong> of the owner or authorised agent.</li>
       <li><strong>Identification of the copyrighted work</strong> claimed to be infringed.</li>
@@ -86,7 +86,7 @@
     <p>On a valid notice we will act expeditiously to revoke the name as described above.</p>
 
     <h3>Counter-notice</h3>
-    <p>If your content was revoked and you believe this was a mistake or misidentification, send a counter-notice to the contact above with: your signature; identification of the removed material and where it appeared; a statement under penalty of perjury that you have a good-faith belief it was removed by mistake or misidentification; and your contact information and consent to jurisdiction.</p>
+    <p>If your content was revoked and you believe this was a mistake or misidentification, send a counter-notice to <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a> with: your signature; identification of the removed material and where it appeared; a statement under penalty of perjury that you have a good-faith belief it was removed by mistake or misidentification; and your contact information and consent to jurisdiction.</p>
 
     <h3>Repeat infringers</h3>
     <p>We terminate the accounts of repeat infringers. In practice, <strong>three</strong> revocations for abuse automatically suspend an account (see <a href="terms.html">Terms of Service</a>, &sect;7).</p>
@@ -95,19 +95,19 @@
 
     <h2>C. What we can and cannot do</h2>
     <ul>
-      <li>We <strong>can</strong>: stop a <code>.alt</code> name from resolving, broadcast a signed deletion that purges chunks from cooperating nodes, and suspend the publisher&rsquo;s account.</li>
-      <li>We <strong>cannot</strong> guarantee instant erasure from every node worldwide &mdash; this is a peer-to-peer network and independent nodes may briefly retain cached chunks until revocation propagates and name records expire (about 7 days). We ship a content blocklist so nodes refuse known-bad hashes outright.</li>
+      <li>We <strong>can</strong>: stop renewing a <code>.alt</code> name, send a signed delete order that online Studio computers follow, and suspend the publisher&rsquo;s account.</li>
+      <li>We <strong>cannot</strong> promise that content is gone everywhere. Computers that were offline, computers running Relay, and people who made copies may keep it. Studio computers that restart may accept the pieces again. If you still see it after 7 days, tell us and we will act again.</li>
     </ul>
 
     <h2>D. Law enforcement</h2>
-    <p>Law enforcement requests should go to <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a> with the relevant legal basis. We cooperate with valid legal process.</p>
+    <p>Law enforcement requests should go to <a href="mailto:panmauk@panmox.org">panmauk@panmox.org</a> with the relevant legal basis. We cooperate with valid legal process.</p>
 
 
   </div>
 </div>
 
 <footer>
-  &copy; 2026 PANMOX &middot; ALL RIGHTS RESERVED
+  © 2026 PANMOX
 </footer>
 
 <script>

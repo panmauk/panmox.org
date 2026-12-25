@@ -5,16 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
 <link rel="apple-touch-icon" href="assets/favicon.jpg">
-<meta name="description" content="PANMOX — free, open-source software that is simple to use. No terminal needed. No telemetry. Yours forever.">
+<meta name="description" content="PANMOX — free, open-source software that is simple to use. No terminal needed. Our apps send us no telemetry.">
 <meta property="og:title" content="PANMOX — Free, open-source software">
-<meta property="og:description" content="Private messages, an internet run by its users, offline AI. No telemetry. No ads. Yours forever.">
+<meta property="og:description" content="Private messages, an internet run by its users, offline AI. Our apps send us no telemetry. No ads.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://panmox.org">
 <title>PANMOX — Free, open-source software</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 
 <style>
 :root {
@@ -587,39 +585,6 @@ section.relay-hero {
   .relay-film { margin-top: 36px; border-radius: 10px; }
 }
 
-/* ═══════════════════ THE MEASURE OF A MACHINE (fan project band, above Relay) ═══════════════════ */
-section.tmm-band {
-  position: relative; z-index: 5;
-  padding: calc(var(--nav-h, 64px) + 56px) 32px 72px;
-  text-align: center;
-}
-.tmm-bars { display: flex; gap: 6px; height: 8px; width: min(100%, 420px); margin: 0 auto 30px; }
-.tmm-bars span { border-radius: 999px; background: #ff9f45; flex: 6; }
-.tmm-bars span:nth-child(2) { background: #d9b98a; flex: 2; }
-.tmm-bars span:nth-child(3) { background: #7fd4e4; flex: 1; }
-.tmm-bars span:nth-child(4) { background: #ec93a9; flex: 3; }
-.tmm-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; font-size: clamp(36px, 5.4vw, 68px); letter-spacing: -.03em; line-height: 1.02; margin: 0 auto 14px; max-width: 900px; }
-.tmm-title a { color: var(--paper); text-decoration: none; }
-.tmm-title a:hover { color: #ff9f45; }
-.tmm-sub { font-family: var(--mono); font-size: 12px; letter-spacing: 5px; color: #ff9f45; margin: 0 0 18px; padding-left: 5px; }
-.tmm-line { font-size: clamp(18px, 2vw, 23px); color: var(--paper-dim); margin: 0 auto 28px; max-width: 36ch; line-height: 1.4; }
-.tmm-btn { display: inline-flex; font-family: var(--mono); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; padding: 15px 28px; border-radius: 999px; text-decoration: none; color: #120c05; background: #ff9f45; border: 1px solid #ff9f45; transition: transform .3s, box-shadow .3s; }
-.tmm-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,159,69,.35); }
-.tmm-band + section.relay-hero { padding-top: 72px; border-top: 1px solid var(--rule); }
-.tmm-video { position: relative; width: min(100%, 820px); margin: 44px auto 0; }
-.tmm-poster, .tmm-frame { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; padding: 0; border-radius: 14px; overflow: hidden; background: #05070d; border: 1px solid rgba(235,226,208,.12); box-shadow: 0 50px 140px rgba(0,0,0,.7), 0 0 90px rgba(255,159,69,.08); cursor: pointer; font: inherit; }
-.tmm-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.tmm-play { position: absolute; left: 50%; top: 46%; width: 84px; height: 56px; margin: -28px 0 0 -42px; border-radius: 999px; background: #ff9f45; box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: transform .3s; }
-.tmm-play::after { content: ""; position: absolute; left: 35px; top: 17px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #120c05; }
-.tmm-poster:hover .tmm-play { transform: scale(1.07); }
-.tmm-note { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: rgba(5,7,13,.82); color: #f1ead9; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 1.4; text-align: left; }
-.tmm-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-@media (max-width: 720px) { .tmm-video { margin-top: 32px; } .tmm-poster, .tmm-frame { border-radius: 10px; } .tmm-note { font-size: 12.5px; padding: 9px 12px; } .tmm-play { width: 66px; height: 46px; margin: -23px 0 0 -33px; top: 42%; } .tmm-play::after { left: 27px; top: 13px; border-width: 10px 0 10px 16px; } }
-@media (max-width: 720px) {
-  section.tmm-band { padding: calc(var(--nav-h, 64px) + 40px) 16px 56px; }
-  .tmm-band + section.relay-hero { padding-top: 56px; }
-}
-
 #pmxFxToggle { top: calc(var(--nav-h, 64px) + 12px) !important; }
 .relay-hero + .hero-split { padding-top: 40px; border-top: 1px solid var(--rule); }
 
@@ -831,85 +796,7 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
   margin-right: auto;
   line-height: 1.6;
 }
-#music-credits {
-  display: none;
-  max-width: 600px;
-  margin: 32px auto 0;
-  padding: 28px 32px;
-  border-top: 1px solid var(--rule);
-  text-align: left;
-}
-#music-credits h4 {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: var(--paper-mute);
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-#music-credits ul { list-style: none; }
-#music-credits li { margin-bottom: 10px; }
-#music-credits a {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--paper-mute);
-  text-decoration: none;
-  transition: color .25s;
-}
-#music-credits a:hover { color: var(--cyan); }
 
-/* Newsletter modal */
-.nl-overlay { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 24px; }
-.nl-overlay.show { display: flex; }
-.nl-box {
-  background: rgba(10,14,26,.96);
-  border: 1px solid rgba(0,229,255,.3);
-  border-radius: 16px;
-  padding: 36px 36px 30px;
-  max-width: 460px;
-  width: 100%;
-  position: relative;
-  box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 60px rgba(0,229,255,.15);
-  animation: nlIn .4s cubic-bezier(.16,1,.3,1);
-}
-@keyframes nlIn { from { transform: scale(.92) translateY(20px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
-.nl-close { position: absolute; top: 12px; right: 14px; background: none; border: none; color: var(--paper-mute); font-size: 22px; padding: 4px 8px; }
-.nl-close:hover { color: var(--paper); }
-.nl-box h4 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 28px;
-  color: var(--paper);
-  margin-bottom: 12px;
-  letter-spacing: -.5px;
-}
-.nl-box p { font-size: 14px; color: var(--paper-dim); margin-bottom: 22px; line-height: 1.6; }
-.nl-form { display: flex; gap: 10px; }
-.nl-form input {
-  flex: 1; padding: 13px 16px;
-  background: rgba(0,0,0,.4);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  color: var(--paper);
-  font-family: var(--mono); font-size: 13px;
-  outline: none;
-  transition: border-color .3s, box-shadow .3s;
-}
-.nl-form input:focus { border-color: var(--cyan); box-shadow: 0 0 12px rgba(0,229,255,.3); }
-.nl-form input::placeholder { color: var(--paper-mute); }
-.nl-form button {
-  padding: 13px 24px;
-  background: var(--cyan); border: none;
-  color: var(--ink);
-  font-family: var(--mono); font-size: 11px;
-  letter-spacing: 3px; text-transform: uppercase; font-weight: 700;
-  border-radius: 999px;
-  transition: transform .25s, box-shadow .3s;
-}
-.nl-form button:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(0,229,255,.4); }
-.nl-skip { margin-top: 14px; width: 100%; padding: 9px; background: none; border: 1px solid var(--rule); border-radius: 999px; color: var(--paper-mute); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-family: var(--mono); transition: color .25s, border-color .25s; }
-.nl-skip:hover { color: var(--paper); border-color: var(--paper-mute); }
-.nl-done { text-align: center; padding: 8px 0; color: var(--cyan); font-family: var(--mono); font-size: 13px; letter-spacing: 2px; }
 
 /* ═══════════════════ RESPONSIVE ═══════════════════ */
 @media (max-width: 1100px) {
@@ -929,7 +816,6 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
   .hero-actions { flex-direction: column; width: 100%; max-width: 280px; }
   .hero-btn { justify-content: center; }
   .stats { grid-template-columns: 1fr; }
-  .nl-form { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -967,7 +853,6 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
     <ul class="nav-links">
       <li><button id="productsBtn">Products</button></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="#" id="navNlBtn">Newsletter</a></li>
       <li><a href="technical.html">Technical</a></li>
       <li><a href="legal/">Legal</a></li>
     </ul>
@@ -987,22 +872,6 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
   </div>
 </div>
 
-<!-- ═══════════════════ THE MEASURE OF A MACHINE (personal fan project, not a PANMOX product) ═══════════════════ -->
-<section class="tmm-band" id="the-measure-of-a-machine" aria-labelledby="tmm-title">
-  <div class="tmm-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-  <h2 class="tmm-title" id="tmm-title"><a href="the-measure-of-a-machine/index.html">The Measure of a Machine</a></h2>
-  <p class="tmm-sub">A STAR TREK FAN PRODUCTION</p>
-  <p class="tmm-line">Two androids wake up on a dead starship. There is no script.</p>
-  <a class="tmm-btn" href="the-measure-of-a-machine/index.html">Learn more</a>
-  <figure class="tmm-video" data-youtube-id="bKM8_lzZYtI">
-    <button type="button" class="tmm-poster" aria-label="Play the video. This loads it from YouTube.">
-      <img src="the-measure-of-a-machine/poster.svg" alt="" width="1280" height="720" loading="lazy">
-      <span class="tmm-play" aria-hidden="true"></span>
-      <span class="tmm-note">Clicking plays the video and loads it from YouTube (youtube-nocookie.com).</span>
-    </button>
-  </figure>
-</section>
-
 <!-- ═══════════════════ ALTNET RELAY (appears by itself at 19:30 on Tue 13 Oct) ═══════════════════ -->
 <section class="relay-hero" id="altnet-relay">
   <h1 class="relay-title">AltNet <em>Relay.</em></h1>
@@ -1012,10 +881,10 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
     <a class="relay-btn" href="relay.html">Learn more</a>
     <a class="relay-btn" href="https://github.com/panmauk/AltNet-Relay" target="_blank" rel="noopener">View source</a>
   </div>
-  <div class="relay-note">Out now for Windows and Linux &middot; Mac: later in October</div>
+  <div class="relay-note">Out now for Windows and Linux &middot; Mac version planned</div>
 
   <div class="relay-film">
-    <iframe src="https://www.youtube-nocookie.com/embed/cy51IFVpRz8" title="Nobody in the Middle | PANMOX" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+    <button type="button" class="yt-load" data-yt="cy51IFVpRz8" data-title="Nobody in the Middle | PANMOX"><span class="yt-play" aria-hidden="true">&#9654;</span><span>Play &ldquo;Nobody in the Middle&rdquo;</span><small>Clicking loads the video from YouTube (Google).</small></button>
   </div>
 
 </section>
@@ -1029,7 +898,7 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
     <h1 class="split-mark">
       <span class="ch">A</span><span class="ch">l</span><span class="ch">t</span><span class="ch">N</span><span class="ch">e</span><span class="ch">t</span><span class="ch dot">.</span>
     </h1>
-    <p class="split-tagline">A peer-to-peer internet. Sites, files, identity &mdash; <em>yours forever.</em></p>
+    <p class="split-tagline">A peer-to-peer internet. Your site, your name, <em>carried by the people who use it.</em></p>
     <div class="split-stamp">Studio v1.0 &mdash; Available now</div>
     <div class="split-actions">
       <a href="studio.html" class="split-btn primary">Get AltNet Studio</a>
@@ -1044,18 +913,18 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
   <div class="marquee-track">
     <span class="hot">Free &amp; open source</span>
     <span>GPL v3</span>
-    <span class="hot">No telemetry</span>
+    <span class="hot">No telemetry in our code</span>
     <span>No ads</span>
     <span class="hot">No subscriptions</span>
-    <span>Yours forever</span>
+    <span>No renewal fees</span>
     <span class="hot">Made in Prague</span>
     <span>Released 2026</span>
     <span class="hot">Free &amp; open source</span>
     <span>GPL v3</span>
-    <span class="hot">No telemetry</span>
+    <span class="hot">No telemetry in our code</span>
     <span>No ads</span>
     <span class="hot">No subscriptions</span>
-    <span>Yours forever</span>
+    <span>No renewal fees</span>
     <span class="hot">Made in Prague</span>
     <span>Released 2026</span>
   </div>
@@ -1082,13 +951,13 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
         <div class="explain-links"><a href="studio.html">Get AltNet Studio &rarr;</a></div>
       </div>
       <div class="explain-panel" data-panel="names" role="tabpanel">
-        <h3>Your name is <em>yours forever.</em></h3>
+        <h3>Your name. <em>No renewal fees.</em></h3>
         <p>Claim a <code>.alt</code> name and it&rsquo;s your address on the network. One free AltNet account signs you in to both Studio and Relay.</p>
         <div class="explain-links"><a href="altnet.html">About AltNet &rarr;</a></div>
       </div>
       <div class="explain-panel" data-panel="nodes" role="tabpanel">
         <h3>Everyone who runs it <em>helps carry it.</em></h3>
-        <p>Run a node and your computer helps pass sites and messages along. There&rsquo;s no single company in the middle holding it all. Try the network on the right.</p>
+        <p>Run a node and your computer helps pass sites and messages along. Sites are spread over many computers, not kept on one company’s server. Try the network on the right.</p>
         <div class="explain-links"><a href="technical.html">How it works &rarr;</a></div>
       </div>
       <div class="explain-panel" data-panel="apps" role="tabpanel">
@@ -1135,7 +1004,7 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
 
   <div class="stats">
     <div class="stat"><span class="num">0</span><span class="label">Ads</span></div>
-    <div class="stat"><span class="num">0</span><span class="label">Telemetry</span></div>
+    <div class="stat"><span class="num">0</span><span class="label">Data sold</span></div>
     <div class="stat"><span class="num">&infin;</span><span class="label">Freedom</span></div>
   </div>
 </section>
@@ -1156,38 +1025,14 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
   </div>
 </div>
 
-<!-- ═══════════════════ NEWSLETTER MODAL ═══════════════════ -->
-<div class="nl-overlay" id="nlOverlay">
-  <div class="nl-box">
-    <button class="nl-close" id="nlClose">&times;</button>
-    <div id="nlContent">
-      <h4>Stay in the loop</h4>
-      <p>One email when something ships. Nothing else.</p>
-      <div class="nl-form">
-        <input type="email" id="nlEmail" placeholder="your@email.com">
-        <button onclick="window.subscribeNl()">Subscribe</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- ═══════════════════ FOOTER ═══════════════════ -->
 <footer>
   <div class="ftxt">
     &copy; 2026 PANMOX &nbsp;&middot;&nbsp;
     <a href="about.html">About</a> &nbsp;&middot;&nbsp;
-    <a href="legal/">Legal</a> &nbsp;&middot;&nbsp;
-    <a href="#" id="musicCreditsBtn">Music</a>
+    <a href="legal/">Legal</a>
   </div>
-  <div id="music-credits">
-    <h4>// Music Credits</h4>
-    <ul>
-      <li><a href="https://www.free-stock-music.com/kevin-macleod-hall-of-the-mountain-king.html" target="_blank" rel="noopener">Hall of the Mountain King — Kevin MacLeod</a></li>
-      <li><a href="https://www.gnu.org/music/free-software-song.html" target="_blank" rel="noopener">Free Software Song — GNU Project</a></li>
-      <li><a href="https://pmmusic.pro/downloads/" target="_blank" rel="noopener">Also Sprach Zarathustra — PM Music</a></li>
-    </ul>
-  </div>
-  <div class="tm">PANMOX™, AltNet™, AltNet Studio™, LostEngine™, NeuralXP™, OverByte™, and LinuxSimplify™ are trademarks of PANMOX. All other trademarks are property of their respective owners.</div>
+  <div class="tm">PANMOX, AltNet, AltNet Relay, AltNet Studio, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
 </footer>
 
 <script>
@@ -1294,52 +1139,6 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
     ov.addEventListener('click', function(){ dd.classList.remove('show'); ov.classList.remove('show'); btn.classList.remove('open'); });
   })();
 
-  // ═══════ Music credits ═══════
-  document.getElementById('musicCreditsBtn').addEventListener('click', function(e){
-    e.preventDefault();
-    var mc = document.getElementById('music-credits');
-    mc.style.display = mc.style.display === 'block' ? 'none' : 'block';
-  });
-
-  // ═══════ Newsletter ═══════
-  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpiLx3ns4NCbid78rKH4xSn4ST4BYJ4oK_xI44ogJXF6RIoFYr7nl1vR3rTajqngAf/exec';
-  var nlOv = document.getElementById('nlOverlay');
-  var nlContent = document.getElementById('nlContent');
-  var subscribed = false;
-
-  document.getElementById('navNlBtn').addEventListener('click', function(e){
-    e.preventDefault();
-    if (subscribed) {
-      nlContent.innerHTML = '<div class="nl-done">// You\'re on the list //</div>';
-    }
-    nlOv.classList.add('show');
-  });
-  document.getElementById('nlClose').addEventListener('click', function(){ nlOv.classList.remove('show'); });
-  nlOv.addEventListener('click', function(e){ if (e.target === nlOv) nlOv.classList.remove('show'); });
-
-  window.subscribeNl = function(){
-    var emailEl = document.getElementById('nlEmail');
-    if (!emailEl) return;
-    var email = emailEl.value.trim();
-    if (!email || email.indexOf('@') === -1) {
-      emailEl.style.borderColor = '#ff3d8b';
-      return;
-    }
-    fetch(SCRIPT_URL + '?email=' + encodeURIComponent(email))
-      .then(function(r){ return r.text(); })
-      .then(function(result){
-        if (result === 'exists') {
-          nlContent.innerHTML = '<div class="nl-done">// Already on the list //</div>';
-        } else {
-          subscribed = true;
-          nlContent.innerHTML = '<div class="nl-done">// You\'re in. See you at launch. //</div>';
-        }
-        setTimeout(function(){ nlOv.classList.remove('show'); }, 1600);
-      })
-      .catch(function(){
-        nlContent.innerHTML = '<div class="nl-done" style="color:#ff3d8b;">// Network error //</div>';
-      });
-  };
 </script>
 <script>
 (function(){
@@ -1351,31 +1150,6 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
 </script>
 <script src="nav-more.js?v=2"></script>
 <script src="waterline.js?v=2"></script>
-<script>
-/* The Measure of a Machine video: nothing loads from YouTube until the visitor clicks. */
-(function () {
-  var fig = document.querySelector('.tmm-video'); if (!fig) return;
-  var btn = fig.querySelector('.tmm-poster'), id = fig.getAttribute('data-youtube-id');
-  btn.addEventListener('click', function () {
-    if (location.protocol === 'file:') { window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener'); return; }
-    var f = document.createElement('iframe'), box = document.createElement('div');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-    f.title = 'The Measure of a Machine';
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    box.className = 'tmm-frame'; box.appendChild(f); btn.replaceWith(box); f.focus();
-  });
-})();
-</script>
-<script>
-/* YouTube refuses embeds on pages opened from disk (file://, no web address). There, show a link instead; online the player stays as it is. */
-if (location.protocol === 'file:') document.querySelectorAll('iframe[src*="youtube-nocookie.com/embed/"]').forEach(function (f) {
-  var id = f.src.split('/embed/')[1].split(/[?&#]/)[0], a = document.createElement('a');
-  a.href = 'https://www.youtube.com/watch?v=' + id; a.target = '_blank'; a.rel = 'noopener';
-  a.textContent = '▶  Watch on YouTube';
-  a.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 13px/1 ui-monospace,monospace;letter-spacing:3px;text-transform:uppercase;color:#ebe2d0;text-decoration:none;background:#05070d';
-  f.replaceWith(a);
-});
-</script>
+<script src="yt-load.js"></script>
 </body>
 </html>

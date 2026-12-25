@@ -44,10 +44,10 @@
 
     <p>These Terms govern your use of the AltNet account / registration service at panmox.org (the &ldquo;Service&rdquo;) and the AltNet Studio application. By creating an account, registering a <code>.alt</code> name, or running a node, you agree to them.</p>
 
-    <p>The operator is <strong>Gabriel Wenzel</strong>, Prague, Czech Republic (&ldquo;we&rdquo;, &ldquo;us&rdquo;). Contact and abuse: <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a>.</p>
+    <p>The operator is <strong>Gabriel Wenzel</strong>, Prague, Czech Republic (&ldquo;we&rdquo;, &ldquo;us&rdquo;). Reports and removals: <a href="mailto:panmauk@panmox.org">panmauk@panmox.org</a>. Legal questions and appeals: <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a>.</p>
 
     <h2>1. What AltNet is</h2>
-    <p>AltNet is a peer-to-peer network for hosting websites and files under the <code>.alt</code> namespace. AltNet Studio is the open-source application that connects your computer to that network. <strong>There is no central server</strong>: content is stored and served by participating nodes (people&rsquo;s computers). We operate an account / registration service and an always-on bootstrap node, but we do not host or control the content on the network.</p>
+    <p>AltNet is a peer-to-peer network for hosting websites under the <code>.alt</code> namespace. AltNet Studio is the open-source application that connects your computer to that network. Sites are stored and served by the people who take part. We run servers for accounts, names and connections. Computers we run also store pieces of sites, like other nodes do. We can revoke names, but we can’t control every copy.</p>
 
     <h2>2. Eligibility</h2>
     <p>You must be at least 18 years old and legally able to enter this agreement. You are responsible for everything done under your account.</p>
@@ -68,19 +68,19 @@
       <li><strong>Malware,</strong> ransomware, or content designed to harm devices or networks.</li>
       <li><strong>Threats, harassment, incitement to violence,</strong> or terrorist content.</li>
       <li>Content that is <strong>illegal</strong> where you are, where we operate (Czech Republic / EU), or where it can be reached.</li>
-      <li>Attempts to <strong>circumvent moderation</strong>, the content blocklist, revocations, or to attack the network or other users.</li>
+      <li>Attempts to <strong>circumvent moderation</strong> or revocations, or to attack the network or other users.</li>
     </ul>
 
     <h2>5. Your responsibilities</h2>
     <p><strong>As a publisher:</strong> When you register a <code>.alt</code> name and publish under it, you are the publisher and are solely responsible for that content&rsquo;s legality. We do not pre-screen the bytes of published content, but we review every name request before approval and act on reports.</p>
-    <p><strong>As a node operator:</strong> Running a node means your computer stores and serves content-addressed pieces of other people&rsquo;s content. The content is chunked and addressed by hash; <strong>you do not see and cannot choose what files you serve</strong>. AltNet Studio ships a blocklist of known-bad content hashes (CSAM and similar) that your node refuses to store or serve, and applies signed revocations that purge taken-down content. You can stop being a node at any time from the Node screen.</p>
+    <p><strong>As a node operator:</strong> Running a node means your computer stores and serves content-addressed pieces of other people&rsquo;s content. The content is chunked and addressed by hash; <strong>you do not see and cannot choose what files you serve</strong>. The pieces are not encrypted. Studio follows our signed delete orders while it is online. It includes no list of known illegal content. You can stop being a node at any time from the Node screen. The stored pieces stay on your disk until you delete them.</p>
 
     <h2>6. Moderation and notice-and-action</h2>
     <ul>
       <li>We <strong>review every <code>.alt</code> name request</strong> before it goes live.</li>
-      <li><strong>Anyone can report</strong> a name via the in-app &ldquo;Report a site&rdquo; link or by emailing <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a>. See <a href="takedown.html">Notice &amp; Takedown</a> for the formal notice procedure (DMCA and EU DSA).</li>
+      <li><strong>Anyone can report</strong> a name via the in-app &ldquo;Report a site&rdquo; link or by emailing <a href="mailto:panmauk@panmox.org">panmauk@panmox.org</a>. See <a href="takedown.html">Notice &amp; Takedown</a> for the formal notice procedure (DMCA and EU DSA).</li>
       <li>We aim to <strong>review reports within 72 hours</strong>.</li>
-      <li>If a report is upheld, the name is <strong>revoked</strong>: a cryptographically signed deletion record is broadcast so the content&rsquo;s chunks are purged from nodes across the network, and the name stops resolving.</li>
+      <li>If a report is upheld, the name is <strong>revoked</strong>: we no longer renew it, it expires within about 7 days, and we send a signed delete order. Computers running Studio follow it if they are online. Computers running Relay don’t yet. We can’t promise that every copy is gone.</li>
       <li>We will provide the affected publisher a brief statement of reasons where required by the EU Digital Services Act, and you may appeal (see &sect;8).</li>
     </ul>
 
@@ -91,7 +91,7 @@
     <p>We may revoke a name, suspend, or terminate an account that violates these Terms or the law. If you believe a revocation or suspension was a mistake, <strong>appeal to <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a></strong>; we will review in good faith.</p>
 
     <h2>9. Open-source software; no warranty</h2>
-    <p>AltNet Studio and the AltNet protocol are free, open-source software licensed under the <strong>GNU General Public License v3</strong>. The software is provided <strong>&ldquo;AS IS&rdquo;, without warranty of any kind</strong>, to the fullest extent permitted by law. We do not guarantee the network will be available, that content will remain reachable, or that the software is free of defects.</p>
+    <p>AltNet Studio’s and AltNet’s own code is free, open-source software licensed under the <strong>GNU General Public License v3</strong>. The parts they build on keep their own licences. The software is provided <strong>&ldquo;AS IS&rdquo;, without warranty of any kind</strong>, to the fullest extent permitted by law. We do not guarantee the network will be available, that content will remain reachable, or that the software is free of defects.</p>
 
     <h2>10. Limitation of liability</h2>
     <p>To the fullest extent permitted by applicable law, we are not liable for indirect, incidental, or consequential damages, for loss of data, or for content published by users or served by nodes. Nothing in these Terms limits liability that cannot be limited by law (including for death, personal injury, or fraud caused by us). Your mandatory rights as a consumer under Czech and EU law are unaffected.</p>
@@ -113,7 +113,7 @@
 </div>
 
 <footer>
-  &copy; 2026 PANMOX &middot; ALL RIGHTS RESERVED
+  © 2026 PANMOX
 </footer>
 
 <script>

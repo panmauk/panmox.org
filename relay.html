@@ -13,9 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <title>AltNet Relay &mdash; PANMOX</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{--ink:#080d1b;--paper:#ebe2d0;--paper-dim:#b9b09e;--paper-mute:#6a6e7c;--rule:rgba(235,226,208,0.08);--cyan:#00e5ff;--magenta:#ff3d8b;--jade:#00ff88;--amber:#ff8c00;--violet:#b765ff;--serif:'Fraunces',serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;cursor:none}::selection{background:var(--cyan);color:var(--ink)}
@@ -218,13 +216,6 @@ h3.sub{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.8vw,38px)
 .dl-size{display:block;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--paper-mute)}
 .dl-ver{text-align:center}.dl-ver a{color:var(--paper-mute)}.dl-ver a:hover{color:var(--cyan)}
 .dl-ver{margin-top:22px;font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--paper-mute)}
-.notify{margin:56px auto 0;max-width:560px;text-align:center}
-.notify-q{font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);letter-spacing:-.5px;margin-bottom:18px}
-.notify-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.notify-form input{flex:1 1 240px;max-width:320px;padding:14px 20px;border-radius:999px;border:1px solid rgba(235,226,208,.25);background:rgba(8,13,27,.6);color:var(--paper);font-family:var(--mono);font-size:13px;outline:none;transition:border-color .25s,box-shadow .25s}
-.notify-form input:focus{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.3)}
-.notify-msg{margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--paper-mute);min-height:1.5em}
-.notify-msg.ok{color:var(--cyan)}
 
 /* ═════════ faq ═════════ */
 .faq{max-width:820px;margin:48px auto 0;border-top:1px solid var(--rule)}
@@ -339,7 +330,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <a class="btn" href="#launch"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg>Watch the launch</a>
     <a class="btn" href="https://github.com/panmauk/AltNet-Relay" target="_blank" rel="noopener">View source</a>
   </div>
-  <div class="hero-note">Free account &middot; Out now for Windows and Linux &middot; Mac later in October</div>
+  <div class="hero-note">Free account &middot; Out now for Windows and Linux &middot; Mac version planned</div>
 </header>
 <div class="hero-shot rv">
   <div class="frame"><img src="assets/relay/02-welcome-tour.png" width="2880" height="1800" alt="The welcome screen of AltNet Relay: private messages and calls with the people you choose." fetchpriority="high"></div>
@@ -353,7 +344,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <h2 class="big">See it in <em>two minutes.</em></h2>
     </div>
     <div class="film rv">
-      <iframe src="https://www.youtube-nocookie.com/embed/cy51IFVpRz8" title="Nobody in the Middle | PANMOX" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+      <button type="button" class="yt-load" data-yt="cy51IFVpRz8" data-title="Nobody in the Middle | PANMOX"><span class="yt-play" aria-hidden="true">&#9654;</span><span>Play &ldquo;Nobody in the Middle&rdquo;</span><small>Clicking loads the video from YouTube (Google).</small></button>
     </div>
   </div>
 </section>
@@ -365,7 +356,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <div class="copy">
         <div class="kicker rv">// Private by design</div>
         <h2 class="big rv">Locked before it leaves.<br><em>Opened only by them.</em></h2>
-        <p class="lead rv">Your message is locked on your computer before it is sent. Only the person you wrote to has the key to open it. Nobody in between can read it. <strong>Not even us.</strong></p>
+        <p class="lead rv">Your message is locked on your computer before it is sent. Only the person you wrote to has the key to open it. Nobody in between can read it. <strong>We can’t either,</strong> unless someone in the chat reports it to us.</p>
       </div>
       <figure class="shot rv d1">
         <div class="frame"><img src="assets/relay/03-chat.png" width="2880" height="1800" alt="A one-to-one chat in AltNet Relay." loading="lazy"></div>
@@ -390,8 +381,8 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 
     <div class="split rev" style="margin-top:110px">
       <div class="copy rv">
-        <h2 class="big" style="font-size:clamp(30px,3.6vw,52px)">No company can read<br><em>your conversations.</em></h2>
-        <p class="lead">Messages travel across the AltNet network, a web of computers. Your conversations stay with the people in them. The only copy we keep is the one that lets you sign in on another computer &mdash; locked with your password, so we can&rsquo;t open it.</p>
+        <h2 class="big" style="font-size:clamp(30px,3.6vw,52px)">We can’t read<br><em>your conversations.</em></h2>
+        <p class="lead">Messages travel across the AltNet network, a web of computers. Your conversations stay with the people in them, unless one of them reports messages to us. We keep one copy so you can sign in on another computer, unless you turn it off. It is locked with your account password. Our server receives that password when you sign in but doesn’t store it. Relay has not had an independent security audit yet.</p>
         <a class="more" href="technical.html#relay">How it works, in detail &rarr;</a>
       </div>
       <div class="rv d1">
@@ -596,8 +587,8 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
         <p class="lead rv">Notifications tell you <strong>who</strong> wrote &mdash; never <strong>what</strong> they wrote.</p>
         <ul class="ticks rv">
           <li>Your conversations live <strong>on your computer.</strong> The copy for signing in elsewhere is locked with your password.</li>
-          <li>No ads. No tracking. Your data isn&rsquo;t sold.</li>
-          <li>Leave any time: delete your account and everything on your computer goes with it.</li>
+          <li>The app has no ads and no tracking by us. Your data isn&rsquo;t sold.</li>
+          <li>Leave any time: delete your account and Relay’s data on your computer goes with it. Messages other people have stay with them.</li>
         </ul>
       </div>
       <figure class="shot rv d1">
@@ -621,7 +612,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <div class="dl rv" id="dl">
       <div class="dl-row">
         <div class="dl-os">Windows<small>Windows 10 and 11, 64-bit</small></div>
-        <div class="dl-how">Windows warns that the installer isn&rsquo;t signed yet. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</div>
+        <div class="dl-how">Windows may warn you, because we don’t have a code-signing certificate yet.</div>
         <div class="dl-act"><a class="btn primary" href="https://github.com/panmauk/AltNet-Relay/releases/download/v1.0.8/AltNetRelay-Setup-1.0.8.exe">Download .exe</a><span class="dl-size">5.9 MB</span></div>
       </div>
       <div class="dl-row">
@@ -636,19 +627,11 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       </div>
       <div class="dl-row soon">
         <div class="dl-os">Mac</div>
-        <div class="dl-act"><span class="dl-date">Later in October</span></div>
+        <div class="dl-act"><span class="dl-date">Planned</span></div>
       </div>
     </div>
-    <p class="dl-ver">Version 1.0.8 &middot; Updates itself &middot; <a href="https://github.com/panmauk/AltNet-Relay" target="_blank" rel="noopener">Source code</a></p>
+    <p class="dl-ver">Version 1.0.8 &middot; Updates itself on Windows · <a href="https://github.com/panmauk/AltNet-Relay" target="_blank" rel="noopener">Source code</a></p>
     <!-- RELAY-DOWNLOADS:END -->
-    <div class="notify rv" id="notify">
-      <p class="notify-q">Want to hear when the Mac version is out?</p>
-      <div class="notify-form">
-        <input type="email" id="nlEmail" placeholder="your@email.com" aria-label="Email address">
-        <button class="btn primary" id="nlGo">Tell me</button>
-      </div>
-      <p class="notify-msg" id="nlMsg">One email when something ships. Nothing else.</p>
-    </div>
   </div>
 </section>
 
@@ -661,11 +644,11 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     </div>
     <div class="faq rv">
       <details><summary>Is it free?</summary><p>Yes. The account is free, and there are no ads.</p></details>
-      <details><summary>Can I see the code?</summary><p>Yes. AltNet Relay is open source under GPL v3. The code is on <a href="https://github.com/panmauk/AltNet-Relay" target="_blank" rel="noopener">GitHub</a>.</p></details>
+      <details><summary>Can I see the code?</summary><p>Yes. AltNet Relay’s own code is open source under GPL v3. The parts it builds on keep their own licences. The code is on <a href="https://github.com/panmauk/AltNet-Relay" target="_blank" rel="noopener">GitHub</a>.</p></details>
       <details><summary>Do I need a phone number?</summary><p>No. You sign up with an email and choose a name, like @rob. People find you by that name.</p></details>
       <details><summary>Can PANMOX read my messages?</summary><p>No. Your messages are locked on your computer before they leave, and only the person you write to can open them. We can&rsquo;t read them either.</p></details>
       <details><summary>What happens if I lose my computer?</summary><p>Just sign in on another computer. Your account, @name and conversations come with you, from a copy locked with your password that we can&rsquo;t open. If you turned that copy off in Account, you can start fresh there with the same @name.</p></details>
-      <details><summary>Is there a phone app?</summary><p>Not yet. AltNet Relay is for computers: Windows and Linux now, and Mac later in October.</p></details>
+      <details><summary>Is there a phone app?</summary><p>Not yet. AltNet Relay is for computers: Windows and Linux now. A Mac version is planned.</p></details>
       <details><summary>Why does Windows warn me?</summary><p>The installer isn&rsquo;t signed yet, so Windows doesn&rsquo;t recognise it and shows a warning. The download section shows what to click.</p></details>
       <details><summary>How do I delete my account?</summary><p>Go to Account, then Delete account. It removes your account and everything on your computer. Your @name is never given to anyone else, so nobody can pose as you.</p></details>
     </div>
@@ -674,7 +657,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 
 <footer>
   <div class="ftxt">&copy; 2026 PANMOX &nbsp;&middot;&nbsp; <a href="index.html">Home</a> &nbsp;&middot;&nbsp; <a href="technical.html">Technical</a> &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a></div>
-  <div class="tm">PANMOX&trade;, AltNet&trade;, AltNet Relay&trade;, AltNet Studio&trade;, LostEngine&trade;, NeuralXP&trade;, OverByte&trade;, and LinuxSimplify&trade; are trademarks of PANMOX. All other trademarks are property of their respective owners.</div>
+  <div class="tm">PANMOX, AltNet, AltNet Relay, AltNet Studio, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
 </footer>
 
 <script>
@@ -718,34 +701,10 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     if (e.key === 'ArrowLeft') { pick(false); tP.focus(); }
   });
 
-  // ── Hear when it's out: the site's newsletter list ──
-  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpiLx3ns4NCbid78rKH4xSn4ST4BYJ4oK_xI44ogJXF6RIoFYr7nl1vR3rTajqngAf/exec';
-  var nlEmail = document.getElementById('nlEmail'), nlMsg = document.getElementById('nlMsg');
-  function subscribe(){
-    var v = nlEmail.value.trim();
-    if (!v || v.indexOf('@') === -1) { nlEmail.style.borderColor = '#ff3d8b'; return; }
-    nlEmail.style.borderColor = '';
-    nlMsg.textContent = '// Sending\u2026';
-    fetch(SCRIPT_URL + '?email=' + encodeURIComponent(v))
-      .then(function(r){ return r.text(); })
-      .then(function(res){ nlMsg.className = 'notify-msg ok'; nlMsg.textContent = res === 'exists' ? '// Already on the list //' : '// You\u2019re in. We\u2019ll tell you when it\u2019s out. //'; })
-      .catch(function(){ nlMsg.textContent = '// Network error \u2014 try again //'; });
-  }
-  document.getElementById('nlGo').addEventListener('click', subscribe);
-  nlEmail.addEventListener('keydown', function(e){ if (e.key === 'Enter') subscribe(); });
 })();
 </script>
 <script src="nav-more.js?v=2"></script>
 <script src="waterline.js?v=2"></script>
-<script>
-/* YouTube refuses embeds on pages opened from disk (file://, no web address). There, show a link instead; online the player stays as it is. */
-if (location.protocol === 'file:') document.querySelectorAll('iframe[src*="youtube-nocookie.com/embed/"]').forEach(function (f) {
-  var id = f.src.split('/embed/')[1].split(/[?&#]/)[0], a = document.createElement('a');
-  a.href = 'https://www.youtube.com/watch?v=' + id; a.target = '_blank'; a.rel = 'noopener';
-  a.textContent = '▶  Watch on YouTube';
-  a.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 13px/1 ui-monospace,monospace;letter-spacing:3px;text-transform:uppercase;color:#ebe2d0;text-decoration:none;background:#05070d';
-  f.replaceWith(a);
-});
-</script>
+<script src="yt-load.js"></script>
 </body>
 </html>
