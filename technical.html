@@ -640,7 +640,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li>Supports Ubuntu, Lubuntu, Linux Mint, Fedora, Pop!_OS, Zorin OS, Arch Linux, EndeavourOS, Debian and Trisquel.</li>
       <li>Finds the latest ISO by reading each project&rsquo;s official release directory or mirror (for example <code>releases.ubuntu.com</code>, the kernel.org Linux Mint mirror, <code>dl.fedoraproject.org</code>), so links don&rsquo;t go stale.</li>
       <li>Each distribution has minimum and recommended RAM and disk figures; the scanned hardware gives every distribution a fit score, and the list is sorted by it.</li>
-      <li>Downloads are checked against SHA-256 checksums, and the ISO is deleted after flashing.</li>
+      <li>Downloads are checked against SHA-256 checksums where the project publishes them, and the ISO is deleted after flashing.</li>
       <li><strong>Windows:</strong> reads the hardware through WMI (<code>Win32_Processor</code>, <code>Win32_PhysicalMemory</code>, <code>Win32_VideoController</code>, <code>Win32_DiskDrive</code>), clears the stick with <code>diskpart clean</code>, locks and dismounts its volumes, and writes the image raw to <code>\\.\PhysicalDriveN</code>. Needs administrator rights.</li>
       <li><strong>Linux:</strong> lists drives with <code>lsblk</code>, unmounts the stick&rsquo;s partitions, writes with <code>dd bs=4M conv=fsync</code>, then <code>sync</code> and <code>partprobe</code>, elevating through <code>pkexec</code>.</li>
       <li>Both builds are self-contained single-file executables (Windows x64; Linux x64 and ARM64).</li>
@@ -712,7 +712,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <section class="p" id="overbyte">
     <h2 class="prod">Over<em>Byte</em></h2>
     <p class="prod-sum">Makes files bigger on purpose, while keeping them usable. Plain-words version: the <a href="overbyte.html">OverByte page</a>.</p>
-    <div class="prod-meta"><span>v1.0.1</span><span>C# &middot; .NET 10 &middot; WinForms</span><span>Windows x64</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/OverByte" rel="noopener">Source</a></div>
+    <div class="prod-meta"><span>v1.0.1</span><span>C# &middot; .NET 10</span><span>Windows: WinForms &middot; Linux: Avalonia</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/OverByte" rel="noopener">Source</a></div>
     <h3 id="overbyte-padding">Padding that keeps the file valid</h3>
     <ul class="facts">
       <li>The original bytes are left intact. The padding goes where each format&rsquo;s readers skip it, chosen by file extension:</li>
