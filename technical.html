@@ -449,7 +449,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li><strong>Sessions:</strong> the app stores a session token and a key made from the password, which locks the copy. That key stays on the computer even if the copy is turned off. The password itself is never stored.</li>
       <li><strong>Conversations, contacts and keys</strong> live on the user&rsquo;s computer. Messages also leave it in sealed form: they are stored on the network, on other people&rsquo;s computers and ours. Apart from that, and from messages someone chooses to attach to a report, the only copy that leaves it is the locked copy below. PANMOX doesn&rsquo;t store the password that opens it.</li>
       <li><strong>Notifications</strong> never contain message text.</li>
-      <li><strong>Deleting an account</strong> needs an emailed code, the password, the account&rsquo;s name and a final confirmation. Each step is checked on the server. It removes the account and the server&rsquo;s record, erases the local data folder, and keeps the @name reserved forever.</li>
+      <li><strong>Deleting an account</strong> needs an emailed code, the password, the account&rsquo;s name and a final confirmation. Each step is checked on the server. It removes the account, the Relay server&rsquo;s account record and the locked copy, erases the local data folder, and keeps the @name reserved forever. Moderation logs, reports, older server backups and any <code>.alt</code> sites can stay; the <a href="legal/relay/privacy/">privacy policy</a> lists what.</li>
       <li><strong>Signing in on another computer:</strong> the app keeps a locked copy of the account on the Relay server: identity keys, contacts and conversations. It is sealed on the user&rsquo;s computer with <strong>AES-256-GCM</strong> under a key from <strong>PBKDF2-SHA256</strong> (600,000 rounds, random salt), refreshed automatically after changes, and at most 8 MB. Signing in elsewhere downloads and unlocks it with the password. One computer at a time: each install has a random device ID, signing in claims the account, and the previous computer signs itself out. Before sending, the new computer catches up each conversation&rsquo;s outgoing chain from the network. Users can turn the copy off (it is deleted), or start fresh with new keys and the same @name.</li>
       <li><strong>Infrastructure:</strong> one VPS (Oracle Cloud, Frankfurt) runs the seed node, the Relay server (names, reports, bans), the account service and the call relay. Email is sent through Zoho (EU).</li>
     </ul>
@@ -480,7 +480,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <h3 id="relay-app">The app</h3>
     <ul class="facts">
       <li>Written in <strong>Go</strong>, with a desktop shell built on <strong>Wails v2</strong>. The interface runs in the system&rsquo;s own web engine: WebView2 on Windows, WebKitGTK 4.1 on Linux, WKWebView on macOS.</li>
-      <li>It has no analytics, no third-party scripts and no web fonts.</li>
+      <li>We put no analytics, third-party scripts or web fonts in it. On Windows, Microsoft&rsquo;s WebView2 component collects diagnostic data for Microsoft.</li>
       <li>There is a tray icon on Windows. The app starts with the computer through the Run key (Windows), a LaunchAgent (macOS) or XDG autostart (Linux).</li>
     </ul>
     <h4>Requirements</h4>
@@ -642,7 +642,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li>Supports Ubuntu, Lubuntu, Linux Mint, Fedora, Pop!_OS, Zorin OS, Arch Linux, EndeavourOS, Debian and Trisquel.</li>
       <li>Finds a current ISO from each project&rsquo;s release directory, a mirror or, for Pop!_OS, its build API (for example <code>releases.ubuntu.com</code>, the kernel.org Linux Mint mirror, <code>dl.fedoraproject.org</code>). If that fails, it uses a link built into the app, which can be older.</li>
       <li>Each distribution has a minimum and a recommended RAM figure and a minimum disk figure; the scanned hardware gives every distribution a fit score, and the list is sorted by it. Distributions that don&rsquo;t fit are left out, and recommended ones come first. The Linux versions LinuxSimplify downloads are for 64-bit Intel and AMD PCs. On an ARM computer you can make a USB stick for such a PC, but not for the ARM computer itself.</li>
-      <li>Downloads are checked against SHA-256 or SHA-512 checksums where the project publishes them, and the ISO is deleted after flashing.</li>
+      <li>Downloads are checked against the project&rsquo;s SHA-256 or SHA-512 checksum when one is published and can be fetched; otherwise the app says it could not verify the download. The ISO is deleted after a successful flash.</li>
       <li><strong>Windows:</strong> reads the hardware through WMI (<code>Win32_Processor</code>, <code>Win32_PhysicalMemory</code>, <code>Win32_VideoController</code>, <code>Win32_DiskDrive</code>), clears the stick with <code>diskpart clean</code>, locks and dismounts its volumes, and writes the image raw to <code>\\.\PhysicalDriveN</code>. Needs administrator rights.</li>
       <li><strong>Linux:</strong> lists drives with <code>lsblk</code>, unmounts the stick&rsquo;s partitions, writes with <code>dd bs=4M conv=fsync</code>, then <code>sync</code> and <code>blockdev --rereadpt</code>, elevating through <code>pkexec</code>.</li>
       <li>Both builds are self-contained, so .NET doesn&rsquo;t have to be installed (Windows x64; Linux x64 and ARM64).</li>
@@ -682,14 +682,14 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 
     <h4>Licences</h4>
     <ul class="facts">
-      <li>llama.cpp / ggml and cpp-httplib: MIT. Qwen2.5 model: Apache 2.0. GCC runtime: GPL v3 with the runtime exception. Full texts ship with the installer.</li>
+      <li>llama.cpp / ggml and cpp-httplib: MIT. Qwen2.5 model: Apache 2.0. GCC runtime: GPL v3 with the runtime exception. The Windows installer contains these licence texts. The Linux packages contain the GPL, llama.cpp, Qwen2.5 and Apache 2.0 texts.</li>
     </ul>
 
   </section>
 
   <section class="p" id="lostengine">
     <h2 class="prod">Lost<em>Engine</em></h2>
-    <p class="prod-sum">A joke search engine: three modes, every answer wrong on purpose. Plain-words version: the <a href="lostengine.html">LostEngine page</a>.</p>
+    <p class="prod-sum">A joke search engine: three modes, none of which gives you what you searched for. Plain-words version: the <a href="lostengine.html">LostEngine page</a>.</p>
     <div class="prod-meta"><span>JavaScript</span><span>Cloudflare Pages + Functions</span><span>GPL-3.0</span><a href="https://github.com/panmauk/LostEngine" rel="noopener">Source</a></div>
     <h3 id="lostengine-arch">How it works</h3>
     <ul class="facts">
@@ -707,7 +707,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     </ul>
     <dl class="limits">
       <dt>Your query leaves the site</dt>
-      <dd>To make the answers, your search text is sent to Groq. To find videos and pictures, DuckDuckGo and Bing receive search words that can be yours, a related word or a random one. The front-end code sets no cookies, uses no local storage and has no analytics.</dd>
+      <dd>To make the answers, your search text is sent to Groq, except in &ldquo;Searching something&rdquo;, where only the random word is sent, and for a few fixed answers. To find videos and pictures, DuckDuckGo and Bing receive search words that can be yours, a related word or a random one. The front-end code sets no cookies, uses no local storage and has no analytics.</dd>
     </dl>
 
   </section>
