@@ -642,7 +642,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li>Each distribution has minimum and recommended RAM and disk figures; the scanned hardware gives every distribution a fit score, and the list is sorted by it. Distributions that don&rsquo;t fit are left out, and recommended ones come first.</li>
       <li>Downloads are checked against SHA-256 or SHA-512 checksums where the project publishes them, and the ISO is deleted after flashing.</li>
       <li><strong>Windows:</strong> reads the hardware through WMI (<code>Win32_Processor</code>, <code>Win32_PhysicalMemory</code>, <code>Win32_VideoController</code>, <code>Win32_DiskDrive</code>), clears the stick with <code>diskpart clean</code>, locks and dismounts its volumes, and writes the image raw to <code>\\.\PhysicalDriveN</code>. Needs administrator rights.</li>
-      <li><strong>Linux:</strong> lists drives with <code>lsblk</code>, unmounts the stick&rsquo;s partitions, writes with <code>dd bs=4M conv=fsync</code>, then <code>sync</code> and <code>partprobe</code>, elevating through <code>pkexec</code>.</li>
+      <li><strong>Linux:</strong> lists drives with <code>lsblk</code>, unmounts the stick&rsquo;s partitions, writes with <code>dd bs=4M conv=fsync</code>, then <code>sync</code> and <code>blockdev --rereadpt</code>, elevating through <code>pkexec</code>.</li>
       <li>Both builds are self-contained, so .NET doesn&rsquo;t have to be installed (Windows x64; Linux x64 and ARM64).</li>
     </ul>
 
@@ -693,7 +693,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li>A static front end (HTML, CSS and plain JavaScript) on <strong>Cloudflare Pages</strong>, plus one server function, <code>search-stream</code>.</li>
       <li>Answers stream to the browser as <strong>Server-Sent Events</strong>, read with <code>fetch</code> and a stream reader, so text appears as it is written.</li>
       <li>The text comes from <strong>Groq</strong>&rsquo;s OpenAI-compatible chat API, model <code>llama-3.1-8b-instant</code>. The API key is a Cloudflare secret, never in the page.</li>
-      <li>Images, videos and links come from <strong>DuckDuckGo</strong> and <strong>Bing</strong> image search, with a Google search link as the fallback.</li>
+      <li>Videos come from <strong>DuckDuckGo</strong> and pictures from <strong>Bing</strong> image search. The link result is always a Google search link.</li>
     </ul>
 
     <h3 id="lostengine-modes">The three modes</h3>
