@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpeg" href="../../assets/favicon.jpg">
+<link rel="apple-touch-icon" href="../../assets/favicon.jpg">
+<meta name="description" content="The licences of PANMOX code, fonts and the parts made by others.">
+<title>Licences and Credits &mdash; PANMOX</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="grid-bg"></div>
+<div class="mesh"><div class="mesh-blob c"></div><div class="mesh-blob m"></div></div>
+<div class="stars" id="stars"></div>
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="../../index.html" class="nav-logo">PANMOX</a>
+    <ul class="nav-links">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../about.html">About</a></li>
+      <li><a href="../index.html" class="active">Legal</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="title-block">
+    <div class="title-kicker"><a href="../index.html" class="home-back">&larr; Legal</a> &nbsp;&middot;&nbsp; Licences</div>
+    <h1 class="doc-title">Licences and <em>credits.</em></h1>
+    <div class="title-meta">
+      <span><strong>Last updated:</strong> 25 December 2026</span>
+    </div>
+  </div>
+
+  <div class="doc">
+<p><strong>Our code.</strong> The code we wrote for our apps and this website is free software under the GNU General Public License, version 3. Each repository contains the full text.</p>
+<p><strong>Not open source:</strong> the AltNet account service that runs on our server, and <em>The Measure of a Machine</em>.</p>
+<p><strong>Parts made by others</strong> keep their own licences:</p>
+<ul>
+  <li><strong>LinuxSimplify and OverByte for Windows</strong> include Microsoft .NET files that are not open source. They are covered by Microsoft’s <a href="https://dotnet.microsoft.com/en-us/dotnet_library_license.htm" target="_blank" rel="noopener">.NET Library License</a> and, for one file in LinuxSimplify, the Windows SDK licence.</li>
+  <li><strong>AltNet Relay:</strong> see its <a href="../../legal/relay/licences/">list of components</a>.</li>
+  <li><strong>AltNet Studio</strong> uses the Nunito font (SIL Open Font License 1.1) and open-source Go components under the MIT, BSD, ISC and Apache 2.0 licences.</li>
+  <li><strong>NeuralXP</strong> uses llama.cpp and cpp-httplib (MIT) and the Qwen2.5 model (Apache 2.0). The full texts are in its installer.</li>
+</ul>
+<p><strong>Not covered by the GPL:</strong> our name, logos and texts, © 2026 Gabriel Wenzel.</p>
+<h2>Fonts on this website</h2>
+<p>Fraunces, Inter Tight and JetBrains Mono are used under the SIL Open Font License 1.1: <a href="../../assets/fonts/OFL-fraunces.txt">Fraunces</a>, <a href="../../assets/fonts/OFL-intertight.txt">Inter Tight</a>, <a href="../../assets/fonts/OFL-jetbrainsmono.txt">JetBrains Mono</a>.</p>
+<h2>Names</h2>
+<p>PANMOX, AltNet, AltNet Relay, AltNet Studio, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners. NeuralXP is not affiliated with Microsoft.</p>
+<p>Did we miss a credit? Write to <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a>.</p>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="../../legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="../../legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="../../legal/takedown.html">Report content</a> &nbsp;&middot;&nbsp; <a href="../../legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="../../legal/licences/">Licences</a>
+</footer>
+
+<script>
+(function(){var c=document.getElementById('stars');for(var i=0;i<60;i++){var s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.width=s.style.height=(Math.random()*2+.4)+'px';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(Math.random()*3+2.5)+'s';c.appendChild(s);}})();
+(function(){var dot=document.getElementById('cDot'),ring=document.getElementById('cRing');if(!dot||!ring)return;var x=0,y=0,rx=0,ry=0;window.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;dot.style.left=x+'px';dot.style.top=y+'px';});function tick(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);}requestAnimationFrame(tick);document.querySelectorAll('a, button').forEach(function(el){el.addEventListener('mouseenter',function(){dot.classList.add('hover');ring.classList.add('hover');});el.addEventListener('mouseleave',function(){dot.classList.remove('hover');ring.classList.remove('hover');});});})();
+</script>
+<script src="../../waterline.js?v=2"></script>
+</body>
+</html>

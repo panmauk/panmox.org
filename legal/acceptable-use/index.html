@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpeg" href="../../assets/favicon.jpg">
+<link rel="apple-touch-icon" href="../../assets/favicon.jpg">
+<meta name="description" content="What you may not do on AltNet.">
+<title>Acceptable Use &mdash; PANMOX</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="grid-bg"></div>
+<div class="mesh"><div class="mesh-blob c"></div><div class="mesh-blob m"></div></div>
+<div class="stars" id="stars"></div>
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="../../index.html" class="nav-logo">PANMOX</a>
+    <ul class="nav-links">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../about.html">About</a></li>
+      <li><a href="../index.html" class="active">Legal</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="title-block">
+    <div class="title-kicker"><a href="../index.html" class="home-back">&larr; Legal</a> &nbsp;&middot;&nbsp; Rules</div>
+    <h1 class="doc-title">Acceptable <em>use.</em></h1>
+    <div class="title-meta">
+      <span><strong>Last updated:</strong> 25 December 2026</span>
+    </div>
+  </div>
+
+  <div class="doc">
+<p>This applies to names, sites and nodes on AltNet. Relay users also follow the <a href="../../legal/relay/community-guidelines/">Relay community guidelines</a>.</p>
+<h2>Never, under any circumstances</h2>
+<ul>
+  <li><strong>Sexual content involving anyone under 18.</strong> We act against it and report it to the police. Don’t send us the material; send us the name or address.</li>
+  <li><strong>Terrorist content:</strong> calls to commit terrorist acts, recruitment, instructions for attacks, or praise meant to incite them. We remove it when we learn of it, as far as we technically can. We follow official removal orders within the time the law sets, as far as we technically can. We use no automatic detection.</li>
+  <li><strong>Threats to someone’s life or safety.</strong></li>
+</ul>
+<h2>Not allowed</h2>
+<ul>
+  <li><strong>Impersonation:</strong> pretending to be another person, business or public body. Parody is fine if visitors can tell at once.</li>
+  <li><strong>Fraud and phishing:</strong> fake sign-in pages, fake shops, stealing passwords or money.</li>
+  <li><strong>Malware:</strong> software that harms, spies on or takes over a device without its owner’s permission. Security research is fine if it is clearly marked and can’t infect visitors by accident.</li>
+  <li><strong>Spam:</strong> bulk messages that people didn’t ask for, or many names or accounts made to flood the network.</li>
+  <li><strong>Copyright and other rights:</strong> publishing work you have no right to publish. What the law allows, such as quotation, parody or public-domain work, is fine.</li>
+  <li><strong>Private and intimate material:</strong> publishing someone’s intimate images or private data without their permission.</li>
+  <li><strong>Harassment and incitement:</strong> stalking, bullying, or stirring up violence or hatred against people.</li>
+  <li><strong>Illegal goods and services.</strong></li>
+  <li><strong>Attacks on the network:</strong> overloading it, faking many identities, spreading false records, using a node to spy on or change other people’s traffic, breaking into accounts or getting around a suspension.</li>
+  <li><strong>False reports</strong> made to silence somebody.</li>
+  <li><strong>Anything else that is illegal</strong> under Czech law, EU law or the law that applies to you.</li>
+</ul>
+<h2>What happens</h2>
+<p>Anyone can <a href="../../legal/takedown.html">report a site or a name</a>. Section 9 of the <a href="../../legal/terms.html">terms</a> says what we may do and how to appeal.</p>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="../../legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="../../legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="../../legal/takedown.html">Report content</a> &nbsp;&middot;&nbsp; <a href="../../legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="../../legal/licences/">Licences</a>
+</footer>
+
+<script>
+(function(){var c=document.getElementById('stars');for(var i=0;i<60;i++){var s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.width=s.style.height=(Math.random()*2+.4)+'px';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(Math.random()*3+2.5)+'s';c.appendChild(s);}})();
+(function(){var dot=document.getElementById('cDot'),ring=document.getElementById('cRing');if(!dot||!ring)return;var x=0,y=0,rx=0,ry=0;window.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;dot.style.left=x+'px';dot.style.top=y+'px';});function tick(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);}requestAnimationFrame(tick);document.querySelectorAll('a, button').forEach(function(el){el.addEventListener('mouseenter',function(){dot.classList.add('hover');ring.classList.add('hover');});el.addEventListener('mouseleave',function(){dot.classList.remove('hover');ring.classList.remove('hover');});});})();
+</script>
+<script src="../../waterline.js?v=2"></script>
+</body>
+</html>

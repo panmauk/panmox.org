@@ -204,7 +204,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <div><h4><a href="#studio">AltNet Studio</a></h4>
     <ul>
       <li><a href="#studio-arch">Architecture</a></li>
-      <li><a href="#studio-alt">.alt in any browser</a></li>
+      <li><a href="#studio-alt">.alt in your browser</a></li>
       <li><a href="#studio-accounts">Accounts</a></li>
     </ul></div>
     <div><h4><a href="#linuxsimplify">LinuxSimplify</a></h4>
@@ -587,7 +587,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 
   <section class="p" id="studio">
     <h2 class="prod">AltNet <em>Studio</em></h2>
-    <p class="prod-sum">The desktop app that runs an AltNet node, makes <code>.alt</code> addresses open in any browser, and lets approved accounts publish sites. Plain-words version: the <a href="studio.html">Studio page</a>.</p>
+    <p class="prod-sum">The desktop app that runs an AltNet node, makes <code>.alt</code> addresses open in your browser, and lets people with an approved name publish sites. Plain-words version: the <a href="studio.html">Studio page</a>.</p>
     <div class="prod-meta"><span>v1.0</span><span>Go 1.23 &middot; Wails v2 &middot; vanilla JS</span><span>Windows &middot; Linux</span><span>GPL-3.0</span><a href="https://github.com/panmauk/AltNet-Studio" rel="noopener">Source</a></div>
     <h3 id="studio-arch">How it is put together</h3>
     <ul class="facts">
@@ -598,7 +598,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li>Closing the window hides it; the node keeps running. Studio starts with the computer through the <code>Run</code> key (Windows) or XDG autostart (Linux).</li>
     </ul>
 
-    <h3 id="studio-alt">Making <code>.alt</code> work in any browser</h3>
+    <h3 id="studio-alt">Making <code>.alt</code> work in your browser</h3>
     <ul class="facts">
       <li><strong>Windows:</strong> an NRPT (Name Resolution Policy Table) rule sends every <code>*.alt</code> query to the node&rsquo;s resolver on <code>127.0.0.53:53</code>, which answers <code>127.0.0.1</code>; the local gateway then serves the site. The rule is installed once through an elevated PowerShell (one UAC prompt) and survives reboots.</li>
       <li><strong>Linux:</strong> <code>127.0.0.53</code> belongs to systemd-resolved, so the node&rsquo;s resolver listens on <code>127.0.0.1:5354</code> and Studio adds <code>/etc/systemd/resolved.conf.d/altnet-alt.conf</code> with <code>Domains=~alt</code>, a routing-only domain: only <code>.alt</code> goes there, every other name resolves as before.</li>
@@ -734,7 +734,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 </div>
 
 <footer>
-  <div class="ftxt">&copy; 2026 PANMOX &nbsp;&middot;&nbsp; <a href="index.html">Home</a> &nbsp;&middot;&nbsp; <span><a href="relay.html">AltNet Relay</a> &nbsp;&middot;&nbsp; </span><a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a></div>
+  <div class="ftxt">&copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="legal/takedown.html">Report content</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="legal/licences/">Licences</a></div>
   <div class="tm">PANMOX, AltNet, AltNet Relay, AltNet Studio, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
 </footer>
 

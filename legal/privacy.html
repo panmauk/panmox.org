@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/jpeg" href="../assets/favicon.jpg">
 <link rel="apple-touch-icon" href="../assets/favicon.jpg">
-<meta name="description" content="AltNet — Privacy Policy. GDPR compliance for the panmox.org account service.">
+<meta name="description" content="What personal data panmox.org, the AltNet account, Studio and our other apps involve, why, for how long, and your rights.">
 <title>Privacy Policy &mdash; PANMOX</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -32,104 +32,104 @@
 <div class="wrap">
 
   <div class="title-block">
-    <div class="title-kicker"><a href="index.html" class="home-back">&larr; Legal</a> &nbsp;&middot;&nbsp; 01 / GDPR</div>
-    <h1 class="doc-title">AltNet &mdash; <em>Privacy Policy.</em></h1>
+    <div class="title-kicker"><a href="index.html" class="home-back">&larr; Legal</a> &nbsp;&middot;&nbsp; Privacy</div>
+    <h1 class="doc-title">Privacy <em>Policy.</em></h1>
     <div class="title-meta">
-      <span><strong>Effective:</strong> 31 May 2026</span>
-      <span><strong>Updated:</strong> 31 May 2026</span>
+      <span><strong>Last updated:</strong> 25 December 2026</span>
     </div>
   </div>
 
   <div class="doc">
-
-    <blockquote>
-      This policy explains what personal data AltNet&rsquo;s account service collects, why, and your rights under the EU General Data Protection Regulation (GDPR). It covers the <strong>panmox.org account / registration service</strong> (the &ldquo;Service&rdquo;). The AltNet peer-to-peer network itself is account-less &mdash; see &ldquo;The peer-to-peer network&rdquo; below for how data behaves there.
-    </blockquote>
-
-    <h2>1. Who is responsible (Data Controller)</h2>
-    <p>The data controller for the Service is:</p>
-    <blockquote>
-      <strong>Gabriel Wenzel</strong> (operating as PANMOX)<br>
-      Prague, Czech Republic<br>
-      Full postal address available on request via the contact email.<br>
-      Contact: <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a> (also for privacy questions)
-    </blockquote>
-    <p>We are a small operator. We have not appointed a Data Protection Officer because our processing does not require one under GDPR Art. 37; you can reach a human at the address above.</p>
-
-    <h2>2. What we collect and why</h2>
-    <p>We only collect what the Service needs to work and to keep it safe from abuse.</p>
-    <table>
-      <thead>
-        <tr><th>Data</th><th>Why we hold it</th><th>Lawful basis (GDPR Art. 6)</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Email address</td><td>Account identity, login, verification, password reset, abuse correspondence</td><td>Contract (Art. 6(1)(b))</td></tr>
-        <tr><td>Password (stored only as a <strong>bcrypt hash</strong>, never in plaintext)</td><td>Authentication</td><td>Contract</td></tr>
-        <tr><td>Email verification / password-reset codes (short-lived)</td><td>Confirm you control the email; anti-abuse</td><td>Legitimate interest (Art. 6(1)(f))</td></tr>
-        <tr><td>Login sessions (random token + timestamps)</td><td>Keep you signed in</td><td>Contract</td></tr>
-        <tr><td>Domain requests (the <code>.alt</code> name, your description, status, timestamps)</td><td>Review and approve <code>.alt</code> registrations</td><td>Contract; legal obligation (Art. 6(1)(c))</td></tr>
-        <tr><td>Abuse reports (the reported <code>.alt</code> name, the reason text, and the <strong>reporter&rsquo;s email</strong>)</td><td>Handle illegal-content notices; keep an audit trail</td><td>Legal obligation (EU DSA); legitimate interest</td></tr>
-        <tr><td>Account flags (verified, admin, suspended)</td><td>Operate and moderate the Service</td><td>Contract; legitimate interest</td></tr>
-      </tbody>
-    </table>
-    <p>We do <strong>not</strong> collect: real names, addresses, phone numbers, payment data (the Service is free), advertising or tracking identifiers, or any special-category data. We do not profile users or sell data. This website uses Cloudflare Web Analytics to count visits: your browser loads a script from Cloudflare and sends it the page address, the page you came from and loading times, and Cloudflare sees your IP address. We use no advertising cookies. The only cookie / token is the strictly-necessary login session.</p>
-
-    <h2>3. The peer-to-peer network (important)</h2>
-    <p>Running an AltNet node, and browsing <code>.alt</code> sites, happens on a decentralised peer-to-peer network &mdash; <strong>not</strong> on our servers and <strong>without an account</strong>:</p>
-    <ul>
-      <li><strong>IP addresses are visible to peers.</strong> Like BitTorrent or any P2P system, the nodes you connect to can see your IP address. This is inherent to how peer-to-peer networking works; we cannot prevent it. Our always-on bootstrap node may log connecting IP addresses transiently for connectivity and abuse-prevention.</li>
-      <li><strong>Content is content-addressed and chunked.</strong> Node operators store and serve pieces of other people’s public sites. The pieces are <strong>not encrypted</strong>. Studio doesn’t show them, but someone with technical knowledge could read them.</li>
-      <li><strong>We do not control what other nodes log or retain.</strong> Once content is published to the network it may be cached by independent nodes worldwide.</li>
-    </ul>
-    <p>If this matters to you, use a VPN and be mindful that publishing to a public P2P network is, by design, public.</p>
-
-    <h2>4. Who we share data with (Processors)</h2>
-    <p>We use a small number of service providers to run the Service. Each acts as a data processor under a data-processing agreement:</p>
-    <ul>
-      <li><strong>Email delivery</strong> &mdash; Zoho (verification and notification emails).</li>
-      <li><strong>Server hosting</strong> &mdash; Oracle Cloud (our backend and bootstrap node run in the EU region, Frankfurt, Germany).</li>
-      <li><strong>DNS</strong> &mdash; Cloudflare (resolves panmox.org / api.panmox.org).</li>
-    </ul>
-    <p>Some of these providers are global and may process data outside the European Economic Area. Where that happens, transfers rely on an adequacy decision or the European Commission&rsquo;s Standard Contractual Clauses. We do not otherwise disclose your data, except where legally required (e.g. a valid court order) or to act on an illegal-content notice.</p>
-
-    <h2>5. How long we keep it</h2>
-    <ul>
-      <li><strong>Account data:</strong> until you delete your account (see &sect;7), then removed.</li>
-      <li><strong>Sessions:</strong> until they expire, then deleted.</li>
-      <li><strong>Verification / reset codes:</strong> minutes to hours, then expire.</li>
-      <li><strong>Abuse reports:</strong> retained for an audit trail even after the reporting account is deleted (the reporter email is preserved for that purpose), because we may need to demonstrate how an illegal-content notice was handled. We keep these no longer than necessary for that legal purpose.</li>
-      <li><strong>Server logs:</strong> rotated regularly and kept only short-term.</li>
-    </ul>
-
-    <h2>6. Where data is processed</h2>
-    <p>Backend account data is processed on EU-based infrastructure (Oracle Cloud, Frankfurt). Email and DNS providers are listed in &sect;4.</p>
-
-    <h2>7. Your rights</h2>
-    <p>Under the GDPR you have the right to: <strong>access</strong> your data, <strong>rectify</strong> it, <strong>erase</strong> it (&ldquo;right to be forgotten&rdquo;), <strong>restrict</strong> or <strong>object</strong> to processing, and <strong>data portability</strong>.</p>
-    <ul>
-      <li><strong>Erasure / access:</strong> You can delete your account yourself at any time from the <strong>Delete account</strong> link in AltNet Studio. To request a copy of your data or any other right, email <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a>. We respond within one month.</li>
-      <li><strong>Deleting your account</strong> removes your account record and sessions. Note: (a) abuse-report audit entries may be retained as described in &sect;5; (b) content already published to the peer-to-peer network is not under our control and may persist on independent nodes until its name record expires (about 7 days) and caches clear.</li>
-    </ul>
-    <p>You also have the right to lodge a complaint with your supervisory authority. In the Czech Republic this is the <strong>Office for Personal Data Protection (&Uacute;řad pro ochranu osobn&iacute;ch &uacute;dajů, &Uacute;OO&Uacute;)</strong> &mdash; <a href="https://www.uoou.gov.cz" target="_blank" rel="noopener">www.uoou.gov.cz</a>.</p>
-
-    <h2>8. Security</h2>
-    <p>Passwords are stored only as bcrypt hashes. The account API is served over HTTPS. We apply reasonable technical measures, but no system is perfectly secure; please use a strong, unique password.</p>
-
-    <h2>9. Children</h2>
-    <p>The Service is not directed at children. You must be at least 18 to create an account. We do not knowingly collect data from children below this age.</p>
-
-    <h2>10. Changes</h2>
-    <p>We may update this policy. Material changes will be announced on panmox.org. The &ldquo;Last updated&rdquo; date above reflects the current version.</p>
-
-    <h2>11. Contact</h2>
-    <p>Questions or requests: <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a>, or by post at the address in &sect;1 (available on request).</p>
-
-
+<h2>1. Who is responsible</h2>
+<p>Gabriel Wenzel, a private individual in Prague, Czech Republic, who runs PANMOX. PANMOX is not a company. Email: <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a>. Postal address: sent on request. We have not appointed a data protection officer.</p>
+<p>AltNet Relay has its own, more detailed <a href="../legal/relay/privacy/">privacy policy</a>. <em>The Measure of a Machine</em> pages have <a href="../the-measure-of-a-machine/privacy.html">their own</a>.</p>
+<h2>2. The short version</h2>
+<ul>
+  <li>You can read this website and download our apps without an account.</li>
+  <li>We don’t sell data and we show no ads.</li>
+  <li>Our apps send us no telemetry. On Windows, Microsoft components that our apps use may send diagnostic data to Microsoft (section 6).</li>
+  <li>AltNet is a peer-to-peer network. Other people’s computers see your IP address when yours connects to them.</li>
+  <li>Websites published on AltNet are public. They are not encrypted.</li>
+  <li>Relay messages are end-to-end encrypted, but some information about who writes to whom, and when, is not.</li>
+</ul>
+<h2>3. When you visit panmox.org</h2>
+<p><strong>Hosting.</strong> Cloudflare delivers this website. It receives your IP address, the page you asked for and technical details of your browser, so that it can send you the page and block attacks. Legal basis: our legitimate interest in a working, secure website (GDPR Art. 6(1)(f)). Cloudflare decides how long it keeps this data under its <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">privacy policy</a>.</p>
+<p><strong>Visitor statistics.</strong> This website uses Cloudflare Web Analytics to count visits. Your browser loads a script from Cloudflare and sends it the page address, the page you came from and loading times. Cloudflare also sees your IP address. Legal basis: our legitimate interest in knowing how many people visit. You can object at any time (section 10), or block the script in your browser. The website works without it.</p>
+<p><strong>Fonts</strong> come from our own website.</p>
+<p><strong>Videos</strong> load from YouTube (Google) only after you click play. Google then receives your IP address and may store data in your browser. Until you click, nothing is sent to YouTube. Legal basis: your consent, given by clicking.</p>
+<p><strong>Cookies and browser storage.</strong> We set no advertising or tracking cookies. Cloudflare may set a short-lived security cookie to tell people from bots. If you switch on the water effect, your browser remembers that choice. You can clear it in your browser settings.</p>
+<p><strong>Downloads.</strong> Our installers are hosted on GitHub (Microsoft). When you download one, GitHub receives your IP address and handles it under its own privacy statement. Legal basis: our legitimate interest in giving you the file you asked for.</p>
+<h2>4. Your AltNet account</h2>
+<p>You need an account to request a <code>.alt</code> name, to use “Report a site” in Studio, or to use Relay. You don’t need one to browse <code>.alt</code> sites, run a node or report by email.</p>
+<div class="table-scroll"><table><thead><tr><th>Data</th><th>Why</th><th>Legal basis</th><th>How long</th></tr></thead><tbody>
+<tr><td>Email address, password (stored only as a bcrypt hash), whether the email is verified, creation date</td><td>To create your account, sign you in and contact you about it</td><td>Contract, Art. 6(1)(b)</td><td>Until you delete the account</td></tr>
+<tr><td>Email verification code</td><td>To check that the address is yours</td><td>Contract</td><td>Until you use it or delete the account</td></tr>
+<tr><td>Password-reset code</td><td>To let you set a new password</td><td>Contract</td><td>Valid for 15 minutes</td></tr>
+<tr><td>Sign-in sessions</td><td>To keep you signed in</td><td>Contract</td><td>30 days after you sign in, or until you delete the account</td></tr>
+<tr><td><code>.alt</code> name requests: name, description, address of the content, status and dates</td><td>To review and register names</td><td>Contract</td><td>Until you delete the account or take the site down</td></tr>
+<tr><td>Name registry: each registered name with its owner’s email address</td><td>To know whose name it is</td><td>Contract</td><td>While the name is registered. <strong>Deleting your account doesn’t remove this</strong></td></tr>
+<tr><td>Reports: the name, your reason and your email address</td><td>To handle reports about illegal content, and appeals</td><td>Legitimate interest in a safe network; legal obligation where a law requires it</td><td>See section 7</td></tr>
+<tr><td>Suspensions</td><td>To enforce the rules and answer appeals</td><td>Legitimate interest</td><td>Until the suspension is lifted or the account is deleted</td></tr>
+<tr><td>Emails you send us</td><td>To answer you</td><td>Legitimate interest; legal obligation for rights requests</td><td>While needed, and up to 2 years after the matter is closed</td></tr>
+<tr><td>Technical logs on our server. They can contain your email address and IP address</td><td>To find faults and abuse</td><td>Legitimate interest in running and protecting the service</td><td>About 30 days</td></tr>
+</tbody></table></div>
+<p>You must give us an email address and a password to have an account. Without them we can’t create one. Your password reaches our server when you sign in. The server compares it with the stored hash and doesn’t save the password itself.</p>
+<h3>Deleting your account</h3>
+<p>You can delete your account in the app. That removes your email address, password hash, sessions and name requests from the account database. It does not do everything:</p>
+<ul>
+  <li><strong>Your <code>.alt</code> sites stay online,</strong> and our name registry keeps your email address with them. To avoid this, take each site down in Studio first, or write to us.</li>
+  <li><strong>If you use Relay, delete your account in Relay.</strong> That also removes your Relay record and the locked copy of your conversations. Deleting it in Studio does not. If you already did that, write to us and we will remove them.</li>
+  <li><strong>If your account is suspended or banned,</strong> you can’t delete it in the app. Write to us.</li>
+  <li><strong>An older copy.</strong> We made a copy of the account data on 30 September 2026, before a server update. It may contain accounts deleted since. We will delete it when we no longer need it for recovery.</li>
+</ul>
+<h2>5. Publishing on AltNet and running a node</h2>
+<p><strong>If you publish a site,</strong> you make it public. Its files are cut into pieces and stored on other people’s computers, including computers we run. The pieces are not encrypted. Your <code>.alt</code> name and the record that points to your site are also public. Don’t publish personal data about yourself or others that you want to keep private.</p>
+<p><strong>We can’t recall everything.</strong> If you take a site down, or we revoke it, its name is no longer renewed and expires within about 7 days. We also send a signed delete order. Computers running AltNet Studio follow it if they are online. Computers running AltNet Relay don’t follow these orders yet and may keep pieces. Computers that were offline, and people who made copies, may keep them too.</p>
+<p><strong>If you run a node,</strong> your computer stores and passes on pieces of other people’s sites, and records and encrypted pieces for Relay. The app doesn’t show you which site a piece belongs to. By default it uses up to 1 GiB of disk space. Other computers on the network see your IP address and when you are online.</p>
+<p><strong>Browsing <code>.alt</code> sites.</strong> Your own computer fetches the pieces. The computers that supply them can see your IP address and which pieces you asked for.</p>
+<p><strong>Our own network computers</strong> help others connect and also store pieces. They see the IP addresses of computers that connect to them. Legal basis: our legitimate interest in running and protecting the network.</p>
+<p><strong>What Studio changes on your computer.</strong> Studio starts with your computer. Node mode adds a rule that sends <code>.alt</code> lookups to your own computer. If you choose, Studio also adds a certificate limited to <code>.alt</code> addresses, and entries in the Windows hosts file. None of this sends us data. Studio 1.0 doesn’t check for updates.</p>
+<h2>6. Our other apps</h2>
+<ul>
+  <li><strong>Windows components.</strong> Studio and Relay show their windows with Microsoft Edge WebView2, which collects diagnostic data for Microsoft. You can control the optional part in the Windows privacy settings, under <em>Diagnostics &amp; feedback</em>. Windows may also send Microsoft a crash report when an app fails. We receive none of this data.</li>
+  <li><strong>NeuralXP</strong> runs on your computer. Your prompts are not sent to us. The Lite edition downloads its AI model from Hugging Face on first start, and Hugging Face then receives your IP address.</li>
+  <li><strong>LinuxSimplify</strong> contacts Google or Apple to test your internet connection, and downloads Linux from each project’s own servers. They receive your IP address. We don’t.</li>
+  <li><strong>OverByte</strong> works on your computer and sends us nothing.</li>
+  <li><strong>LostEngine</strong> is a joke website that makes up wrong answers with AI. It sends your search words through Cloudflare to Groq, which writes the answer, and to DuckDuckGo and Bing for links, videos and pictures. Your browser may load the pictures directly from other websites, which then receive your IP address. Our code doesn’t store your searches. Don’t type personal data. Legal basis: our legitimate interest in answering the search you asked for.</li>
+</ul>
+<h2>7. How long we keep reports and decisions</h2>
+<p>We review stored reports at least once a year and delete what we no longer need. When you delete your account, reports you made about <code>.alt</code> sites keep your email address, so that we can show how we handled them. Reports you made in Relay stay without it. Relay’s older moderation log entries may still contain it until they are deleted.</p>
+<h2>8. Who else receives data</h2>
+<div class="table-scroll"><table><thead><tr><th>Who</th><th>What for</th><th>Where</th></tr></thead><tbody>
+<tr><td>Oracle Cloud</td><td>Our server for accounts, names, Relay and the network</td><td>Frankfurt, Germany</td></tr>
+<tr><td>Zoho</td><td>Email</td><td>EU data centre</td></tr>
+<tr><td>Cloudflare</td><td>Website, visitor statistics, domain addresses, LostEngine and a backup address-finding service for Relay calls</td><td>Worldwide</td></tr>
+<tr><td>Google</td><td>YouTube, after you click play</td><td>Worldwide</td></tr>
+<tr><td>GitHub (Microsoft)</td><td>Downloads and source code</td><td>Worldwide</td></tr>
+<tr><td>Groq, DuckDuckGo, Microsoft Bing</td><td>LostEngine searches</td><td>Worldwide</td></tr>
+</tbody></table></div>
+<p>Oracle, Zoho and Cloudflare process data for us under data-processing agreements. Where they move data outside the EU, it is protected by an adequacy decision, such as the EU–US Data Privacy Framework for certified companies, or by the EU’s standard contractual clauses. Write to us if you want a copy. The others handle data under their own privacy policies.</p>
+<p>We also give data to courts, police and other authorities when the law requires it, and to authorities when we report a serious crime.</p>
+<h2>9. Automatic decisions</h2>
+<ul>
+  <li><strong>Relay:</strong> when three different people report the same account within 30 days, it is banned automatically. No person decides first. The ban stops you using Relay.</li>
+  <li><strong>AltNet account:</strong> it is suspended automatically after three of its names were revoked for abuse. A person decides each of those revocations.</li>
+</ul>
+<p>In both cases you can write to <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a>, ask a person to review the decision, give your view and challenge it. Relay also refuses vulgar @names and leaves some reports out of the count automatically. We make no other automatic decision that has a legal or similarly serious effect on you.</p>
+<h2>10. Your rights</h2>
+<p>You can ask us for a copy of your data, and to correct it, delete it, limit its use or give it to you in a portable form. You can <strong>object</strong> to processing based on our legitimate interests. Where we rely on consent, you can withdraw it at any time; earlier processing stays lawful.</p>
+<p>Write to <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a>, if possible from the address on your account. We may ask for something to confirm that it is you. We answer within one month. In complex cases the law allows two more months, and we would tell you why. It is free.</p>
+<p><strong>What we can’t do.</strong> We can’t delete data from computers we don’t control or open your encrypted messages.</p>
+<p>You can complain to the Czech data protection authority, the Úřad pro ochranu osobních údajů (<a href="https://uoou.gov.cz" target="_blank" rel="noopener">uoou.gov.cz</a>), or to the authority where you live.</p>
+<h2>11. Age</h2>
+<p>You must be at least 16 to have an account, and 18 to publish a <code>.alt</code> site.</p>
+<h2>12. Changes</h2>
+<p>We publish changes here and update the date. We announce important changes on panmox.org before they apply.</p>
   </div>
 </div>
 
 <footer>
-  © 2026 PANMOX
+  &copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="../legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="../legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="../legal/takedown.html">Report content</a> &nbsp;&middot;&nbsp; <a href="../legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="../legal/licences/">Licences</a>
 </footer>
 
 <script>

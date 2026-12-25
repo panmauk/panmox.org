@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpeg" href="../../assets/favicon.jpg">
+<link rel="apple-touch-icon" href="../../assets/favicon.jpg">
+<meta name="description" content="Who is responsible for panmox.org, AltNet Studio and AltNet Relay, and how to reach them.">
+<title>Who runs PANMOX &mdash; PANMOX</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="grid-bg"></div>
+<div class="mesh"><div class="mesh-blob c"></div><div class="mesh-blob m"></div></div>
+<div class="stars" id="stars"></div>
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="../../index.html" class="nav-logo">PANMOX</a>
+    <ul class="nav-links">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../about.html">About</a></li>
+      <li><a href="../index.html" class="active">Legal</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="title-block">
+    <div class="title-kicker"><a href="../index.html" class="home-back">&larr; Legal</a> &nbsp;&middot;&nbsp; Operator</div>
+    <h1 class="doc-title">Who runs <em>PANMOX.</em></h1>
+    <div class="title-meta">
+      <span><strong>Last updated:</strong> 25 December 2026</span>
+    </div>
+  </div>
+
+  <div class="doc">
+<p>PANMOX is a project name. It is not a registered company.</p>
+<p>The person responsible for panmox.org, the AltNet account service, AltNet Studio and AltNet Relay is:</p>
+<blockquote><strong>Gabriel Wenzel</strong><br>
+Prague, Czech Republic<br>
+Reports and removal requests: <a href="mailto:panmauk@panmox.org">panmauk@panmox.org</a><br>
+Legal and privacy questions, and appeals: <a href="mailto:abuse.report@panmox.org">abuse.report@panmox.org</a><br>
+General email: <a href="mailto:panmox-group@panmox.org">panmox-group@panmox.org</a><br>
+Postal address: sent on request</blockquote>
+<p>PANMOX is run by a private individual. Nothing is sold here, and the project earns no income.</p>
+<p><em>The Measure of a Machine</em> is a separate, non-commercial fan project by the same person.</p>
+<h2>Contact point for authorities and users</h2>
+<p><a href="mailto:panmauk@panmox.org">panmauk@panmox.org</a> is our single point of contact under Articles 11 and 12 of Regulation (EU) 2022/2065 (Digital Services Act), and our contact point for removal orders under Article 15 of Regulation (EU) 2021/784 (terrorist content online). You can write in Czech or English. A person reads these messages.</p>
+<p>Naming these contact points does not mean we accept that every part of these laws applies to us.</p>
+<p>To report a website or a name, see <a href="../../legal/takedown.html">Report content</a>.</p>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="../../legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="../../legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="../../legal/takedown.html">Report content</a> &nbsp;&middot;&nbsp; <a href="../../legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="../../legal/licences/">Licences</a>
+</footer>
+
+<script>
+(function(){var c=document.getElementById('stars');for(var i=0;i<60;i++){var s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.width=s.style.height=(Math.random()*2+.4)+'px';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(Math.random()*3+2.5)+'s';c.appendChild(s);}})();
+(function(){var dot=document.getElementById('cDot'),ring=document.getElementById('cRing');if(!dot||!ring)return;var x=0,y=0,rx=0,ry=0;window.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;dot.style.left=x+'px';dot.style.top=y+'px';});function tick(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);}requestAnimationFrame(tick);document.querySelectorAll('a, button').forEach(function(el){el.addEventListener('mouseenter',function(){dot.classList.add('hover');ring.classList.add('hover');});el.addEventListener('mouseleave',function(){dot.classList.remove('hover');ring.classList.remove('hover');});});})();
+</script>
+<script src="../../waterline.js?v=2"></script>
+</body>
+</html>
