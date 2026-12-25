@@ -402,7 +402,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <h3 id="relay-calls">Calls</h3>
     <ul class="facts">
       <li>Calls use <strong>WebRTC</strong>, with media encrypted by <strong>DTLS-SRTP</strong>. Call setup (offer and answer) travels as sealed, signed messages in one round trip.</li>
-      <li>Only accepted contacts can ring you, and offers older than <strong>90 seconds</strong> never ring.</li>
+      <li>Only accepted contacts can ring you, and offers older than <strong>3 minutes</strong> never ring.</li>
       <li>STUN comes from the operator&rsquo;s server, with Cloudflare&rsquo;s public STUN as a fallback.</li>
       <li>When a direct path fails, a <strong>TURN relay</strong> (coturn, UDP 3478) carries the encrypted media. Credentials are short-lived (1 hour), HMAC-based and given only to signed-in accounts. The relay can&rsquo;t decrypt calls.</li>
       <li>Group calls are a full mesh of up to <strong>8</strong> people. During a call, the other person&rsquo;s computer sees your IP address.</li>
@@ -507,7 +507,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
         <tr><td>Group size</td><td class="v">32</td></tr>
         <tr><td>Workspace and channel size</td><td class="v">50</td></tr>
         <tr><td>Group call (full mesh)</td><td class="v">8</td></tr>
-        <tr><td>Oldest call offer that still rings</td><td class="v">90 s</td></tr>
+        <tr><td>Oldest call offer that still rings</td><td class="v">3 min</td></tr>
         <tr><td>TURN credential lifetime</td><td class="v">1 h</td></tr>
         <tr><td>Locked copy: PBKDF2-SHA256 rounds</td><td class="v">600,000</td></tr>
         <tr><td>Locked copy: maximum size</td><td class="v">8 MB</td></tr>
@@ -661,8 +661,8 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 
     <h3 id="neuralxp-model">The model and each answer</h3>
     <ul class="facts">
-      <li>The model is <strong>Qwen2.5-0.5B-Instruct</strong>, quantised to GGUF <strong>Q2_K</strong> (about 300 MB), and loaded from a local file. A smaller SmolLM-135M model is used if it is present instead.</li>
-      <li>For every answer the window starts <code>llama-simple-chat-headless.exe</code> with a <strong>256-token</strong> context, at most <strong>80</strong> new tokens and temperature <strong>0.8</strong>, under a fixed system prompt. The previous exchange is passed along as short context.</li>
+      <li>The model is <strong>Qwen2.5-0.5B-Instruct</strong>, quantised to GGUF <strong>Q2_K</strong> (about 415 MB), and loaded from a local file. A smaller SmolLM-135M model is used if it is present instead.</li>
+      <li>For every answer the window starts <code>llama-simple-chat-headless.exe</code> with a <strong>512-token</strong> context, at most <strong>80</strong> new tokens and temperature <strong>0.8</strong>, under a fixed system prompt. The previous exchange is passed along as short context.</li>
       <li>Chats are saved as plain <code>.txt</code> files in a <code>chats</code> folder next to the program.</li>
       <li>The Windows XP program contains no networking code. The Linux Lite edition downloads the model once. Prompts stay on the machine.</li>
     </ul>
@@ -673,7 +673,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <tbody>
         <tr><td>Test machine</td><td class="v">Dell Inspiron 6000 &middot; Pentium M 1.6 GHz &middot; 2 GB</td></tr>
         <tr><td>Time for a short answer</td><td class="v">&asymp; 30 s</td></tr>
-        <tr><td>Model file</td><td class="v">&asymp; 300 MB</td></tr>
+        <tr><td>Model file</td><td class="v">&asymp; 415 MB</td></tr>
       </tbody>
     </table></div>
 
