@@ -324,7 +324,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <ul class="facts">
       <li>Each user has an <strong>Ed25519</strong> key pair, made on their own computer.</li>
       <li>Their ID (&ldquo;username&rdquo;) is the 64-character hex <strong>SHA-256</strong> of the public key.</li>
-      <li>This identity is separate from the computer&rsquo;s network node key, so it never appears in network routing.</li>
+      <li>This identity is separate from the computer&rsquo;s network node key, so it isn&rsquo;t the node&rsquo;s address on the network. Computers that store message records can see the sender&rsquo;s and recipient&rsquo;s IDs.</li>
       <li>An <strong>X25519 &ldquo;box&rdquo; key</strong> for receiving is published in a signed profile record. The record is findable only by someone who already knows the ID; the network can&rsquo;t be browsed or searched.</li>
     </ul>
 
@@ -402,7 +402,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <h3 id="relay-calls">Calls</h3>
     <ul class="facts">
       <li>Calls use <strong>WebRTC</strong>, with media encrypted by <strong>DTLS-SRTP</strong>. Call setup (offer and answer) travels as sealed, signed messages in one round trip.</li>
-      <li>Only accepted contacts can ring you, and offers older than <strong>3 minutes</strong> never ring.</li>
+      <li>Only accepted contacts, and members of your groups and workspaces, can ring you, and offers older than <strong>3 minutes</strong> never ring.</li>
       <li>STUN comes from the operator&rsquo;s server, with Cloudflare&rsquo;s public STUN as a fallback.</li>
       <li>When a direct path fails, a <strong>TURN relay</strong> (coturn, UDP 3478) carries the encrypted media. Credentials are short-lived (1 hour), HMAC-based and given only to signed-in accounts. The relay can&rsquo;t decrypt calls.</li>
       <li>Group calls are a full mesh of up to <strong>8</strong> people. During a call, the other person&rsquo;s computer sees your IP address.</li>
@@ -526,7 +526,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <p>Said plainly, so you can judge for yourself.</p>
     <dl class="limits">
       <dt>Metadata on a small network</dt>
-      <dd>Message contents are always encrypted, but nodes can see IP addresses and which addresses are active. On a small network that picture is richer. Watch registrations can link an IP to the addresses it watches.</dd>
+      <dd>Message contents are always encrypted, but nodes can see IP addresses and which addresses are active. A node that stores a message record can see the sender&rsquo;s and recipient&rsquo;s IDs and the time. On a small network that picture is richer. Watch registrations can link an IP to the addresses it watches.</dd>
       <dt>Stored messages and key compromise</dt>
       <dd>Stored messages are sealed to a long-lived box key, so someone who later gets that key could open stored messages. Box keys don&rsquo;t rotate yet.</dd>
       <dt>One computer at a time</dt>
@@ -595,7 +595,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li>Studio starts the <code>altnet</code> node as a supervised child process and talks to it over loopback HTTP: the registrar API, metrics and the gateway.</li>
       <li>Every install bootstraps from a seed node run by PANMOX (<code>seed.panmox.org</code>), plus any seeds the user adds.</li>
       <li>The PANMOX naming and revocation keys are built in. Only names the registrar has signed (that is, admin-approved) resolve, and takedowns reach Studio nodes that are online. A node forgets the block when it restarts, and Relay nodes don’t follow takedowns yet.</li>
-      <li>Closing the window hides it; the node keeps running. Studio starts with the computer through the <code>Run</code> key (Windows) or XDG autostart (Linux).</li>
+      <li>Closing the window hides it; the node keeps running. On Windows, Studio starts with the computer through the <code>Run</code> key. On Linux it has to be opened after login.</li>
     </ul>
 
     <h3 id="studio-alt">Making <code>.alt</code> work in your browser</h3>
@@ -643,7 +643,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li>Downloads are checked against SHA-256 checksums where the project publishes them, and the ISO is deleted after flashing.</li>
       <li><strong>Windows:</strong> reads the hardware through WMI (<code>Win32_Processor</code>, <code>Win32_PhysicalMemory</code>, <code>Win32_VideoController</code>, <code>Win32_DiskDrive</code>), clears the stick with <code>diskpart clean</code>, locks and dismounts its volumes, and writes the image raw to <code>\\.\PhysicalDriveN</code>. Needs administrator rights.</li>
       <li><strong>Linux:</strong> lists drives with <code>lsblk</code>, unmounts the stick&rsquo;s partitions, writes with <code>dd bs=4M conv=fsync</code>, then <code>sync</code> and <code>partprobe</code>, elevating through <code>pkexec</code>.</li>
-      <li>Both builds are self-contained single-file executables (Windows x64; Linux x64 and ARM64).</li>
+      <li>Both builds are self-contained, so .NET doesn&rsquo;t have to be installed (Windows x64; Linux x64 and ARM64).</li>
     </ul>
 
   </section>
