@@ -446,7 +446,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <h3 id="relay-data">Accounts and data</h3>
     <ul class="facts">
       <li><strong>The account:</strong> email and password, held by the AltNet account service, shared with AltNet Studio.</li>
-      <li><strong>Sessions:</strong> the app stores only a session token, never the password.</li>
+      <li><strong>Sessions:</strong> the app stores a session token and, while the locked copy is on, a key made from the password that locks it. It never stores the password itself.</li>
       <li><strong>Conversations, contacts and keys</strong> live on the user&rsquo;s computer. Apart from messages someone chooses to attach to a report, the only copy that leaves it is the locked copy below. PANMOX doesn&rsquo;t store the password that opens it.</li>
       <li><strong>Notifications</strong> never contain message text.</li>
       <li><strong>Deleting an account</strong> needs an emailed code, the password, the account&rsquo;s name and a final confirmation. Each step is checked on the server. It removes the account and the server&rsquo;s record, erases the local data folder, and keeps the @name reserved forever.</li>
@@ -561,7 +561,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <ul class="facts">
       <li>A <strong>Kademlia</strong> distributed hash table: buckets of <strong>K = 20</strong>, lookups with <strong>&alpha; = 3</strong> parallel requests, 5 s per request.</li>
       <li>Files are split into <strong>64 KiB</strong> chunks addressed by their <strong>SHA-256</strong> hash, so tampering is detectable and identical content is stored once.</li>
-      <li>Each node keeps a persistent on-disk store with a budget (1 GiB by default, at most 64 MiB from any single peer); the oldest entries are evicted first.</li>
+      <li>Each node keeps a persistent on-disk store with a budget (1 GiB by default, at most 64 MiB from any single peer); the least recently used entries are evicted first.</li>
       <li>Maintenance: stored values are republished every hour, peers are checked every 10 minutes, and bootstrap is retried every 30 s with back-off up to 5 minutes.</li>
       <li>Nodes behind home routers register with a <strong>relay</strong> so other peers can reach them.</li>
     </ul>
@@ -639,7 +639,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <ul class="facts">
       <li>Supports Ubuntu, Lubuntu, Linux Mint, Fedora, Pop!_OS, Zorin OS, Arch Linux, EndeavourOS, Debian and Trisquel.</li>
       <li>Finds the latest ISO by reading each project&rsquo;s official release directory or mirror (for example <code>releases.ubuntu.com</code>, the kernel.org Linux Mint mirror, <code>dl.fedoraproject.org</code>), so links don&rsquo;t go stale.</li>
-      <li>Each distribution has minimum and recommended RAM and disk figures; the scanned hardware gives every distribution a fit score, and the list is sorted by it. Distributions that don&rsquo;t fit are left out, and recommended ones come first.</li>
+      <li>Each distribution has minimum and recommended RAM and disk figures; the scanned hardware gives every distribution a fit score, and the list is sorted by it. Distributions that don&rsquo;t fit are left out, and recommended ones come first. The Linux versions it downloads are for 64-bit Intel and AMD PCs. On an ARM computer you can make a USB stick for such a PC, but not for the ARM computer itself.</li>
       <li>Downloads are checked against SHA-256 or SHA-512 checksums where the project publishes them, and the ISO is deleted after flashing.</li>
       <li><strong>Windows:</strong> reads the hardware through WMI (<code>Win32_Processor</code>, <code>Win32_PhysicalMemory</code>, <code>Win32_VideoController</code>, <code>Win32_DiskDrive</code>), clears the stick with <code>diskpart clean</code>, locks and dismounts its volumes, and writes the image raw to <code>\\.\PhysicalDriveN</code>. Needs administrator rights.</li>
       <li><strong>Linux:</strong> lists drives with <code>lsblk</code>, unmounts the stick&rsquo;s partitions, writes with <code>dd bs=4M conv=fsync</code>, then <code>sync</code> and <code>blockdev --rereadpt</code>, elevating through <code>pkexec</code>.</li>
@@ -663,7 +663,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <ul class="facts">
       <li>The model is <strong>Qwen2.5-0.5B-Instruct</strong>, quantised to GGUF <strong>Q2_K</strong> (about 415 MB), and loaded from a local file. A smaller SmolLM-135M model is used if it is present instead.</li>
       <li>For every answer the window starts <code>llama-simple-chat-headless.exe</code> with a <strong>512-token</strong> context, at most <strong>80</strong> new tokens and temperature <strong>0.8</strong>, under a fixed system prompt. When you reopen a saved chat, your last messages in it are passed along as short context.</li>
-      <li>Chats are saved as plain <code>.txt</code> files in a <code>chats</code> folder next to the program.</li>
+      <li>Chats are saved as plain <code>.txt</code> files in a <code>chats</code> folder next to the program on Windows, and in <code>~/.local/share/neuralxp/chats</code> on Linux.</li>
       <li>The Windows XP program contains no networking code. The Linux Lite edition downloads the model once. Prompts stay on the machine.</li>
     </ul>
 
@@ -711,9 +711,9 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 
   <section class="p" id="overbyte">
     <h2 class="prod">Over<em>Byte</em></h2>
-    <p class="prod-sum">Makes files bigger on purpose, while keeping them usable. Plain-words version: the <a href="overbyte.html">OverByte page</a>.</p>
+    <p class="prod-sum">Makes files bigger on purpose. Many still open afterwards. Plain-words version: the <a href="overbyte.html">OverByte page</a>.</p>
     <div class="prod-meta"><span>v1.0.1</span><span>C# &middot; .NET 10</span><span>Windows: WinForms &middot; Linux: Avalonia</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/OverByte" rel="noopener">Source</a></div>
-    <h3 id="overbyte-padding">Padding that keeps the file valid</h3>
+    <h3 id="overbyte-padding">Padding that many formats skip</h3>
     <ul class="facts">
       <li>The original bytes are left intact. The padding goes where many formats&rsquo; readers skip it, chosen by file extension:</li>
       <li><strong>PNG:</strong> private <code>paDd</code> chunks (16 MiB each, with correct CRCs) before <code>IEND</code>, up to 2.5 GB; anything beyond that as zeros after <code>IEND</code>.</li>
