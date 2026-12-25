@@ -181,7 +181,7 @@ section.editorial { position: relative; z-index: 5; padding: 120px 32px; max-wid
 /* Sticky scroll */
 .sticky-section { position: relative; background: linear-gradient(180deg, transparent, rgba(0,229,255,.04) 50%, transparent); }
 .sticky-spacer { height: 320vh; }
-.sticky-stage { position: sticky; top: 0; height: 100vh; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.sticky-stage { position: sticky; top: 0; height: 100vh; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; overflow: hidden; }
 .stage-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
 .massive-net { width: 700px; height: 700px; position: relative; opacity: .5; }
 .massive-net::before { content: ''; position: absolute; top: 50%; left: 50%; width: 120px; height: 120px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #44e9ff, #00e5ff 50%, #007a92); box-shadow: 0 0 80px rgba(0,229,255,.6), 0 0 160px rgba(0,229,255,.3); animation: heroCore 3.5s ease-in-out infinite; }
@@ -192,8 +192,8 @@ section.editorial { position: relative; z-index: 5; padding: 120px 32px; max-wid
 .massive-net .mring.r3 { width: 660px; height: 660px; animation: mringPulse 5.4s ease-in-out infinite 1s; }
 @keyframes mringPulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: .6; } 50% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; } }
 
-.stage-content { position: relative; z-index: 5; text-align: center; max-width: 900px; padding: 0 32px; opacity: 0; transform: translateY(40px); transition: opacity .6s, transform .6s; }
-.stage-content.active { opacity: 1; transform: translateY(0); }
+.stage-content { grid-area: 1 / 1; position: relative; z-index: 5; text-align: center; max-width: 900px; padding: 0 32px; opacity: 0; transform: translateY(40px); transition: opacity .6s, transform .6s; }
+.stage-content.active { z-index: 6; opacity: 1; transform: translateY(0); }
 .stage-content .stage-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 5px; color: var(--cyan); margin-bottom: 24px; text-transform: uppercase; }
 .stage-content h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 8vw, 120px); line-height: 1; letter-spacing: -2.5px; color: var(--paper); margin-bottom: 28px; font-variation-settings: 'opsz' 144; }
 .stage-content h2 em { font-style: italic; font-weight: 300; color: var(--paper-dim); }
