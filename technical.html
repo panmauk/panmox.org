@@ -489,7 +489,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <tbody>
         <tr><td>Windows</td><td>Windows 10 or 11, x64</td></tr>
         <tr><td>Linux</td><td>x86-64 with glibc 2.34+ and WebKitGTK 4.1 (Ubuntu 22.04+, Debian 12+)</td></tr>
-        <tr><td>macOS</td><td>macOS 12+ (built locally from the kit, ad-hoc signed)</td></tr>
+        <tr><td>macOS</td><td>Planned, not released yet</td></tr>
       </tbody>
     </table></div>
 
@@ -536,7 +536,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <dt>No phone apps yet</dt>
       <dd>AltNet Relay runs on Windows and Linux. A Mac version is planned.</dd>
       <dt>Unsigned installers</dt>
-      <dd>The installers aren&rsquo;t code-signed yet, and the Mac app is built on the user&rsquo;s Mac.</dd>
+      <dd>The installers aren&rsquo;t code-signed yet.</dd>
       <dt>Not yet audited</dt>
       <dd>There has been no independent security audit yet.</dd>
       <dt>Operator key</dt>
@@ -571,7 +571,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li>A name is a signed record pointing <code>name &rarr; content root</code>, with a version number that only goes up and a default lifetime of <strong>7 days</strong>. Names are at most 253 characters; clocks may differ by up to 5 minutes.</li>
       <li><strong>Permissioned naming</strong> is optional: a node configured with trusted registrar keys resolves only names signed by one of them. Empty by default (first writer wins).</li>
       <li><strong>Signed revocation</strong>: a trusted authority can broadcast a signed <code>dht_revoke</code> that deletes a name’s chunks, and refuses them until the next restart, on online nodes set up to trust that key. Studio nodes trust it. Relay nodes don’t yet. Revocations older than 24 hours, or more than 5 minutes in the future, are rejected.</li>
-      <li>The code can refuse hashes on a <strong>blocklist</strong>. We ship no list of known illegal content. The list only fills from signed delete orders and is empty after a restart.</li>
+      <li>The code can refuse hashes on a <strong>blocklist</strong>. We ship no list of known illegal content. Unless the person running the node adds a list of their own, it fills only from signed delete orders and is empty after a restart.</li>
       <li>Security of naming and takedowns rests on the authority&rsquo;s private key, not on keeping the code closed.</li>
     </ul>
 
@@ -635,7 +635,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <section class="p" id="linuxsimplify">
     <h2 class="prod">Linux<em>Simplify</em></h2>
     <p class="prod-sum">Helps people move from Windows to another Linux distribution. Plain-words version: the <a href="linuxsimplify.html">LinuxSimplify page</a>.</p>
-    <div class="prod-meta"><span>C# &middot; .NET 8</span><span>Windows: WPF &middot; Linux: Avalonia 11</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/LinuxSimplify" rel="noopener">Source</a></div>
+    <div class="prod-meta"><span>C# &middot; .NET 8 (Windows), .NET 10 (Linux)</span><span>Windows: WPF &middot; Linux: Avalonia 11</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/LinuxSimplify" rel="noopener">Source</a></div>
     <ul class="facts">
       <li>Supports Ubuntu, Lubuntu, Linux Mint, Fedora, Pop!_OS, Zorin OS, Arch Linux, EndeavourOS, Debian and Trisquel.</li>
       <li>Finds the latest ISO by reading each project&rsquo;s official release directory or mirror (for example <code>releases.ubuntu.com</code>, the kernel.org Linux Mint mirror, <code>dl.fedoraproject.org</code>), so links don&rsquo;t go stale.</li>
@@ -643,14 +643,14 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li>Downloads are checked against SHA-256 checksums, and the ISO is deleted after flashing.</li>
       <li><strong>Windows:</strong> reads the hardware through WMI (<code>Win32_Processor</code>, <code>Win32_PhysicalMemory</code>, <code>Win32_VideoController</code>, <code>Win32_DiskDrive</code>), clears the stick with <code>diskpart clean</code>, locks and dismounts its volumes, and writes the image raw to <code>\\.\PhysicalDriveN</code>. Needs administrator rights.</li>
       <li><strong>Linux:</strong> lists drives with <code>lsblk</code>, unmounts the stick&rsquo;s partitions, writes with <code>dd bs=4M conv=fsync</code>, then <code>sync</code> and <code>partprobe</code>, elevating through <code>pkexec</code>.</li>
-      <li>Both builds are self-contained single-file executables (Windows x64, Linux x64).</li>
+      <li>Both builds are self-contained single-file executables (Windows x64; Linux x64 and ARM64).</li>
     </ul>
 
   </section>
 
   <section class="p" id="neuralxp">
     <h2 class="prod">Neural<em>XP</em></h2>
-    <p class="prod-sum">A small language model that runs entirely offline on Windows XP-era hardware. Plain-words version: the <a href="neuralxp.html">NeuralXP page</a>.</p>
+    <p class="prod-sum">A small language model that runs offline on Windows XP-era hardware. Plain-words version: the <a href="neuralxp.html">NeuralXP page</a>.</p>
     <div class="prod-meta"><span>v1.0.3</span><span>C++ &middot; Win32</span><span>Windows XP SP2/SP3 32-bit</span><span>GPL-3.0</span><a href="https://github.com/panmauk/NeuralXP" rel="noopener">Source</a></div>
     <h3 id="neuralxp-build">Built for old machines</h3>
     <ul class="facts">
@@ -664,7 +664,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li>The model is <strong>Qwen2.5-0.5B-Instruct</strong>, quantised to GGUF <strong>Q2_K</strong> (about 300 MB), and loaded from a local file. A smaller SmolLM-135M model is used if it is present instead.</li>
       <li>For every answer the window starts <code>llama-simple-chat-headless.exe</code> with a <strong>256-token</strong> context, at most <strong>80</strong> new tokens and temperature <strong>0.8</strong>, under a fixed system prompt. The previous exchange is passed along as short context.</li>
       <li>Chats are saved as plain <code>.txt</code> files in a <code>chats</code> folder next to the program.</li>
-      <li>The NeuralXP program contains no networking code; prompts stay on the machine.</li>
+      <li>The Windows XP program contains no networking code. The Linux Lite edition downloads the model once. Prompts stay on the machine.</li>
     </ul>
 
     <h4>Measured</h4>
