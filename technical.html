@@ -334,7 +334,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <li>Each message is sealed to the recipient with an <strong>ephemeral X25519</strong> key exchange and <strong>AES-256-GCM</strong>.</li>
       <li>It is signed with <strong>Ed25519</strong> and kept in a per-conversation chain: hash-linked, sequence-numbered per direction.</li>
       <li>Storage addresses are derived by hashing the two IDs (domain-separated), so the addresses can&rsquo;t be worked out without the IDs.</li>
-      <li>First contact goes through a <strong>&ldquo;doorbell&rdquo; address</strong>. The recipient&rsquo;s app shows at most the first 3 messages until accepted; this is enforced by the receiver.</li>
+      <li>First contact goes through a <strong>&ldquo;doorbell&rdquo; address</strong>. Until accepted, the recipient&rsquo;s app shows at most the first 3 messages from someone who shares no group or workspace with them; this is enforced by the receiver.</li>
       <li>Text is limited to <strong>16 KiB</strong> per message. Data is stored in <strong>64 KiB</strong> pieces, sealed before splitting.</li>
     </ul>
 
@@ -446,7 +446,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <h3 id="relay-data">Accounts and data</h3>
     <ul class="facts">
       <li><strong>The account:</strong> email and password, held by the AltNet account service, shared with AltNet Studio.</li>
-      <li><strong>Sessions:</strong> the app stores a session token and, while the locked copy is on, a key made from the password that locks it. It never stores the password itself.</li>
+      <li><strong>Sessions:</strong> the app stores a session token and a key made from the password, which locks the copy. That key stays on the computer even if the copy is turned off. The password itself is never stored.</li>
       <li><strong>Conversations, contacts and keys</strong> live on the user&rsquo;s computer. Apart from messages someone chooses to attach to a report, the only copy that leaves it is the locked copy below. PANMOX doesn&rsquo;t store the password that opens it.</li>
       <li><strong>Notifications</strong> never contain message text.</li>
       <li><strong>Deleting an account</strong> needs an emailed code, the password, the account&rsquo;s name and a final confirmation. Each step is checked on the server. It removes the account and the server&rsquo;s record, erases the local data folder, and keeps the @name reserved forever.</li>
@@ -653,19 +653,20 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <section class="p" id="neuralxp">
     <h2 class="prod">Neural<em>XP</em></h2>
     <p class="prod-sum">A small language model that runs offline on Windows XP-era hardware. Plain-words version: the <a href="neuralxp.html">NeuralXP page</a>.</p>
-    <div class="prod-meta"><span>v1.0.3</span><span>C++ &middot; Win32</span><span>Windows XP SP2/SP3 32-bit</span><span>GPL-3.0</span><a href="https://github.com/panmauk/NeuralXP" rel="noopener">Source</a></div>
+    <div class="prod-meta"><span>v1.0.3</span><span>Windows: C++, Win32 &middot; Linux: C, GTK 3</span><span>Windows XP SP2 or newer &middot; Linux x86_64 and ARM64</span><span>GPL-3.0</span><a href="https://github.com/panmauk/NeuralXP" rel="noopener">Source</a></div>
     <h3 id="neuralxp-build">Built for old machines</h3>
     <ul class="facts">
-      <li>A native <strong>Win32</strong> program: no .NET and no web engine. Cross-compiled with MinGW-w64 i686 (GCC 10.5, MSVCRT runtime), statically linked, targeting Windows XP (<code>_WIN32_WINNT=0x0501</code>).</li>
-      <li>Compiled for the <strong>Pentium M</strong>: SSE2 only (<code>-march=pentium-m -mno-sse3</code>, BMI2 off). Newer instructions would crash with &ldquo;illegal instruction&rdquo; on real XP hardware.</li>
-      <li>Inference is <strong>llama.cpp / ggml</strong>, patched for XP: the Vista-only threading primitives (<code>SRWLOCK</code>, <code>CONDITION_VARIABLE</code>) are replaced with <code>CRITICAL_SECTION</code> and Event objects.</li>
+      <li><strong>Windows:</strong> a native <strong>Win32</strong> program: no .NET and no web engine. Cross-compiled with MinGW-w64 i686 (GCC 10.5, MSVCRT runtime), statically linked, targeting Windows XP (<code>_WIN32_WINNT=0x0501</code>).</li>
+      <li><strong>Windows:</strong> compiled for the <strong>Pentium M</strong>: SSE2 only (<code>-march=pentium-m -mno-sse3</code>, BMI2 off). Newer instructions would crash with &ldquo;illegal instruction&rdquo; on real XP hardware.</li>
+      <li><strong>Linux:</strong> a native GTK 3 program that picks the fastest engine your processor supports.</li>
+      <li>Inference is <strong>llama.cpp / ggml</strong>. The Windows version is patched for XP: the Vista-only threading primitives (<code>SRWLOCK</code>, <code>CONDITION_VARIABLE</code>) are replaced with <code>CRITICAL_SECTION</code> and Event objects.</li>
     </ul>
 
     <h3 id="neuralxp-model">The model and each answer</h3>
     <ul class="facts">
       <li>The model is <strong>Qwen2.5-0.5B-Instruct</strong>, quantised to GGUF <strong>Q2_K</strong> (about 415 MB), and loaded from a local file. A smaller SmolLM-135M model is used if it is present instead.</li>
-      <li>For every answer the window starts <code>llama-simple-chat-headless.exe</code> with a <strong>512-token</strong> context, at most <strong>80</strong> new tokens and temperature <strong>0.8</strong>, under a fixed system prompt. When you reopen a saved chat, your last messages in it are passed along as short context.</li>
-      <li>Chats are saved as plain <code>.txt</code> files in a <code>chats</code> folder next to the program on Windows, and in <code>~/.local/share/neuralxp/chats</code> on Linux. On Windows Vista or newer, or without administrator rights, Windows may not let the app write next to the program: chats can then end up in another folder or not be saved, unless NeuralXP is installed in a folder you can write to.</li>
+      <li>For every answer the window starts <code>llama-simple-chat-headless</code> with a <strong>512-token</strong> context, at most <strong>80</strong> new tokens and temperature <strong>0.8</strong>, under a fixed system prompt. When you reopen a saved chat, your last messages in it are passed along as short context.</li>
+      <li>Chats you give a name are saved as plain <code>.txt</code> files when you switch chats or close the program. Very short messages, such as &ldquo;hi&rdquo; or &ldquo;yes&rdquo;, are left out, together with any lines that follow in the same message. The files are in a <code>chats</code> folder next to the program on Windows, and in <code>~/.local/share/neuralxp/chats</code> on Linux. On Windows Vista or newer, or without administrator rights, Windows may not let the app write next to the program: chats can then end up in another folder or not be saved, unless NeuralXP is installed in a folder you can write to.</li>
       <li>The Windows XP program contains no networking code. The Linux Lite edition downloads the model once. Prompts stay on the machine.</li>
     </ul>
 
