@@ -634,7 +634,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 
   <section class="p" id="linuxsimplify">
     <h2 class="prod">Linux<em>Simplify</em></h2>
-    <p class="prod-sum">Helps people move from Windows to another Linux distribution. Plain-words version: the <a href="linuxsimplify.html">LinuxSimplify page</a>.</p>
+    <p class="prod-sum">Helps people move from Windows to Linux, or from one Linux distribution to another. Plain-words version: the <a href="linuxsimplify.html">LinuxSimplify page</a>.</p>
     <div class="prod-meta"><span>C# &middot; .NET 8 (Windows), .NET 10 (Linux)</span><span>Windows: WPF &middot; Linux: Avalonia 11</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/LinuxSimplify" rel="noopener">Source</a></div>
     <ul class="facts">
       <li>Supports Ubuntu, Lubuntu, Linux Mint, Fedora, Pop!_OS, Zorin OS, Arch Linux, EndeavourOS, Debian and Trisquel.</li>
@@ -715,7 +715,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <div class="prod-meta"><span>v1.0.1</span><span>C# &middot; .NET 10</span><span>Windows: WinForms &middot; Linux: Avalonia</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/OverByte" rel="noopener">Source</a></div>
     <h3 id="overbyte-padding">Padding that keeps the file valid</h3>
     <ul class="facts">
-      <li>The original bytes are left intact. The padding goes where each format&rsquo;s readers skip it, chosen by file extension:</li>
+      <li>The original bytes are left intact. The padding goes where many formats&rsquo; readers skip it, chosen by file extension:</li>
       <li><strong>PNG:</strong> private <code>paDd</code> chunks (16 MiB each, with correct CRCs) before <code>IEND</code>, up to 2.5 GB; anything beyond that as zeros after <code>IEND</code>.</li>
       <li><strong>JPEG:</strong> comment (<code>COM</code>) segments of spaces before <code>EOI</code>, up to 2.5 GB; then zeros after <code>EOI</code>.</li>
       <li><strong>MP4 / MOV and relatives:</strong> an appended <code>free</code> box, which ISO/IEC 14496-12 parsers skip by definition.</li>
@@ -726,7 +726,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     </ul>
     <dl class="limits">
       <dt>No undo button</dt>
-      <dd>The app has no &ldquo;restore&rdquo; function. Because the original data is untouched, the file still opens normally, but removing the padding is up to you.</dd>
+      <dd>The app has no &ldquo;restore&rdquo; function. Because the original data is untouched, many files still open normally, but removing the padding is up to you.</dd>
     </dl>
 
   </section>
