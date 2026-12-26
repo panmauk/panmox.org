@@ -188,7 +188,7 @@ footer .ftxt a:hover{color:var(--blue);border-color:var(--blue)}
     <div class="to">GNU/LINUX</div>
   </div>
   <p class="hero-sub">Switch from Windows to GNU/Linux, <em>the easy way.</em> We help you get the USB stick ready.</p>
-  <p class="side-note" style="font-family:var(--mono,monospace);font-size:12px;letter-spacing:1px;line-height:1.6;color:var(--paper-mute,#8a8372);max-width:560px;margin:-12px auto 32px">A side project, not our main product. We update it only when it needs fixing to keep working.</p>
+  <p class="side-note" style="font-family:var(--mono,monospace);font-size:12px;letter-spacing:1px;line-height:1.6;color:var(--paper-mute,#8a8372);max-width:560px;margin:-12px auto 32px">A side project.</p>
   <div class="hero-actions">
     <a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.2/LinuxSimplify-Setup-1.0.2.exe" class="hero-btn primary">Download for Windows</a>
     <a href="#linux-download" class="hero-btn primary">Download for Linux</a>
@@ -207,9 +207,9 @@ footer .ftxt a:hover{color:var(--blue);border-color:var(--blue)}
 <section class="editorial whats-new" id="whats-new" style="--wn:var(--blue)">
   <div class="section-kicker">// What&rsquo;s new &middot; 16 October</div>
   <h2 class="section-title">Now on <em>Linux</em> too.</h2>
-  <p class="section-sub">LinuxSimplify 1.0.0 also runs on Linux, on x86_64 and ARM64: make a bootable USB of another distro straight from Linux. Available as .deb and AppImage.</p>
+  <p class="section-sub">LinuxSimplify also runs on Linux, on x86_64 and ARM64: make a bootable USB of another distro straight from Linux. Available as .deb and AppImage.</p>
   <div class="wn-grid">
-    <div class="wn-col"><h3>New</h3><ul class="wn-list"><li>For all 10 distros, the app looks up a current official version automatically; if that fails, it uses a built-in link, which can be older. The distros are Ubuntu (long-term support version), Lubuntu, Fedora, Linux Mint, Debian, Arch Linux, EndeavourOS, Pop!_OS (Intel and NVIDIA), Zorin OS and Trisquel.</li><li>Downloads can now <strong>resume</strong> after a dropped connection instead of starting over.</li><li>After flashing, the USB stick is <strong>read back and checked</strong> to make sure it was written correctly.</li><li>The app checks for your system drive and refuses to overwrite it.</li><li>Better hardware detection, including Intel Arc graphics and correct memory for graphics cards over 4 GB.</li><li>Updated requirements, such as Ubuntu now needing 6 GB of RAM.</li></ul></div>
+    <div class="wn-col"><h3>New</h3><ul class="wn-list"><li>For all 10 distros, the app looks up a current official version automatically; if that fails, it uses a built-in link, which can be older. The distros are Ubuntu (long-term support version), Lubuntu, Fedora, Linux Mint, Debian, Arch Linux, EndeavourOS, Pop!_OS (Intel and NVIDIA), Zorin OS and Trisquel.</li><li>Downloads can now <strong>resume</strong> after a dropped connection instead of starting over.</li><li>After flashing, the USB stick is <strong>read back and checked</strong> to make sure it was written correctly.</li><li>The app checks for your system drive and refuses to overwrite it.</li><li>New in 1.0.2: no drive is chosen for you, and the app names the drive and asks once more before it erases it. On Windows, downloads now go to your own user folder.</li><li>Better hardware detection, including Intel Arc graphics and correct memory for graphics cards over 4 GB.</li><li>Updated requirements, such as Ubuntu now needing 6 GB of RAM.</li></ul></div>
     <div class="wn-col"><h3>Fixed</h3><ul class="wn-list"><li>Download security checks (SHA-256) didn&rsquo;t actually work; downloads are now checked against the checksum the project publishes, when there is one and it can be fetched.</li><li>Pop!_OS NVIDIA was checked against the wrong file.</li><li>A stalled download no longer hangs forever.</li><li>The flasher could damage the image while writing it.</li></ul></div>
   </div>
   <div class="lx-dl" id="linux-download">
@@ -222,6 +222,7 @@ footer .ftxt a:hover{color:var(--blue);border-color:var(--blue)}
       <div class="lx-what"><strong>AppImage</strong>Most other Linux distributions</div>
       <div class="lx-btns"><a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.2/LinuxSimplify-1.0.2-x86_64.AppImage">x86_64<small>44 MB</small></a><a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.2/LinuxSimplify-1.0.2-aarch64.AppImage">ARM64<small>41 MB</small></a></div>
     </div>
+    <p class="lx-note">The Windows version needs 64-bit Windows 10 or 11.</p>
     <p class="lx-note">Not sure? Most PCs are x86_64. ARM64 is for computers like the Raspberry Pi. The Linux versions LinuxSimplify downloads are for 64-bit Intel and AMD PCs. On an ARM computer you can make a USB stick for such a PC, but not for the ARM computer itself. For the AppImage: make it runnable with <code>chmod +x</code>, then open it. Checksums: <a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.2/SHA256SUMS" style="color:inherit">SHA256SUMS</a>.</p>
   </div>
 </section>
@@ -238,14 +239,14 @@ footer .ftxt a:hover{color:var(--blue);border-color:var(--blue)}
   <div class="feat-grid">
     <div class="feat"><div class="ico">// 01</div><h3>Hardware <em>check.</em></h3><p>Reads your system and shows the distros that fit it.</p></div>
     <div class="feat"><div class="ico">// 02</div><h3>Distro <em>picker.</em></h3><p>Ubuntu, Mint, Fedora, Debian, Arch &mdash; we explain the differences in human language.</p></div>
-    <div class="feat"><div class="ico">// 03</div><h3>USB <em>installer.</em></h3><p>Plug in a USB stick. We make it bootable. This erases everything on the stick.</p></div>
+    <div class="feat"><div class="ico">// 03</div><h3>USB <em>installer.</em></h3><p>Choose a USB drive. We make it bootable. This erases everything on the drive you choose. External hard drives are listed too, so unplug every other USB drive first and check the name and size.</p></div>
   </div>
 </section>
 
 <section class="editorial">
   <div class="section-kicker">// FREE FOREVER</div>
   <h2 class="section-title">Free. <em>Open.</em> Forever.</h2>
-  <p class="section-sub">LinuxSimplify’s own code is open source under GPL v3. The Windows download also includes Microsoft files that are not open source and keep Microsoft’s licence. We will never ask for money to migrate you to free software. That would defeat the point.</p>
+  <p class="section-sub">LinuxSimplify’s own code is open source under GPL v3. The Windows download also includes Microsoft files that are not open source and keep Microsoft’s licence. It is free.</p>
   <div class="hero-actions" style="justify-content:flex-start;margin-top:24px;">
     <a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.2/LinuxSimplify-Setup-1.0.2.exe" class="hero-btn primary">Download for Windows</a>
     <a href="#linux-download" class="hero-btn primary">Download for Linux</a>

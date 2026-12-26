@@ -219,9 +219,9 @@ footer .ftxt a:hover{color:var(--violet);border-color:var(--violet)}
     machines.
   </div>
   <p class="hero-sub">A modern offline language model on machines the world abandoned twenty years ago. <em>No cloud. No telemetry from us.</em></p>
-  <p class="side-note" style="font-family:var(--mono,monospace);font-size:12px;letter-spacing:1px;line-height:1.6;color:var(--paper-mute,#8a8372);max-width:560px;margin:-12px auto 32px">A side project, not our main product. We update it only when it needs fixing to keep working.</p>
+  <p class="side-note" style="font-family:var(--mono,monospace);font-size:12px;letter-spacing:1px;line-height:1.6;color:var(--paper-mute,#8a8372);max-width:560px;margin:-12px auto 32px">A side project.</p>
   <div class="hero-actions">
-    <a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3/NeuralXP-Setup-1.0.3.exe" class="hero-btn primary">Download for Windows</a>
+    <a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3-2/NeuralXP-Setup-1.0.3-2.exe" class="hero-btn primary">Download for Windows</a>
     <a href="#linux-download" class="hero-btn primary">Download for Linux</a>
     <a href="https://github.com/panmauk/NeuralXP" target="_blank" rel="noopener" class="hero-btn ghost">View source</a>
     <a href="technical.html#neuralxp" class="hero-btn ghost">How it works</a>
@@ -243,7 +243,7 @@ footer .ftxt a:hover{color:var(--violet);border-color:var(--violet)}
 <section class="editorial whats-new" id="whats-new" style="--wn:var(--violet)">
   <div class="section-kicker">// What&rsquo;s new &middot; 16 October</div>
   <h2 class="section-title">Now on <em>Linux.</em></h2>
-  <p class="section-sub">NeuralXP 1.0.1 runs natively on Linux, on x86_64 and ARM64 (arm64), with the same classic Windows XP look and the same chat system as the XP version.</p>
+  <p class="section-sub">NeuralXP runs natively on Linux, on x86_64 and ARM64 (arm64), with the same classic Windows XP look and the same chat system as the XP version.</p>
   <div class="wn-grid">
     <div class="wn-col"><h3>New</h3><ul class="wn-list"><li><strong>Two editions.</strong> NeuralXP: the AI model is included, so it works fully offline right after installing. NeuralXP Lite: a small download that fetches the AI model once on first start and checks that it isn&rsquo;t damaged.</li><li>Available as <strong>.deb</strong> (Ubuntu, Debian, Linux Mint) and <strong>AppImage</strong> (most other Linux distributions).</li><li>Works on Ubuntu 22.04 and newer, Debian 12 and newer, Linux Mint 21 and newer, Fedora 36 and newer.</li><li>Picks the fastest engine your processor supports, from older PCs to the newest ones.</li><li>Chats use the same text layout as the Windows version, so chats in plain English letters can be moved between the two. Letters like &uuml;, &szlig; and &eacute; may not transfer correctly.</li><li>Windows XP version: the build tools now work with the current version of the AI engine (llama.cpp), and its threading code is XP-safe.</li></ul></div>
     <div class="wn-col"><h3>Fixed</h3><ul class="wn-list"><li>Long saved chats lost their newest messages after reopening.</li><li>Answers with multiple lines were not saved completely.</li><li>Answers were cut off too early, and answers that reached the length limit lost their last piece of text.</li><li>Messages with quotes, backslashes or non-English characters (like &uuml;, &szlig;, &eacute;) were not understood correctly.</li><li>Closing NeuralXP while it was answering left the AI running in the background.</li><li>Very long chats stopped showing new messages.</li><li>The &ldquo;Saved&rdquo; date in exported chats showed the wrong date.</li></ul></div>
@@ -253,22 +253,22 @@ footer .ftxt a:hover{color:var(--violet);border-color:var(--violet)}
     <p class="lx-ed">NeuralXP &middot; AI model included, works offline straight away</p>
     <div class="lx-row">
       <div class="lx-what"><strong>.deb</strong>Ubuntu, Debian, Linux Mint</div>
-      <div class="lx-btns"><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3/neuralxp_1.0.3_amd64.deb">x86_64<small>403 MB</small></a><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3/neuralxp_1.0.3_arm64.deb">ARM64<small>401 MB</small></a></div>
+      <div class="lx-btns"><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3-2/neuralxp_1.0.3-2_amd64.deb">x86_64<small>403 MB</small></a><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3-2/neuralxp_1.0.3-2_arm64.deb">ARM64<small>401 MB</small></a></div>
     </div>
     <div class="lx-row">
       <div class="lx-what"><strong>AppImage</strong>Most other Linux distributions</div>
-      <div class="lx-btns"><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3/NeuralXP-1.0.3-x86_64.AppImage">x86_64<small>407 MB</small></a><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3/NeuralXP-1.0.3-aarch64.AppImage">ARM64<small>403 MB</small></a></div>
+      <div class="lx-btns"><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3-2/NeuralXP-1.0.3-2-x86_64.AppImage">x86_64<small>407 MB</small></a><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3-2/NeuralXP-1.0.3-2-aarch64.AppImage">ARM64<small>403 MB</small></a></div>
     </div>
     <p class="lx-ed">NeuralXP Lite &middot; small download, fetches the AI model on first start</p>
     <div class="lx-row">
       <div class="lx-what"><strong>.deb</strong>Ubuntu, Debian, Linux Mint</div>
-      <div class="lx-btns"><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3/neuralxp-lite_1.0.3_amd64.deb">x86_64<small>3 MB</small></a><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3/neuralxp-lite_1.0.3_arm64.deb">ARM64<small>2 MB</small></a></div>
+      <div class="lx-btns"><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3-2/neuralxp-lite_1.0.3-2_amd64.deb">x86_64<small>3 MB</small></a><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3-2/neuralxp-lite_1.0.3-2_arm64.deb">ARM64<small>2 MB</small></a></div>
     </div>
     <div class="lx-row">
       <div class="lx-what"><strong>AppImage</strong>Most other Linux distributions</div>
-      <div class="lx-btns"><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3/NeuralXP-Lite-1.0.3-x86_64.AppImage">x86_64<small>9 MB</small></a><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3/NeuralXP-Lite-1.0.3-aarch64.AppImage">ARM64<small>5 MB</small></a></div>
+      <div class="lx-btns"><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3-2/NeuralXP-Lite-1.0.3-2-x86_64.AppImage">x86_64<small>9 MB</small></a><a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3-2/NeuralXP-Lite-1.0.3-2-aarch64.AppImage">ARM64<small>5 MB</small></a></div>
     </div>
-    <p class="lx-note">Not sure? Most PCs are x86_64. ARM64 is for computers like the Raspberry Pi. For the AppImage: make it runnable with <code>chmod +x</code>, then open it. Checksums: <a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3/SHA256SUMS" style="color:inherit">SHA256SUMS</a>.</p>
+    <p class="lx-note">Not sure? Most PCs are x86_64. ARM64 is for computers like the Raspberry Pi. For the AppImage: make it runnable with <code>chmod +x</code>, then open it. Checksums: <a href="https://github.com/panmauk/NeuralXP/releases/download/v1.0.3-2/SHA256SUMS" style="color:inherit">SHA256SUMS</a>.</p>
   </div>
 </section>
 
@@ -295,7 +295,7 @@ footer .ftxt a:hover{color:var(--violet);border-color:var(--violet)}
   <div class="feat-grid">
     <div class="feat"><div class="ico">// 01</div><h3>Built <em>lean.</em></h3><p>Nothing extra in the way. On our 1.6 GHz Pentium M test laptop, a short answer takes about 30 seconds.</p></div>
     <div class="feat"><div class="ico">// 02</div><h3>Runs on <em>potatoes.</em></h3><p>Tested on a single-core laptop with 2 GB of RAM. It doesn&rsquo;t need a graphics card. Needs Windows XP SP2 or newer, or Linux, and on Windows a processor with SSE2 (Pentium 4, Pentium M or newer).</p></div>
-    <div class="feat"><div class="ico">// 03</div><h3>Fully <em>offline.</em></h3><p>The full edition works without the internet. Lite downloads the AI model once. No telemetry from us. Your prompts never leave the machine they were typed on.</p></div>
+    <div class="feat"><div class="ico">// 03</div><h3>Fully <em>offline.</em></h3><p>The full edition works without the internet. Lite downloads the AI model once. No telemetry from us. Your prompts never leave the machine they were typed on. Only chats you give a name are saved. On Windows Vista or newer, install NeuralXP in a folder you can write to, or chats may not be saved.</p></div>
     <div class="feat"><div class="ico">// 04</div><h3>Built to <em>last.</em></h3><p>No forced updates. Once the model is on your computer, no online service is needed.</p></div>
     <div class="feat"><div class="ico">// 05</div><h3>Native <em>Windows.</em></h3><p>Real .exe installer. Real Windows buttons and menus. Not a web page dressed up as an app.</p></div>
     <div class="feat"><div class="ico">// 06</div><h3>Open <em>source.</em></h3><p>Our code is on GitHub under GPL v3. The model and other bundled parts keep their own licences. Audit it, fork it, run it on a ThinkPad in an attic.</p></div>
@@ -311,7 +311,7 @@ footer .ftxt a:hover{color:var(--violet);border-color:var(--violet)}
 
 <footer>
   <div class="ftxt">&copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="legal/licences/">Licences</a></div>
-  <div class="tm">PANMOX, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
+  <div class="tm">PANMOX, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. NeuralXP is not affiliated with Microsoft. Other names and trademarks belong to their owners.</div>
 </footer>
 
 <script>

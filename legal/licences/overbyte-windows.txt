@@ -8,8 +8,8 @@ NOT OPEN SOURCE. These Microsoft files are included unmodified:
   Under the Microsoft .NET Library License:
     the .NET 10 runtime that is built into OverByte.exe
 All other Microsoft .NET files in this package are under the MIT License.
-By using OverByte you agree to the Microsoft .NET Library License for the files
-listed under it. Microsoft's .NET can add details to the crash reports that
+By using OverByte you agree to the Microsoft licences below for the files
+listed under them. Microsoft's .NET can add details to the crash reports that
 Windows sends to Microsoft.
 
 
