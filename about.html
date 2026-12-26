@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
 <link rel="apple-touch-icon" href="assets/favicon.jpg">
-<meta name="description" content="About PANMOX — a small studio in Prague building free, open-source software that is simple to use. Get in touch.">
+<meta name="description" content="About PANMOX — a one-person project in Prague building free, open-source software that is simple to use. Get in touch.">
 <title>About &mdash; PANMOX</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{--ink:#080d1b;--paper:#ebe2d0;--paper-dim:#b9b09e;--paper-mute:#6a6e7c;--rule:rgba(235,226,208,0.08);--cyan:#00e5ff;--magenta:#ff3d8b;--jade:#00ff88;--amber:#ff8c00;--violet:#b765ff;--serif:'Fraunces',serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;cursor:none}::selection{background:var(--cyan);color:var(--ink)}
@@ -50,7 +48,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(20px) s
 .nav-dropdown ul{list-style:none}.nav-dropdown li{margin-bottom:4px}
 .nav-dropdown li a{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.5px;color:var(--paper);text-decoration:none;display:inline-block;transition:color .25s,transform .25s}
 .nav-dropdown li a:hover{color:var(--cyan);transform:translateX(10px)}
-.acc-studio{color:var(--jade)}.acc-altnet{color:var(--cyan)}.acc-violet{color:var(--violet)}.acc-amber{color:var(--amber)}.acc-cyan{color:#00c8ff}.acc-green{color:#28c878}.acc-blue{color:#4a9eff}
+.acc-violet{color:var(--violet)}.acc-amber{color:var(--amber)}.acc-cyan{color:#00c8ff}.acc-green{color:#28c878}.acc-blue{color:#4a9eff}
 
 /* Hero */
 .hero{position:relative;z-index:5;min-height:80vh;padding:160px 32px 80px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
@@ -125,10 +123,10 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <div class="nav-dropdown-inner">
     <h4>// EXPLORE</h4>
     <ul>
-      <li><a href="relay.html"><span style="color:#00e5ff;">AltNet</span> Relay</a></li>
-      <li><a href="studio.html"><span class="acc-studio">AltNet</span> Studio</a></li>
-      <li><a href="altnet.html"><span class="acc-altnet">Alt</span>Net</a></li>
-      <li><button type="button" class="nav-other-btn" id="otherBtn" aria-expanded="false" aria-controls="otherPanel">Other<span class="nav-other-arrow" aria-hidden="true">&rarr;</span></button></li>
+      <li><a href="linuxsimplify.html?intro=1#whats-new"><span style="color:#4d8dff;">Linux</span>Simplify</a></li>
+      <li><a href="neuralxp.html#whats-new"><span style="color:#b765ff;">Neural</span>XP</a></li>
+      <li><a href="overbyte.html?intro=1#whats-new"><span style="color:#28c878;">Over</span>Byte</a></li>
+      <li><a href="lostengine.html#whats-new"><span style="color:#ff8c00;">Lost</span>Engine</a></li>
     </ul>
   </div>
 </div>
@@ -138,18 +136,18 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <h1 class="hero-mark">
     <span class="ch">A</span><span class="ch">b</span><span class="ch">o</span><em>ut.</em>
   </h1>
-  <p class="hero-sub">Who runs the studio. Who answers the wire when it rings.</p>
+  <p class="hero-sub">Who runs PANMOX. Who answers the wire when it rings.</p>
 </section>
 
 <section class="editorial">
   <div class="section-kicker">// WHO WE ARE</div>
-  <p class="lede">PANMOX is a small independent studio in Prague with one goal: <strong>free, open-source software that is actually simple to use.</strong> A clean, good-looking interface with real buttons &mdash; <em>so you never have to live in the terminal.</em></p>
+  <p class="lede">PANMOX is a one-person project in Prague with one goal: <strong>free, open-source software that is actually simple to use.</strong> A clean, good-looking interface with real buttons &mdash; <em>so you never have to live in the terminal.</em></p>
 
-  <p class="lede">So far that means a private messenger, an internet run by its users, an A.I. for old computers, and a few stranger things. Everything we ship is released under the <strong>GNU GPL v3</strong>. No telemetry. No ads. No subscriptions.</p>
+  <p class="lede">So far that means a tool for moving to Linux, an A.I. for old computers, and a few stranger things. Our apps’ own code is released under the <strong>GNU GPL v3</strong>. The parts we build on keep their own licences. Our apps send us no telemetry. No ads. No subscriptions.</p>
 
-  <p class="lede">We believe in transparency, user freedom, and putting control back in your hands. <em>The software you install today should still work in twenty years</em> &mdash; on the same hardware, without asking permission from a server somewhere.</p>
+  <p class="lede">We believe in transparency, user freedom, and putting control back in your hands. <em>None of our apps needs an account.</em></p>
 
-  <p class="lede">Some of our projects are practical. Some are jokes. Some run on machines the rest of the world abandoned. <strong>All of them are yours to keep.</strong> We ship for Windows and GNU/Linux, with macOS versions on the way.</p>
+  <p class="lede">Some of our projects are practical. Some are jokes. Some run on machines the rest of the world abandoned. <strong>All of them are yours to keep.</strong> We ship for Windows and GNU/Linux.</p>
 </section>
 
 <section class="editorial">
@@ -157,29 +155,21 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <p class="lede" style="font-size:clamp(22px,3vw,38px);">Get in <em>touch.</em></p>
 
   <div class="contact-grid">
-    <a href="mailto:business@panmox.org" class="contact-card">
-      <div class="lbl">// Business</div>
-      <span class="val">business@panmox.org</span>
-    </a>
-    <a href="mailto:panmauk@panmox.org" class="contact-card">
-      <div class="lbl">// CEO</div>
-      <span class="val">panmauk@panmox.org</span>
-    </a>
     <a href="https://www.linkedin.com/in/gabriel-panmauk-51991b408/" target="_blank" rel="noopener" class="contact-card">
       <div class="lbl">// LinkedIn</div>
-      <span class="val serif">Gabriel Panmauk</span>
-      <div class="note">Messages open</div>
+      <span class="val serif">Gabriel Wenzel</span>
+      <div class="note">On LinkedIn as Gabriel Panmauk</div>
     </a>
     <a href="mailto:panmox-group@panmox.org" class="contact-card">
-      <div class="lbl">// General</div>
+      <div class="lbl">// Email</div>
       <span class="val">panmox-group@panmox.org</span>
     </a>
   </div>
 </section>
 
 <footer>
-  <div class="ftxt">&copy; 2026 PANMOX &nbsp;&middot;&nbsp; <a href="index.html">Home</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a></div>
-  <div class="tm">PANMOX&trade;, AltNet&trade;, AltNet Studio&trade;, LostEngine&trade;, NeuralXP&trade;, OverByte&trade;, and LinuxSimplify&trade; are trademarks of PANMOX. All other trademarks are property of their respective owners.</div>
+  <div class="ftxt">&copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="legal/licences/">Licences</a></div>
+  <div class="tm">PANMOX, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
 </footer>
 
 <script>
@@ -187,7 +177,6 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 (function(){var dot=document.getElementById('cDot'),ring=document.getElementById('cRing');if(!dot||!ring)return;var x=0,y=0,rx=0,ry=0;window.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;dot.style.left=x+'px';dot.style.top=y+'px';});function tick(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);}requestAnimationFrame(tick);document.querySelectorAll('a, button, .contact-card').forEach(function(el){el.addEventListener('mouseenter',function(){dot.classList.add('hover');ring.classList.add('hover');});el.addEventListener('mouseleave',function(){dot.classList.remove('hover');ring.classList.remove('hover');});});})();
 (function(){var btn=document.getElementById('productsBtn');var dd=document.getElementById('productsDropdown');var ov=document.getElementById('dropdownOverlay');btn.addEventListener('click',function(){dd.classList.toggle('show');ov.classList.toggle('show');btn.classList.toggle('open');});ov.addEventListener('click',function(){dd.classList.remove('show');ov.classList.remove('show');btn.classList.remove('open');});})();
 </script>
-<script src="nav-more.js?v=2"></script>
-<script src="waterline.js?v=2"></script>
+<script src="waterline.js?v=3"></script>
 </body>
 </html>

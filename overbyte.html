@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
 <link rel="apple-touch-icon" href="assets/favicon.jpg">
-<meta name="description" content="OverByte — reverse compression. Makes files bigger. On purpose. Free and open source.">
+<meta name="description" content="OverByte — reverse compression. Makes files bigger. On purpose. Free, and our code is open source.">
 <title>OverByte &mdash; Reverse compression</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{--ink:#080d1b;--paper:#ebe2d0;--paper-dim:#b9b09e;--paper-mute:#6a6e7c;--rule:rgba(235,226,208,0.08);--cyan:#00e5ff;--magenta:#ff3d8b;--jade:#00ff88;--green:#28c878;--amber:#ff8c00;--violet:#b765ff;--serif:'Fraunces',serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;cursor:none}::selection{background:var(--green);color:var(--ink)}
@@ -50,7 +48,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(20px) s
 .nav-dropdown ul{list-style:none}.nav-dropdown li{margin-bottom:4px}
 .nav-dropdown li a{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.5px;color:var(--paper);text-decoration:none;display:inline-block;transition:color .25s,transform .25s}
 .nav-dropdown li a:hover{color:var(--green);transform:translateX(10px)}
-.acc-studio{color:var(--jade)}.acc-altnet{color:var(--cyan)}.acc-violet{color:var(--violet)}.acc-amber{color:var(--amber)}.acc-cyan{color:#00c8ff}.acc-green{color:var(--green)}.acc-blue{color:#4a9eff}
+.acc-violet{color:var(--violet)}.acc-amber{color:var(--amber)}.acc-cyan{color:#00c8ff}.acc-green{color:var(--green)}.acc-blue{color:#4a9eff}
 .hero{position:relative;z-index:5;min-height:100vh;padding:120px 32px 80px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
 .hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--green);margin-bottom:36px;display:inline-flex;align-items:center;gap:18px;opacity:0;animation:heroFade 1s .15s cubic-bezier(.16,1,.3,1) forwards}
 .hero-eyebrow::before,.hero-eyebrow::after{content:'';width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--green));box-shadow:0 0 8px var(--green)}
@@ -168,24 +166,24 @@ footer .ftxt a:hover{color:var(--green);border-color:var(--green)}
   <div class="nav-dropdown-inner">
     <h4>// EXPLORE</h4>
     <ul>
-      <li><a href="relay.html"><span style="color:#00e5ff;">AltNet</span> Relay</a></li>
-      <li><a href="studio.html"><span class="acc-studio">AltNet</span> Studio</a></li>
-      <li><a href="altnet.html"><span class="acc-altnet">Alt</span>Net</a></li>
-      <li><button type="button" class="nav-other-btn" id="otherBtn" aria-expanded="false" aria-controls="otherPanel">Other<span class="nav-other-arrow" aria-hidden="true">&rarr;</span></button></li>
+      <li><a href="linuxsimplify.html?intro=1#whats-new"><span style="color:#4d8dff;">Linux</span>Simplify</a></li>
+      <li><a href="neuralxp.html#whats-new"><span style="color:#b765ff;">Neural</span>XP</a></li>
+      <li><a href="overbyte.html?intro=1#whats-new"><span style="color:#28c878;">Over</span>Byte</a></li>
+      <li><a href="lostengine.html#whats-new"><span style="color:#ff8c00;">Lost</span>Engine</a></li>
     </ul>
   </div>
 </div>
 
 <section class="hero">
-  <div class="hero-eyebrow">PANMOX &middot; v1.0.1 &middot; ABSURD</div>
+  <div class="hero-eyebrow">PANMOX &middot; v1.0.2 &middot; ABSURD</div>
   <h1 class="hero-mark">
     <span class="ch">O</span><span class="ch">v</span><span class="ch">e</span><span class="ch">r</span><span class="ch">B</span><span class="ch">y</span><span class="ch">t</span><span class="ch">e</span>
   </h1>
   <div class="hero-file"></div>
   <p class="hero-sub">Reverse compression. <em>Makes files bigger.</em> On purpose.</p>
-  <p class="side-note" style="font-family:var(--mono,monospace);font-size:12px;letter-spacing:1px;line-height:1.6;color:var(--paper-mute,#8a8372);max-width:560px;margin:-12px auto 32px">A side project, not our main product. We update it only when it needs fixing to keep working.</p>
+  <p class="side-note" style="font-family:var(--mono,monospace);font-size:12px;letter-spacing:1px;line-height:1.6;color:var(--paper-mute,#8a8372);max-width:560px;margin:-12px auto 32px">A side project.</p>
   <div class="hero-actions">
-    <a href="https://github.com/panmauk/OverByte/releases/download/v1.0.1/OverByte-Setup-1.0.1.exe" class="hero-btn primary">Download for Windows</a>
+    <a href="https://github.com/panmauk/OverByte/releases/download/v1.0.2/OverByte-Setup-1.0.2.exe" class="hero-btn primary">Download for Windows</a>
     <a href="#linux-download" class="hero-btn primary">Download for Linux</a>
     <a href="https://github.com/panmauk/OverByte" target="_blank" rel="noopener" class="hero-btn ghost">View source</a>
   </div>
@@ -194,15 +192,15 @@ footer .ftxt a:hover{color:var(--green);border-color:var(--green)}
 
 <div class="marquee">
   <div class="marquee-track">
-    <span class="hot">The opposite of WinZip</span><span>Drag &amp; drop</span><span class="hot">Reversible</span><span>Portable</span><span class="hot">GPL v3</span><span>v1.0.1</span>
-    <span class="hot">The opposite of WinZip</span><span>Drag &amp; drop</span><span class="hot">Reversible</span><span>Portable</span><span class="hot">GPL v3</span><span>v1.0.1</span>
+    <span class="hot">The opposite of WinZip</span><span>Drag &amp; drop</span><span class="hot">Many files still open</span><span>Windows and Linux</span><span class="hot">Our code: GPL v3</span><span>v1.0.2</span>
+    <span class="hot">The opposite of WinZip</span><span>Drag &amp; drop</span><span class="hot">Many files still open</span><span>Windows and Linux</span><span class="hot">Our code: GPL v3</span><span>v1.0.2</span>
   </div>
 </div>
 
 <section class="editorial whats-new" id="whats-new" style="--wn:var(--green)">
   <div class="section-kicker">// What&rsquo;s new &middot; 16 October</div>
   <h2 class="section-title">Now on <em>Linux.</em></h2>
-  <p class="section-sub">OverByte 1.0.0 runs natively on Linux, on x86_64 and ARM64. Available as .deb and AppImage.</p>
+  <p class="section-sub">OverByte runs natively on Linux, on x86_64 and ARM64. Available as .deb and AppImage.</p>
   <div class="wn-grid">
     <div class="wn-col"><h3>New</h3><ul class="wn-list"><li>Inflated files now hit the <strong>exact target size</strong>, down to the byte.</li><li>Now supports ZIP files larger than 4 GB.</li><li>Drag and drop now works anywhere in the window.</li></ul></div>
     <div class="wn-col"><h3>Fixed</h3><ul class="wn-list"><li>Inflated ZIP files could not be opened by standard tools.</li><li>Inflated PDF files were invalid.</li><li>PNG, JPEG and MP4 files ended up slightly bigger than the size you chose.</li><li>Closing or cancelling during &ldquo;overwrite original&rdquo; could delete your original file.</li><li>Closing the app during a folder job could freeze it.</li><li>Cancelling no longer leaves half-finished files behind.</li><li>Sizes like &ldquo;1.5&rdquo; were read wrong on computers set to some languages.</li></ul></div>
@@ -211,38 +209,38 @@ footer .ftxt a:hover{color:var(--green);border-color:var(--green)}
     <h3>Download for Linux</h3>
     <div class="lx-row">
       <div class="lx-what"><strong>.deb</strong>Ubuntu, Debian, Linux Mint</div>
-      <div class="lx-btns"><a href="https://github.com/panmauk/OverByte/releases/download/v1.0.1/overbyte_1.0.1_amd64.deb">x86_64<small>31 MB</small></a><a href="https://github.com/panmauk/OverByte/releases/download/v1.0.1/overbyte_1.0.1_arm64.deb">ARM64<small>27 MB</small></a></div>
+      <div class="lx-btns"><a href="https://github.com/panmauk/OverByte/releases/download/v1.0.2/overbyte_1.0.2_amd64.deb">x86_64<small>31 MB</small></a><a href="https://github.com/panmauk/OverByte/releases/download/v1.0.2/overbyte_1.0.2_arm64.deb">ARM64<small>27 MB</small></a></div>
     </div>
     <div class="lx-row">
       <div class="lx-what"><strong>AppImage</strong>Most other Linux distributions</div>
-      <div class="lx-btns"><a href="https://github.com/panmauk/OverByte/releases/download/v1.0.1/OverByte-1.0.1-x86_64.AppImage">x86_64<small>41 MB</small></a><a href="https://github.com/panmauk/OverByte/releases/download/v1.0.1/OverByte-1.0.1-aarch64.AppImage">ARM64<small>38 MB</small></a></div>
+      <div class="lx-btns"><a href="https://github.com/panmauk/OverByte/releases/download/v1.0.2/OverByte-1.0.2-x86_64.AppImage">x86_64<small>41 MB</small></a><a href="https://github.com/panmauk/OverByte/releases/download/v1.0.2/OverByte-1.0.2-aarch64.AppImage">ARM64<small>38 MB</small></a></div>
     </div>
-    <p class="lx-note">Not sure? Most PCs are x86_64. ARM64 is for computers like the Raspberry Pi. For the AppImage: make it runnable with <code>chmod +x</code>, then open it. Checksums: <a href="https://github.com/panmauk/OverByte/releases/download/v1.0.1/SHA256SUMS" style="color:inherit">SHA256SUMS</a>.</p>
+    <p class="lx-note">Not sure? Most PCs are x86_64. ARM64 is for computers like the Raspberry Pi. For the AppImage: make it runnable with <code>chmod +x</code>, then open it. Checksums: <a href="https://github.com/panmauk/OverByte/releases/download/v1.0.2/SHA256SUMS" style="color:inherit">SHA256SUMS</a>.</p>
   </div>
 </section>
 
 <section class="editorial">
   <div class="section-kicker">// WHAT</div>
   <h2 class="section-title">The <em>opposite</em> of WinZip.</h2>
-  <p class="section-sub">Drag a file in. It comes out bigger. You pick the bloat. We deliver. Why? Maybe you need to fill a disk. Maybe you want to mess with cloud storage limits. Maybe you like absurd software. We don&rsquo;t ask.</p>
+  <p class="section-sub">Drag a file in. It comes out bigger. You pick the bloat. We deliver. Why? Maybe you need to fill a disk. Maybe you want to test an upload limit on your own server. Maybe you like absurd software. We don&rsquo;t ask.</p>
 </section>
 
 <section class="editorial">
   <div class="section-kicker">// HOW</div>
   <h2 class="section-title">Three <em>knobs.</em></h2>
   <div class="feat-grid">
-    <div class="feat"><div class="ico">// 01</div><h3>Drag &amp; <em>drop.</em></h3><p>Drop in any file. Pick a multiplier. Click bloat.</p></div>
-    <div class="feat"><div class="ico">// 02</div><h3>Reversible.</h3><p>The bloat is meaningful padding. The original file pops back out anytime.</p></div>
-    <div class="feat"><div class="ico">// 03</div><h3>Portable.</h3><p>One small Windows .exe. No installer if you don&rsquo;t want one.</p></div>
+    <div class="feat"><div class="ico">// 01</div><h3>Drag &amp; <em>drop.</em></h3><p>Drop in any file. Set a target size. Click Inflate.</p></div>
+    <div class="feat"><div class="ico">// 02</div><h3>Usually opens.</h3><p>The bloat is padding that many formats skip. PNG, JPEG, PDF, ZIP and many other files still open. Some don&rsquo;t, such as text-based files, and Windows Photos can&rsquo;t open pictures over about 4 GB. OverByte can’t shrink it again, so keep a copy of the original. If you tick &ldquo;overwrite original file&rdquo;, your original is replaced.</p></div>
+    <div class="feat"><div class="ico">// 03</div><h3>Easy to install.</h3><p>A Windows installer, a .deb and an AppImage.</p></div>
   </div>
 </section>
 
 <section class="editorial">
   <div class="section-kicker">// LICENSED</div>
   <h2 class="section-title">Free. <em>Bloated.</em> Forever.</h2>
-  <p class="section-sub">OverByte is open source under GPL v3. Made because we could.</p>
+  <p class="section-sub">OverByte’s own code is open source under GPL v3. The Windows download also includes Microsoft files that are not open source and keep Microsoft’s licence. Made because we could.</p>
   <div class="hero-actions" style="justify-content:flex-start;margin-top:24px;">
-    <a href="https://github.com/panmauk/OverByte/releases/download/v1.0.1/OverByte-Setup-1.0.1.exe" class="hero-btn primary">Download for Windows</a>
+    <a href="https://github.com/panmauk/OverByte/releases/download/v1.0.2/OverByte-Setup-1.0.2.exe" class="hero-btn primary">Download for Windows</a>
     <a href="#linux-download" class="hero-btn primary">Download for Linux</a>
     <a href="https://github.com/panmauk/OverByte" target="_blank" rel="noopener" class="hero-btn ghost">View source</a>
     <a href="technical.html#overbyte" class="hero-btn ghost">How it works</a>
@@ -251,14 +249,14 @@ footer .ftxt a:hover{color:var(--green);border-color:var(--green)}
 
 <div class="marquee reverse">
   <div class="marquee-track">
-    <span>Makes files bigger</span><span class="hot">On purpose</span><span>Free forever</span><span class="hot">GPL v3</span><span>panmox.org</span><span class="hot">Absurd by design</span>
-    <span>Makes files bigger</span><span class="hot">On purpose</span><span>Free forever</span><span class="hot">GPL v3</span><span>panmox.org</span><span class="hot">Absurd by design</span>
+    <span>Makes files bigger</span><span class="hot">On purpose</span><span>Free forever</span><span class="hot">Our code: GPL v3</span><span>panmox.org</span><span class="hot">Absurd by design</span>
+    <span>Makes files bigger</span><span class="hot">On purpose</span><span>Free forever</span><span class="hot">Our code: GPL v3</span><span>panmox.org</span><span class="hot">Absurd by design</span>
   </div>
 </div>
 
 <footer>
-  <div class="ftxt">&copy; 2026 PANMOX &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a></div>
-  <div class="tm">PANMOX&trade;, AltNet&trade;, AltNet Studio&trade;, LostEngine&trade;, NeuralXP&trade;, OverByte&trade;, and LinuxSimplify&trade; are trademarks of PANMOX. All other trademarks are property of their respective owners.</div>
+  <div class="ftxt">&copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="legal/licences/">Licences</a></div>
+  <div class="tm">PANMOX, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
 </footer>
 
 <script>
@@ -267,7 +265,6 @@ footer .ftxt a:hover{color:var(--green);border-color:var(--green)}
 (function(){var mark=document.querySelector('.hero-mark');if(!mark)return;var chars=mark.querySelectorAll('.ch');window.addEventListener('mousemove',function(e){var r=mark.getBoundingClientRect();var cx=r.left+r.width/2,cy=r.top+r.height/2;var dx=(e.clientX-cx)/r.width,dy=(e.clientY-cy)/r.height;chars.forEach(function(ch,i){var f=(i%2===0?1:-1)*(8+i*2);ch.style.translate=(dx*f)+'px '+(dy*f)+'px';});});})();
 (function(){var btn=document.getElementById('productsBtn');var dd=document.getElementById('productsDropdown');var ov=document.getElementById('dropdownOverlay');btn.addEventListener('click',function(){dd.classList.toggle('show');ov.classList.toggle('show');btn.classList.toggle('open');});ov.addEventListener('click',function(){dd.classList.remove('show');ov.classList.remove('show');btn.classList.remove('open');});})();
 </script>
-<script src="nav-more.js?v=2"></script>
-<script src="waterline.js?v=2"></script>
+<script src="waterline.js?v=3"></script>
 </body>
 </html>

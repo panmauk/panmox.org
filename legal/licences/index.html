@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpeg" href="../../assets/favicon.jpg">
+<link rel="apple-touch-icon" href="../../assets/favicon.jpg">
+<meta name="description" content="The licences of PANMOX code, fonts and the parts made by others.">
+<title>Licences and Credits &mdash; PANMOX</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="grid-bg"></div>
+<div class="mesh"><div class="mesh-blob c"></div><div class="mesh-blob m"></div></div>
+<div class="stars" id="stars"></div>
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="../../index.html" class="nav-logo">PANMOX</a>
+    <ul class="nav-links">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../about.html">About</a></li>
+      <li><a href="../index.html" class="active">Legal</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="title-block">
+    <div class="title-kicker"><a href="../index.html" class="home-back">&larr; Legal</a> &nbsp;&middot;&nbsp; Licences</div>
+    <h1 class="doc-title">Licences and <em>credits.</em></h1>
+    <div class="title-meta">
+      <span><strong>Last updated:</strong> 26 December 2026</span>
+    </div>
+  </div>
+
+  <div class="doc">
+<p><strong>Our code.</strong> The code we wrote for our apps and this website is free software under the GNU General Public License, version 3. Each repository contains the full text. LinuxSimplify and OverByte add a permission to combine them with Microsoft’s .NET files.</p>
+<p><strong>Not open source:</strong> <em>The Measure of a Machine</em>. Its parts are listed in its <a href="../../the-measure-of-a-machine/legal-notice.html#credits">legal notice</a>.</p>
+<p><strong>Parts made by others</strong> keep their own licences:</p>
+<ul>
+  <li><strong>LinuxSimplify and OverByte for Windows</strong> include Microsoft .NET files that are not open source. They are covered by Microsoft’s <a href="https://dotnet.microsoft.com/en-us/dotnet_library_license.htm" target="_blank" rel="noopener">.NET Library License</a> and, for one file in LinuxSimplify, the <a href="https://learn.microsoft.com/en-us/legal/windows-sdk/license" target="_blank" rel="noopener">Windows SDK licence</a>. The other .NET files are under the MIT licence.</li>
+  <li><strong>LinuxSimplify and OverByte for Linux</strong> use .NET and Avalonia (MIT) and the Inter font (SIL Open Font License 1.1). Both versions of LinuxSimplify also use Bouncy Castle (MIT). The AppImage files of our apps start with a small program that contains libfuse (GNU LGPL 2.1). Its source code is the file appimage-runtime-source.tar.gz in the same GitHub release.</li>
+  <li><strong>All licence texts</strong> of LinuxSimplify and OverByte are in the “licences” folder of each app from version 1.0.2, and here: LinuxSimplify for <a href="linuxsimplify-windows.txt">Windows</a> and <a href="linuxsimplify-linux.txt">Linux</a>, OverByte for <a href="overbyte-windows.txt">Windows</a> and <a href="overbyte-linux.txt">Linux</a>.</li>
+  <li><strong>NeuralXP</strong> uses llama.cpp (MIT), whose source code includes cpp-httplib (MIT) and code from Mozilla’s llamafile (MIT), and the Qwen2.5 model (Apache 2.0). All versions include the GCC runtime libraries (GPL version 3 with the GCC Runtime Library Exception). The Windows version also includes the MinGW-w64 runtime. The licence texts are in the installer and in every package.</li>
+</ul>
+<p><strong>Not covered by the GPL:</strong> our name, logos and texts, © 2026 Gabriel Wenzel.</p>
+<h2>Fonts on this website</h2>
+<p>Fraunces, Inter Tight and JetBrains Mono are used under the SIL Open Font License 1.1: <a href="../../assets/fonts/OFL-fraunces.txt">Fraunces</a>, <a href="../../assets/fonts/OFL-intertight.txt">Inter Tight</a>, <a href="../../assets/fonts/OFL-jetbrainsmono.txt">JetBrains Mono</a>.</p>
+<h2>Names</h2>
+<p>PANMOX, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners. NeuralXP is not affiliated with Microsoft.</p>
+<p>Did we miss a credit? Write to <a href="mailto:panmox-group@panmox.org">panmox-group@panmox.org</a>.</p>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="../../legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="../../legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="../../legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="../../legal/licences/">Licences</a>
+</footer>
+
+<script>
+(function(){var c=document.getElementById('stars');for(var i=0;i<60;i++){var s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.width=s.style.height=(Math.random()*2+.4)+'px';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(Math.random()*3+2.5)+'s';c.appendChild(s);}})();
+(function(){var dot=document.getElementById('cDot'),ring=document.getElementById('cRing');if(!dot||!ring)return;var x=0,y=0,rx=0,ry=0;window.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;dot.style.left=x+'px';dot.style.top=y+'px';});function tick(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);}requestAnimationFrame(tick);document.querySelectorAll('a, button').forEach(function(el){el.addEventListener('mouseenter',function(){dot.classList.add('hover');ring.classList.add('hover');});el.addEventListener('mouseleave',function(){dot.classList.remove('hover');ring.classList.remove('hover');});});})();
+</script>
+<script src="../../waterline.js?v=3"></script>
+</body>
+</html>

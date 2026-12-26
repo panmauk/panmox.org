@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
 <link rel="apple-touch-icon" href="assets/favicon.jpg">
-<meta name="description" content="LinuxSimplify — switch from Windows to GNU/Linux, the easy way. Free and open source.">
+<meta name="description" content="LinuxSimplify — switch from Windows to GNU/Linux, the easy way. Free, and our code is open source.">
 <title>LinuxSimplify &mdash; Switch hosts</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{--ink:#080d1b;--paper:#ebe2d0;--paper-dim:#b9b09e;--paper-mute:#6a6e7c;--rule:rgba(235,226,208,0.08);--cyan:#00e5ff;--magenta:#ff3d8b;--jade:#00ff88;--blue:#4a9eff;--amber:#ff8c00;--violet:#b765ff;--serif:'Fraunces',serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;cursor:none}::selection{background:var(--blue);color:var(--ink)}
@@ -50,7 +48,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(20px) s
 .nav-dropdown ul{list-style:none}.nav-dropdown li{margin-bottom:4px}
 .nav-dropdown li a{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.5px;color:var(--paper);text-decoration:none;display:inline-block;transition:color .25s,transform .25s}
 .nav-dropdown li a:hover{color:var(--blue);transform:translateX(10px)}
-.acc-studio{color:var(--jade)}.acc-altnet{color:var(--cyan)}.acc-violet{color:var(--violet)}.acc-amber{color:var(--amber)}.acc-cyan{color:#00c8ff}.acc-green{color:#28c878}.acc-blue{color:var(--blue)}
+.acc-violet{color:var(--violet)}.acc-amber{color:var(--amber)}.acc-cyan{color:#00c8ff}.acc-green{color:#28c878}.acc-blue{color:var(--blue)}
 .hero{position:relative;z-index:5;min-height:100vh;padding:120px 32px 80px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
 .hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--blue);margin-bottom:36px;display:inline-flex;align-items:center;gap:18px;opacity:0;animation:heroFade 1s .15s cubic-bezier(.16,1,.3,1) forwards}
 .hero-eyebrow::before,.hero-eyebrow::after{content:'';width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--blue));box-shadow:0 0 8px var(--blue)}
@@ -171,16 +169,16 @@ footer .ftxt a:hover{color:var(--blue);border-color:var(--blue)}
   <div class="nav-dropdown-inner">
     <h4>// EXPLORE</h4>
     <ul>
-      <li><a href="relay.html"><span style="color:#00e5ff;">AltNet</span> Relay</a></li>
-      <li><a href="studio.html"><span class="acc-studio">AltNet</span> Studio</a></li>
-      <li><a href="altnet.html"><span class="acc-altnet">Alt</span>Net</a></li>
-      <li><button type="button" class="nav-other-btn" id="otherBtn" aria-expanded="false" aria-controls="otherPanel">Other<span class="nav-other-arrow" aria-hidden="true">&rarr;</span></button></li>
+      <li><a href="linuxsimplify.html?intro=1#whats-new"><span style="color:#4d8dff;">Linux</span>Simplify</a></li>
+      <li><a href="neuralxp.html#whats-new"><span style="color:#b765ff;">Neural</span>XP</a></li>
+      <li><a href="overbyte.html?intro=1#whats-new"><span style="color:#28c878;">Over</span>Byte</a></li>
+      <li><a href="lostengine.html#whats-new"><span style="color:#ff8c00;">Lost</span>Engine</a></li>
     </ul>
   </div>
 </div>
 
 <section class="hero">
-  <div class="hero-eyebrow">PANMOX &middot; v1.0.1 &middot; MIGRATION</div>
+  <div class="hero-eyebrow">PANMOX &middot; v1.0.2 &middot; MIGRATION</div>
   <h1 class="hero-mark">
     <span class="ch">L</span><span class="ch">i</span><span class="ch">n</span><span class="ch">u</span><span class="ch">x</span><span class="ch">S</span><span class="ch">i</span><span class="ch">m</span><span class="ch">p</span><span class="ch">l</span><span class="ch">i</span><span class="ch">f</span><span class="ch">y</span>
   </h1>
@@ -189,10 +187,10 @@ footer .ftxt a:hover{color:var(--blue);border-color:var(--blue)}
     <div class="arrow">→</div>
     <div class="to">GNU/LINUX</div>
   </div>
-  <p class="hero-sub">Switch from Windows to GNU/Linux, <em>the easy way.</em> We hold your hand through every step.</p>
-  <p class="side-note" style="font-family:var(--mono,monospace);font-size:12px;letter-spacing:1px;line-height:1.6;color:var(--paper-mute,#8a8372);max-width:560px;margin:-12px auto 32px">A side project, not our main product. We update it only when it needs fixing to keep working.</p>
+  <p class="hero-sub">Switch from Windows to GNU/Linux, <em>the easy way.</em> We help you get the USB stick ready.</p>
+  <p class="side-note" style="font-family:var(--mono,monospace);font-size:12px;letter-spacing:1px;line-height:1.6;color:var(--paper-mute,#8a8372);max-width:560px;margin:-12px auto 32px">A side project.</p>
   <div class="hero-actions">
-    <a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.1/LinuxSimplify-Setup-1.0.1.exe" class="hero-btn primary">Download for Windows</a>
+    <a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.2/LinuxSimplify-Setup-1.0.2.exe" class="hero-btn primary">Download for Windows</a>
     <a href="#linux-download" class="hero-btn primary">Download for Linux</a>
     <a href="https://github.com/panmauk/LinuxSimplify" target="_blank" rel="noopener" class="hero-btn ghost">View source</a>
   </div>
@@ -201,55 +199,56 @@ footer .ftxt a:hover{color:var(--blue);border-color:var(--blue)}
 
 <div class="marquee">
   <div class="marquee-track">
-    <span class="hot">Migration tool</span><span>v1.0.1</span><span class="hot">Hardware check</span><span>Distro picker</span><span class="hot">USB installer</span>
-    <span class="hot">Migration tool</span><span>v1.0.1</span><span class="hot">Hardware check</span><span>Distro picker</span><span class="hot">USB installer</span>
+    <span class="hot">Migration tool</span><span>v1.0.2</span><span class="hot">Hardware check</span><span>Distro picker</span><span class="hot">USB installer</span>
+    <span class="hot">Migration tool</span><span>v1.0.2</span><span class="hot">Hardware check</span><span>Distro picker</span><span class="hot">USB installer</span>
   </div>
 </div>
 
 <section class="editorial whats-new" id="whats-new" style="--wn:var(--blue)">
-  <div class="section-kicker">// What&rsquo;s new &middot; 16 October</div>
+  <div class="section-kicker">// What&rsquo;s new &middot; version 1.0.2</div>
   <h2 class="section-title">Now on <em>Linux</em> too.</h2>
-  <p class="section-sub">LinuxSimplify 1.0.0 also runs on Linux, on x86_64 and ARM64: make a bootable USB of another distro straight from Linux. Available as .deb and AppImage.</p>
+  <p class="section-sub">LinuxSimplify also runs on Linux, on x86_64 and ARM64: make a bootable USB of another distro straight from Linux. Available as .deb and AppImage.</p>
   <div class="wn-grid">
-    <div class="wn-col"><h3>New</h3><ul class="wn-list"><li>All 10 distros download their latest official version: Ubuntu 26.04.1, Lubuntu 26.04.1, Fedora 44, Linux Mint 22.3, Debian 13.7, Arch Linux, EndeavourOS, Pop!_OS 24.04 (Intel and NVIDIA), Zorin OS 18.1, Trisquel 12.</li><li>Downloads can now <strong>resume</strong> after a dropped connection instead of starting over.</li><li>After flashing, the USB stick is <strong>read back and checked</strong> to make sure it was written correctly.</li><li>Your system drive can never be selected or overwritten.</li><li>Better hardware detection, including Intel Arc graphics and correct memory for graphics cards over 4 GB.</li><li>Updated requirements, such as Ubuntu now needing 6 GB of RAM.</li></ul></div>
-    <div class="wn-col"><h3>Fixed</h3><ul class="wn-list"><li>Download security checks (SHA-256) didn&rsquo;t actually work; now every download is checked properly.</li><li>Pop!_OS NVIDIA was checked against the wrong file.</li><li>A stalled download no longer hangs forever.</li><li>The flasher could damage the image while writing it.</li></ul></div>
+    <div class="wn-col"><h3>New</h3><ul class="wn-list"><li>For all 10 distros, the app looks up a current official version automatically; if that fails, it uses a built-in link, which can be older. The distros are Ubuntu (long-term support version), Lubuntu, Fedora, Linux Mint, Debian, Arch Linux, EndeavourOS, Pop!_OS (Intel and NVIDIA), Zorin OS and Trisquel.</li><li>Downloads can now <strong>resume</strong> after a dropped connection instead of starting over.</li><li>After flashing, the USB stick is <strong>read back and checked</strong> to make sure it was written correctly.</li><li>The app checks for your system drive and refuses to overwrite it.</li><li>New in 1.0.2: no drive is chosen for you, and the app names the drive and asks once more before it erases it. On Windows, downloads now go to your own user folder.</li><li>Better hardware detection, including Intel Arc graphics and correct memory for graphics cards over 4 GB.</li><li>Updated requirements, such as Ubuntu now needing 6 GB of RAM.</li></ul></div>
+    <div class="wn-col"><h3>Fixed</h3><ul class="wn-list"><li>Download security checks (SHA-256) didn&rsquo;t actually work; downloads are now checked against the checksum the project publishes, when there is one and it can be fetched.</li><li>Pop!_OS NVIDIA was checked against the wrong file.</li><li>A stalled download no longer hangs forever.</li><li>The flasher could damage the image while writing it.</li></ul></div>
   </div>
   <div class="lx-dl" id="linux-download">
     <h3>Download for Linux</h3>
     <div class="lx-row">
       <div class="lx-what"><strong>.deb</strong>Ubuntu, Debian, Linux Mint</div>
-      <div class="lx-btns"><a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.1/linuxsimplify_1.0.1_amd64.deb">x86_64<small>34 MB</small></a><a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.1/linuxsimplify_1.0.1_arm64.deb">ARM64<small>30 MB</small></a></div>
+      <div class="lx-btns"><a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.2/linuxsimplify_1.0.2_amd64.deb">x86_64<small>34 MB</small></a><a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.2/linuxsimplify_1.0.2_arm64.deb">ARM64<small>31 MB</small></a></div>
     </div>
     <div class="lx-row">
       <div class="lx-what"><strong>AppImage</strong>Most other Linux distributions</div>
-      <div class="lx-btns"><a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.1/LinuxSimplify-1.0.1-x86_64.AppImage">x86_64<small>44 MB</small></a><a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.1/LinuxSimplify-1.0.1-aarch64.AppImage">ARM64<small>41 MB</small></a></div>
+      <div class="lx-btns"><a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.2/LinuxSimplify-1.0.2-x86_64.AppImage">x86_64<small>44 MB</small></a><a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.2/LinuxSimplify-1.0.2-aarch64.AppImage">ARM64<small>41 MB</small></a></div>
     </div>
-    <p class="lx-note">Not sure? Most PCs are x86_64. ARM64 is for computers like the Raspberry Pi. For the AppImage: make it runnable with <code>chmod +x</code>, then open it. Checksums: <a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.1/SHA256SUMS" style="color:inherit">SHA256SUMS</a>.</p>
+    <p class="lx-note">The Windows version needs 64-bit Windows 10 or 11.</p>
+    <p class="lx-note">Not sure? Most PCs are x86_64. ARM64 is for computers like the Raspberry Pi. The Linux versions LinuxSimplify downloads are for 64-bit Intel and AMD PCs. On an ARM computer you can make a USB stick for such a PC, but not for the ARM computer itself. For the AppImage: make it runnable with <code>chmod +x</code>, then open it. Checksums: <a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.2/SHA256SUMS" style="color:inherit">SHA256SUMS</a>.</p>
   </div>
 </section>
 
 <section class="editorial">
   <div class="section-kicker">// THE GUIDE</div>
   <h2 class="section-title">In plain <em>English.</em></h2>
-  <p class="section-sub">LinuxSimplify is a Windows app that walks you through migrating to GNU/Linux. It checks your hardware, picks a version of Linux that fits (people call these &ldquo;distros&rdquo;), downloads it, makes a bootable USB, and explains every step in plain English. No terminal commands you don&rsquo;t understand. No 14 forum tabs open. Just one window and a friendly walkthrough.</p>
+  <p class="section-sub">LinuxSimplify helps you move to GNU/Linux. It runs on Windows and Linux. It checks your hardware, picks a version of Linux that fits (people call these &ldquo;distros&rdquo;), downloads it and makes a bootable USB, with a short plain-English note for each one. You then start your PC from the USB stick and follow that Linux version&rsquo;s own installer. Back up your files first: installing Linux can erase Windows and everything on the disk. No terminal commands you don&rsquo;t understand. No 14 forum tabs open. Just one window.</p>
 </section>
 
 <section class="editorial">
   <div class="section-kicker">// WHAT IT HANDLES</div>
   <h2 class="section-title">Three <em>steps.</em></h2>
   <div class="feat-grid">
-    <div class="feat"><div class="ico">// 01</div><h3>Hardware <em>check.</em></h3><p>Reads your system. Tells you what will work, what won&rsquo;t, and which distro fits.</p></div>
+    <div class="feat"><div class="ico">// 01</div><h3>Hardware <em>check.</em></h3><p>Reads your system and shows the distros that fit it.</p></div>
     <div class="feat"><div class="ico">// 02</div><h3>Distro <em>picker.</em></h3><p>Ubuntu, Mint, Fedora, Debian, Arch &mdash; we explain the differences in human language.</p></div>
-    <div class="feat"><div class="ico">// 03</div><h3>USB <em>installer.</em></h3><p>Plug in a USB stick. We make it bootable. We tell you what BIOS key to press.</p></div>
+    <div class="feat"><div class="ico">// 03</div><h3>USB <em>installer.</em></h3><p>Choose a USB drive. We make it bootable. This erases everything on the drive you choose. External hard drives are listed too, so unplug every other USB drive first and check the name and size.</p></div>
   </div>
 </section>
 
 <section class="editorial">
   <div class="section-kicker">// FREE FOREVER</div>
   <h2 class="section-title">Free. <em>Open.</em> Forever.</h2>
-  <p class="section-sub">LinuxSimplify is open source under GPL v3. We will never ask for money to migrate you to free software. That would defeat the point.</p>
+  <p class="section-sub">LinuxSimplify’s own code is open source under GPL v3. The Windows download also includes Microsoft files that are not open source and keep Microsoft’s licence. It is free.</p>
   <div class="hero-actions" style="justify-content:flex-start;margin-top:24px;">
-    <a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.1/LinuxSimplify-Setup-1.0.1.exe" class="hero-btn primary">Download for Windows</a>
+    <a href="https://github.com/panmauk/LinuxSimplify/releases/download/v1.0.2/LinuxSimplify-Setup-1.0.2.exe" class="hero-btn primary">Download for Windows</a>
     <a href="#linux-download" class="hero-btn primary">Download for Linux</a>
     <a href="https://github.com/panmauk/LinuxSimplify" target="_blank" rel="noopener" class="hero-btn ghost">View source</a>
     <a href="technical.html#linuxsimplify" class="hero-btn ghost">How it works</a>
@@ -258,14 +257,14 @@ footer .ftxt a:hover{color:var(--blue);border-color:var(--blue)}
 
 <div class="marquee reverse">
   <div class="marquee-track">
-    <span>Migration made easy</span><span class="hot">In plain English</span><span>Free forever</span><span class="hot">GPL v3</span><span>panmox.org</span><span class="hot">v1.0.1</span>
-    <span>Migration made easy</span><span class="hot">In plain English</span><span>Free forever</span><span class="hot">GPL v3</span><span>panmox.org</span><span class="hot">v1.0.1</span>
+    <span>Migration made easy</span><span class="hot">In plain English</span><span>Free forever</span><span class="hot">Our code: GPL v3</span><span>panmox.org</span><span class="hot">v1.0.2</span>
+    <span>Migration made easy</span><span class="hot">In plain English</span><span>Free forever</span><span class="hot">Our code: GPL v3</span><span>panmox.org</span><span class="hot">v1.0.2</span>
   </div>
 </div>
 
 <footer>
-  <div class="ftxt">&copy; 2026 PANMOX &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a></div>
-  <div class="tm">PANMOX&trade;, AltNet&trade;, AltNet Studio&trade;, LostEngine&trade;, NeuralXP&trade;, OverByte&trade;, and LinuxSimplify&trade; are trademarks of PANMOX. All other trademarks are property of their respective owners.</div>
+  <div class="ftxt">&copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="legal/licences/">Licences</a></div>
+  <div class="tm">PANMOX, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
 </footer>
 
 <script>
@@ -274,7 +273,6 @@ footer .ftxt a:hover{color:var(--blue);border-color:var(--blue)}
 (function(){var mark=document.querySelector('.hero-mark');if(!mark)return;var chars=mark.querySelectorAll('.ch');window.addEventListener('mousemove',function(e){var r=mark.getBoundingClientRect();var cx=r.left+r.width/2,cy=r.top+r.height/2;var dx=(e.clientX-cx)/r.width,dy=(e.clientY-cy)/r.height;chars.forEach(function(ch,i){var f=(i%2===0?1:-1)*(8+i*2);ch.style.translate=(dx*f)+'px '+(dy*f)+'px';});});})();
 (function(){var btn=document.getElementById('productsBtn');var dd=document.getElementById('productsDropdown');var ov=document.getElementById('dropdownOverlay');btn.addEventListener('click',function(){dd.classList.toggle('show');ov.classList.toggle('show');btn.classList.toggle('open');});ov.addEventListener('click',function(){dd.classList.remove('show');ov.classList.remove('show');btn.classList.remove('open');});})();
 </script>
-<script src="nav-more.js?v=2"></script>
-<script src="waterline.js?v=2"></script>
+<script src="waterline.js?v=3"></script>
 </body>
 </html>

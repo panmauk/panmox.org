@@ -1,5 +1,5 @@
 /* Legal pages — readable editorial layout on the same atmosphere as the rest of the site */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('../assets/fonts/fonts.css');
 
 :root {
   --ink:        #080d1b;
@@ -253,3 +253,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; transition-duration: .1s !important; } }
+
+.doc .table-scroll { overflow-x: auto; }
+.doc .table-scroll table { min-width: 460px; }
+footer a { color: inherit; }

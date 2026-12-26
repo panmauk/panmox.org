@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
 <link rel="apple-touch-icon" href="assets/favicon.jpg">
-<meta name="description" content="Technical details of PANMOX software: how AltNet Relay handles identity, messages, the network, calls, moderation and data, and its known limits.">
+<meta name="description" content="Technical details of PANMOX software: how LinuxSimplify, NeuralXP, LostEngine and OverByte work, and their limits.">
 <title>Technical &mdash; PANMOX</title>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
@@ -32,7 +32,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(20px) s
 .nav-dropdown ul{list-style:none}.nav-dropdown li{margin-bottom:4px}
 .nav-dropdown li a{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.5px;color:var(--paper);text-decoration:none;display:inline-block}
 .nav-dropdown li a:hover{color:var(--cyan)}
-.acc-studio{color:var(--jade)}.acc-altnet{color:var(--cyan)}.acc-violet{color:var(--violet)}.acc-amber{color:var(--amber)}.acc-green{color:#28c878}.acc-blue{color:#4a9eff}
+.acc-violet{color:var(--violet)}.acc-amber{color:var(--amber)}.acc-green{color:#28c878}.acc-blue{color:#4a9eff}
 
 .page{position:relative;z-index:5;max-width:1240px;margin:0 auto;padding:140px 32px 120px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px}
 .toc{position:sticky;top:100px;align-self:start;font-family:var(--mono);font-size:11px;letter-spacing:1px}
@@ -116,8 +116,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 .toc h4 a:hover{color:var(--paper)}
 .toc{max-height:calc(100vh - 120px);overflow-y:auto}
 .doc code{overflow-wrap:anywhere}
-</style>
-<!-- TMM:CSS:START --><style id="tmm-tech">.tmm .tmm-doc{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.8vw,36px);letter-spacing:-.6px;line-height:1.15;margin:80px 0 14px;padding-top:28px;border-top:1px solid var(--rule);color:var(--paper);scroll-margin-top:90px}
+</style><!-- TMM:CSS:START --><style id="tmm-tech">.tmm .tmm-doc{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.8vw,36px);letter-spacing:-.6px;line-height:1.15;margin:80px 0 14px;padding-top:28px;border-top:1px solid var(--rule);color:var(--paper);scroll-margin-top:90px}
 .tmm .prod-sum+.tmm-doc{margin-top:40px}
 .tmm .tmm-doc .n{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:#ff9f45;margin-right:14px;vertical-align:middle}
 .tmm .tmm-meta{font-size:15px;font-style:italic;color:var(--paper-mute);border-left:2px solid #ff9f45;padding:4px 0 4px 14px;margin:0 0 26px}
@@ -168,10 +167,10 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <div class="nav-dropdown-inner">
     <h4>// EXPLORE</h4>
     <ul>
-      <li><a href="relay.html"><span style="color:#00e5ff;">AltNet</span> Relay</a></li>
-      <li><a href="studio.html"><span class="acc-studio">AltNet</span> Studio</a></li>
-      <li><a href="altnet.html"><span class="acc-altnet">Alt</span>Net</a></li>
-      <li><button type="button" class="nav-other-btn" id="otherBtn" aria-expanded="false" aria-controls="otherPanel">Other<span class="nav-other-arrow" aria-hidden="true">&rarr;</span></button></li>
+      <li><a href="linuxsimplify.html?intro=1#whats-new"><span style="color:#4d8dff;">Linux</span>Simplify</a></li>
+      <li><a href="neuralxp.html#whats-new"><span style="color:#b765ff;">Neural</span>XP</a></li>
+      <li><a href="overbyte.html?intro=1#whats-new"><span style="color:#28c878;">Over</span>Byte</a></li>
+      <li><a href="lostengine.html#whats-new"><span style="color:#ff8c00;">Lost</span>Engine</a></li>
     </ul>
   </div>
 </div>
@@ -181,36 +180,9 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <!-- TMM:TOC:START --><div><h4><a href="#the-measure-of-a-machine">The Measure of a Machine</a></h4>
     <ul><li><a href="#tmm-how-it-works">How it works</a></li><li><a href="#tmm-the-mind">The mind</a></li><li><a href="#tmm-speech-and-language">Speech and the language model</a></li><li><a href="#tmm-the-room-and-running-it">The room, and running it</a></li></ul></div>
     <!-- TMM:TOC:END -->
-    <div><h4><a href="#relay">AltNet Relay</a></h4>
-    <ul>
-      <li><a href="#relay-identity">Identity</a></li>
-      <li><a href="#relay-messages">Messages</a></li>
-      <li><a href="#relay-network">Network</a></li>
-      <li><a href="#relay-names">Names</a></li>
-      <li><a href="#relay-groups">Groups &amp; workspaces</a></li>
-      <li><a href="#relay-calls">Calls</a></li>
-      <li><a href="#relay-moderation">Moderation</a></li>
-      <li><a href="#relay-data">Accounts &amp; data</a></li>
-      <li><a href="#relay-app">The app</a></li>
-      <li><a href="#relay-numbers">Numbers</a></li>
-      <li><a href="#relay-limits">Known limits</a></li>
-    </ul></div>
-    <div><h4><a href="#altnet">AltNet</a></h4>
-    <ul>
-      <li><a href="#altnet-transport">Identity &amp; transport</a></li>
-      <li><a href="#altnet-dht">Storage &amp; routing</a></li>
-      <li><a href="#altnet-names">Names &amp; revocation</a></li>
-      <li><a href="#altnet-browsing">Browsing</a></li>
-    </ul></div>
-    <div><h4><a href="#studio">AltNet Studio</a></h4>
-    <ul>
-      <li><a href="#studio-arch">Architecture</a></li>
-      <li><a href="#studio-alt">.alt in any browser</a></li>
-      <li><a href="#studio-accounts">Accounts</a></li>
-    </ul></div>
     <div><h4><a href="#linuxsimplify">LinuxSimplify</a></h4>
     <ul>
-      <li><a href="#linuxsimplify-v01">v0.1</a></li>
+      <li><a href="#linuxsimplify">How it works</a></li>
     </ul></div>
     <div><h4><a href="#neuralxp">NeuralXP</a></h4>
     <ul>
@@ -231,14 +203,14 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <main class="doc">
     <div class="eyebrow">// Technical</div>
     <h1>How our software <em>works.</em></h1>
-    <p class="intro">For developers and security-minded readers: first, one independent fan project, then how each PANMOX product is built, what it does under the hood, and where the limits are. Everything here comes from the source code, and every PANMOX product links to it. The fan project&rsquo;s source code is not public. For the plain-words versions, see each product&rsquo;s own page.</p>
-    <div class="prods"><!-- TMM:CHIP:START --><a href="#the-measure-of-a-machine">The Measure of a Machine</a><!-- TMM:CHIP:END --><a href="#relay">AltNet Relay</a><a href="#altnet">AltNet</a><a href="#studio">AltNet Studio</a><a href="#linuxsimplify">LinuxSimplify</a><a href="#neuralxp">NeuralXP</a><a href="#lostengine">LostEngine</a><a href="#overbyte">OverByte</a></div>
+    <p class="intro">For developers and security-minded readers: first, one independent fan project, then how each PANMOX product is built, what it does under the hood, and where the limits are. This page is written from our source code. Each app links to its published source. The fan project is not open source. For the plain-words versions, see each product&rsquo;s own page.</p>
+    <div class="prods"><!-- TMM:CHIP:START --><a href="#the-measure-of-a-machine">The Measure of a Machine</a><!-- TMM:CHIP:END --><a href="#linuxsimplify">LinuxSimplify</a><a href="#neuralxp">NeuralXP</a><a href="#lostengine">LostEngine</a><a href="#overbyte">OverByte</a></div>
 
   <!-- TMM:BODY:START --><section class="p tmm" id="the-measure-of-a-machine">
     <h2 class="prod">The Measure of a Machine — <em>A STAR TREK FAN PRODUCTION</em></h2>
     <p class="prod-sum">An independent fan project, not a PANMOX product.</p>
 <h3 class="tmm-doc" id="tmm-how-it-works"><span class="n">01</span>The Measure of a Machine: how it works</h3>
-<p class="tmm-meta"><em>Technical overview. Version of 5 November 2026. The project is in active development and this document describes how it works today. Parts will change, and we update this document when they do.</em></p>
+<p class="tmm-meta"><em>Technical overview. Version of 5 November 2026. This document describes that version. The project has changed since.</em></p>
 <h4 id="tmm-how-it-works-in-one-paragraph">In one paragraph</h4>
 <p>The Measure of a Machine puts two minds in a 3D room: Data and his brother Lore, both androids from <em>Star Trek: The Next Generation</em>. Each mind is its own program. It sees the room through simulated senses, remembers what happens to it, wants things, decides what to do, and says what it means to say. A language model only does the last step. It turns what the mind has decided to say into a sentence, and a set of checks decides whether that sentence may be said. There is no script.</p>
 <h4 id="tmm-how-it-works-the-three-parts">The three parts</h4>
@@ -256,11 +228,11 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 <h4 id="tmm-how-it-works-where-to-go-next">Where to go next</h4>
 <ul class="facts"><li><a href="#tmm-the-mind">The mind</a>: memory, drives, goals, perception.</li><li><a href="#tmm-speech-and-language">Speech and the language model</a>: how a sentence is made, and how a bad one is stopped.</li><li><a href="#tmm-the-room-and-running-it">The room and running it</a>: the world, the cameras, the hardware it needs.</li></ul>
 <h3 class="tmm-doc" id="tmm-the-mind"><span class="n">02</span>The Measure of a Machine: the mind</h3>
-<p class="tmm-meta"><em>Technical document. Version of 5 November 2026. This describes the minds as they work today. They change often, and we update this page when they do.</em></p>
+<p class="tmm-meta"><em>Technical document. Version of 5 November 2026. This describes the minds in that version. The project has changed since.</em></p>
 <p>Each brother is one program built from the same parts. What makes Data Data and Lore Lore is not a different program. It is a different past, a different weighting of the same drives, and, for Data, a language model adjusted on his own dialogue.</p>
 <h4 id="tmm-the-mind-1-a-past-the-biography">1. A past: the biography</h4>
 <p>Each mind begins with the life the series gives him:</p>
-<ul class="facts"><li><strong>People:</strong> everyone he knows, with every name they go by. Picard is also "the Captain"; the Crystalline Entity is also "the crystalline creature".</li><li><strong>Ties:</strong> typed, dated relations between him and each person: commanding officer since 2364, brother, adversary, friend. Each comes with properties such as rank, post and species, and what that person did to or for him.</li><li><strong>Events:</strong> dated episodes of his life, each with an account in his own words, a place, the people present and an importance.</li><li><strong>Episodes as memory:</strong> a larger body of what happened in the episodes he was in, loaded as memories he can recall when something cues them.</li></ul>
+<ul class="facts"><li><strong>People:</strong> everyone he knows, with every name they go by. Picard is also "the Captain"; the Crystalline Entity is also "the crystalline creature".</li><li><strong>Ties:</strong> typed, dated relations between him and each person: commanding officer since 2364, brother, adversary, friend. Each comes with properties such as rank, post and species, and what that person did to or for him.</li><li><strong>Events:</strong> dated episodes of his life, each with an account, a place, the people present and an importance.</li><li><strong>Episodes as memory:</strong> a larger body of what happened in the episodes he was in, loaded as memories he can recall when something cues them.</li></ul>
 <p>All of it sits on one timeline, so "how long ago" is always a real number of years, not a guess.</p>
 <h4 id="tmm-the-mind-2-memory">2. Memory</h4>
 <p><strong>Long-term memory</strong> is a database per brother. Every experience is written there as an episode: what he saw, what he heard, what he said, what he did and what came of it, with the time and how he knows it (seen, heard, read from a console, inferred). Nothing is deleted. What he said to someone is remembered too, so he does not tell the same person the same thing twice.</p>
@@ -275,9 +247,9 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 <h4 id="tmm-the-mind-6-identity-and-people">6. Identity and people</h4>
 <p>A mind keeps a model of who is in front of him. A stranger with no record is asked who they are, where they are from and what brought them. A person who claims to be someone the record says is elsewhere, or dead, is questioned. What he learns about a visitor in conversation goes into his memory like anything else.</p>
 <h4 id="tmm-the-mind-what-a-mind-does-not-do">What a mind does not do</h4>
-<ul class="facts"><li>It has no access to the room's internal state. It knows the ship only from what it reads on consoles.</li><li>It has no script to follow. Its past is accounts in his own words, written from the episodes. When he recalls a scene he was in, he can also recall what was said in it, as a person recalls a conversation; what he does with that is his own to decide.</li><li>It carries no memory between demo runs. Each demo is a first waking on purpose, so every audience sees the same starting point and a different run.</li></ul>
+<ul class="facts"><li>It has no access to the room's internal state. It knows the ship only from what it reads on consoles.</li><li>It has no script to follow. Its past was written for this project from the episodes, and some accounts contain short quotations. When he recalls a scene he was in, he can also recall what was said in it, as a person recalls a conversation; what he does with that is his own to decide.</li><li>It carries no memory between demo runs. Each demo is a first waking on purpose, so every run has the same starting point and goes its own way.</li></ul>
 <h3 class="tmm-doc" id="tmm-speech-and-language"><span class="n">03</span>The Measure of a Machine: speech and the language model</h3>
-<p class="tmm-meta"><em>Technical document. Version of 5 November 2026. This page changes more often than any other, and we update it when it does.</em></p>
+<p class="tmm-meta"><em>Technical document. Version of 5 November 2026. This describes that version. The project has changed since.</em></p>
 <h4 id="tmm-speech-and-language-the-rule">The rule</h4>
 <p><strong>The mind decides what to say. The language model only says it.</strong></p>
 <p>Every line either brother speaks is made in four steps:</p>
@@ -286,7 +258,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 <p>The mind reads the question: who or what it is about, whether it is about his own life, the ship, the room or the world, and what he has already told this person. Then it picks <strong>claims</strong> from what it holds, each with its provenance. Asked "Who is Jean-Luc Picard?", Data's claims are his ties to Picard and what he knows of him. Asked about his trial, the claims are the ruling and his account of the hearing.</p>
 <p>A message with a statement and a question answers the question. Common typing slips are corrected before reading ("hte" becomes "the"), but only toward words in his own record, never by guessing.</p>
 <h5 id="tmm-speech-and-language-2-word">2. Word</h5>
-<p>The model gets the claims, the last few lines of the conversation, and nothing else. <strong>There are no style instructions in any prompt.</strong> Nowhere is the model told to "sound like Data" or "be formal". How Data talks comes from a model adjusted on dialogue from the episodes. How Lore talks is still being worked on. The register checks below keep both inside what each brother would say.</p>
+<p>The model gets the claims, the last few lines of the conversation and, for some memories, lines spoken in that scene. <strong>Data's prompts contain no style instructions.</strong> The model isn't told to "sound like Data" or "be formal". How Data talks comes from a model adjusted on dialogue from the episodes. The register checks below keep both inside what each brother would say.</p>
 <h5 id="tmm-speech-and-language-3-check">3. Check</h5>
 <p>A line is refused when it:</p>
 <ul class="facts"><li>names a person, place or number his record doesn't have;</li><li>denies something his own record says happened, or says he doesn't know someone he knows;</li><li>states the ship as it isn't ("the engines are online" while they are dead) or puts him somewhere he isn't;</li><li>announces an act he isn't doing ("I am going to the bridge" while he is staying below), refuses a trip he has already agreed to, or makes a threat nothing in the room gives him;</li><li>invents a fault in himself ("my memory files were damaged");</li><li>gets their shared story wrong (Lore was built first);</li><li>leaves the person out of a question about a person;</li><li>repeats, near word for word, something said a moment ago;</li><li>falls outside his register: for Data, contractions and claims to feelings he does not have.</li></ul>
@@ -297,375 +269,59 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 <ul class="facts"><li><strong>Language:</strong> a 4-billion-parameter open-weights model, run locally through llama.cpp. On computers with enough memory, a larger mixture-of-experts model can be selected instead.</li><li><strong>Voices:</strong> an open text-to-speech model run locally.</li><li>A laptop without a graphics card can use a language model on another computer, over an encrypted, password-protected connection. Its voices can come from there too.</li></ul>
 <p>Nothing is sent to a cloud AI service. The models run on hardware we control.</p>
 <h4 id="tmm-speech-and-language-how-we-test-it">How we test it</h4>
-<p>Every change runs through the automated suites: currently 1,056 checks across 14 suites, covering memory, attention, identity, language, addressing, inference, continuity, the world, the voice register and model selection. One sweep asks each brother about every person in his life, in several spellings, and fails if any answer misses the person. Lines that went wrong in live runs become test cases, so the same mistake is caught next time. The checks catch many bad lines but not all of them. Some still get through, and when one does, it becomes a test.</p>
+<p>Every change runs through the automated suites: in that version, 1,056 checks across 14 suites, covering memory, attention, identity, language, addressing, inference, continuity, the world, the voice register and model selection. One sweep asks each brother about every person in his life, in several spellings, and fails if any answer misses the person. Lines that went wrong in live runs become test cases, so the same mistake is caught next time. The checks catch many bad lines but not all of them. Some still get through, and when one does, it becomes a test.</p>
 <h3 class="tmm-doc" id="tmm-the-room-and-running-it"><span class="n">04</span>The Measure of a Machine: the room, and running it</h3>
-<p class="tmm-meta"><em>Technical document. Version of 5 November 2026. Requirements and features will change before any public release, and we update this page when they do.</em></p>
+<p class="tmm-meta"><em>Technical document. Version of 5 November 2026. This describes that version. Requirements and features may change.</em></p>
 <h4 id="tmm-the-room-and-running-it-the-room">The room</h4>
 <p>The room is built in the <strong>Godot 4</strong> engine.</p>
-<ul class="facts"><li><strong>Two decks:</strong> Main Engineering and the bridge, joined by a transporter console. Both are scaled to human size and coloured from reference photographs.</li><li><strong>The ship:</strong> power, the deuterium flow, the impulse engines, the helm, shields and heading are real state, kept by the room and saved between runs of the full game. In the demo every run starts derelict.</li><li><strong>Consoles</strong> with working controls: the engineering station, the master systems display, the console banks with their valves, and on the bridge the helm, tactical (sensor sweeps, shields) and the viewscreen, which shows the ship's exterior and nearby planets.</li><li><strong>A camera network:</strong> fixed cameras placed like a film crew would place them. The room cuts between them automatically, on framing and on who is speaking. Nobody operates them.</li><li><strong>Subtitles:</strong> what is said aloud, or, switched with Q, what each brother is thinking. A thought and a spoken line never look alike.</li></ul>
+<ul class="facts"><li><strong>Two decks:</strong> Main Engineering and the bridge, joined by a transporter console. Both are scaled to human size.</li><li><strong>The ship:</strong> power, the deuterium flow, the impulse engines, the helm, shields and heading are real state, kept by the room and saved between runs of the full game. In the demo every run starts derelict.</li><li><strong>Consoles</strong> with working controls: the engineering station, the master systems display, the console banks with their valves, and on the bridge the helm, tactical (sensor sweeps, shields) and the viewscreen, which shows the ship's exterior and nearby planets.</li><li><strong>A camera network:</strong> fixed cameras placed like a film crew would place them. The room cuts between them automatically, on framing and on who is speaking. Nobody operates them.</li><li><strong>Subtitles:</strong> what is said aloud, or, switched with Q, what each brother is thinking. A thought and a spoken line never look alike.</li></ul>
 <h4 id="tmm-the-room-and-running-it-two-ways-to-be-there">Two ways to be there</h4>
 <ul class="facts"><li><strong>Watch:</strong> the brothers wake, talk and work. You watch through the camera network.</li><li><strong>Join them:</strong> walk in, in first person (WASD to move, T to type, E to use a console). They see you, ask who you are, and answer what you ask while they go on working. Escape pauses the room and opens the menu.</li></ul>
 <h4 id="tmm-the-room-and-running-it-what-it-runs-on">What it runs on</h4>
 <p>The demo has run on:</p>
 <ul class="facts"><li><strong>A desktop with a graphics card:</strong> everything on one computer: the room, both minds, the language model and the voices.</li><li><strong>A laptop with built-in graphics:</strong> the room and both minds on the laptop; the language model and voices on a computer with a graphics card, over the internet.</li></ul>
 <p>A built-in check (<em>check this computer</em>) measures the frame rate, the connection and the voice speed on the computer it runs on, and says plainly whether it is ready.</p>
-<p>The demo installs per user, with no administrator rights needed. A full public release is not available yet.</p>
+<p>There is no public version.</p>
 <h4 id="tmm-the-room-and-running-it-built-with">Built with</h4>
 <ul class="facts"><li>Godot 4 (MIT licence)</li><li>llama.cpp (MIT licence) and open-weights language models under their own licences</li><li>An open text-to-speech model under its own licence</li><li>Python</li></ul>
-<p>3D models and other assets made by others are credited in the legal notice and, where their terms require it, on the image itself or in a video's end credits.</p>
+<p>3D models and other assets made by others are credited in the legal notice.</p>
     <div class="tmm-foot"><p><em>The Measure of a Machine is an independent fan project. It is not affiliated with, endorsed by or sponsored by Paramount or CBS Studios. Star Trek and related names are trademarks of their respective owners.</em></p><p><a href="the-measure-of-a-machine/legal-notice.html">Legal notice</a> · <a href="the-measure-of-a-machine/privacy.html">Privacy</a></p></div>
   </section><!-- TMM:BODY:END -->
 
-  <section class="p" id="relay">
-    <h2 class="prod">AltNet <em>Relay</em></h2>
-    <p class="prod-sum">The private messenger. Identity, messages, the network, calls, moderation, what we run, and where the limits are. Plain-words version: the <a href="relay.html">AltNet Relay page</a>.</p>
-    <div class="prod-meta"><span>Version 1.0.8</span><span>Go &middot; Wails v2</span><span>Windows and Linux &middot; Mac later in October</span><span>GPL-3.0</span><a href="https://github.com/panmauk/AltNet-Relay" rel="noopener">Source</a></div>
-    <!-- ─────────── Identity ─────────── -->
-    <h3 id="relay-identity">Identity</h3>
-    <ul class="facts">
-      <li>Each user has an <strong>Ed25519</strong> key pair, made on their own computer.</li>
-      <li>Their ID (&ldquo;username&rdquo;) is the 64-character hex <strong>SHA-256</strong> of the public key.</li>
-      <li>This identity is separate from the computer&rsquo;s network node key, so it never appears in network routing.</li>
-      <li>An <strong>X25519 &ldquo;box&rdquo; key</strong> for receiving is published in a signed profile record. The record is findable only by someone who already knows the ID; the network can&rsquo;t be browsed or searched.</li>
-    </ul>
-
-    <!-- ─────────── Messages ─────────── -->
-    <h3 id="relay-messages">Messages</h3>
-    <ul class="facts">
-      <li>Each message is sealed to the recipient with an <strong>ephemeral X25519</strong> key exchange and <strong>AES-256-GCM</strong>.</li>
-      <li>It is signed with <strong>Ed25519</strong> and kept in a per-conversation chain: hash-linked, sequence-numbered per direction.</li>
-      <li>Storage addresses are derived by hashing the two IDs (domain-separated), so nothing about a user can be found without their ID.</li>
-      <li>First contact goes through a <strong>&ldquo;doorbell&rdquo; address</strong>. The recipient&rsquo;s app shows at most the first 3 messages until accepted; this is enforced by the receiver.</li>
-      <li>Text is limited to <strong>16 KiB</strong> per message. Data is stored in <strong>64 KiB</strong> pieces, sealed before splitting.</li>
-    </ul>
-
-    <figure class="diag">
-      <svg viewBox="0 0 760 250" role="img" aria-label="Message path: the sender seals and signs, stores to the AltNet network at an address derived from both IDs, and also delivers directly when both are online. The recipient is notified through a watch registration and opens the message.">
-        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(235,226,208,.6)"/></marker>
-        <marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00e5ff"/></marker></defs>
-        <rect class="box hl" x="10" y="70" width="170" height="100" rx="8"/>
-        <text class="t" x="95" y="96" text-anchor="middle">Sender app</text>
-        <text x="95" y="120" text-anchor="middle">seal: X25519 (eph.)</text>
-        <text x="95" y="138" text-anchor="middle">+ AES-256-GCM</text>
-        <text x="95" y="156" text-anchor="middle">sign: Ed25519</text>
-        <rect class="box" x="290" y="20" width="180" height="110" rx="8"/>
-        <text class="t" x="380" y="46" text-anchor="middle">AltNet network</text>
-        <text x="380" y="70" text-anchor="middle">Kademlia DHT</text>
-        <text x="380" y="88" text-anchor="middle">address = H(domain,</text>
-        <text x="380" y="106" text-anchor="middle">ID&#8321;, ID&#8322;)</text>
-        <text class="s" x="380" y="122" text-anchor="middle">stored sealed, replicated</text>
-        <rect class="box hl" x="580" y="70" width="170" height="100" rx="8"/>
-        <text class="t" x="665" y="96" text-anchor="middle">Recipient app</text>
-        <text x="665" y="120" text-anchor="middle">verify signature</text>
-        <text x="665" y="138" text-anchor="middle">open with box key</text>
-        <text x="665" y="156" text-anchor="middle">check chain</text>
-        <path class="ln" d="M180 100 L290 70" marker-end="url(#ar)"/>
-        <text class="s" x="200" y="72">1 &middot; store first</text>
-        <path class="ln" d="M470 70 L580 100" marker-end="url(#ar)"/>
-        <text class="s" x="490" y="66">2 &middot; watch push (10-min TTL)</text>
-        <path class="ln dash c" d="M180 150 L580 150" marker-end="url(#arc)"/>
-        <text class="s" x="380" y="170" text-anchor="middle">also delivered directly when both are online</text>
-        <text class="s" x="380" y="232" text-anchor="middle">Nothing between sender and recipient can open the message.</text>
-      </svg>
-      <figcaption>Figure 1 &middot; A message, from one app to another</figcaption>
-    </figure>
-
-    <!-- ─────────── Network ─────────── -->
-    <h3 id="relay-network">Network</h3>
-    <ul class="facts">
-      <li>AltNet is a <strong>Kademlia</strong> distributed hash table (&alpha; = 3) with exact-key lookups only.</li>
-      <li>Values are replicated to the closest nodes, and each node has a storage budget.</li>
-      <li>Connections between live peers use a <strong>Noise-XK-style</strong> handshake: X25519 + Ed25519 + AES-256-GCM, with forward secrecy.</li>
-      <li>Computers behind home routers are reached through a <strong>rendezvous relay</strong> that forwards only encrypted bytes.</li>
-      <li>When both people are online, a message is also delivered directly. It is always stored to the network first, so nothing is lost if the app is closed.</li>
-      <li>New messages arrive push-style, through short-lived <strong>watch registrations</strong> (10-minute TTL), with periodic reconciliation.</li>
-    </ul>
-
-    <!-- ─────────── Names ─────────── -->
-    <h3 id="relay-names">Names (@names)</h3>
-    <ul class="facts">
-      <li>@names are unique. They are claimed with an account, and the operator&rsquo;s server signs a name record with the <strong>operator key</strong>.</li>
-      <li>Records are valid for <strong>90 days</strong> and renewed by the app.</li>
-      <li>The app trusts only the operator&rsquo;s public key for names.</li>
-      <li>Reserved names (<code>admin</code>, <code>support</code>, <code>panmox</code>, &hellip;) and vulgar names are refused.</li>
-      <li>A deleted account&rsquo;s name is never reissued.</li>
-    </ul>
-
-    <!-- ─────────── Groups ─────────── -->
-    <h3 id="relay-groups">Groups and workspaces</h3>
-    <ul class="facts">
-      <li>Every group message is sealed separately to each member: <strong>fan-out, no shared group key.</strong></li>
-      <li>Groups are capped at <strong>32</strong> members, workspaces and channels at <strong>50</strong>.</li>
-      <li>Membership comes from admin-owned, numbered snapshots. Nobody is added without accepting.</li>
-    </ul>
-
-    <!-- ─────────── Calls ─────────── -->
-    <h3 id="relay-calls">Calls</h3>
-    <ul class="facts">
-      <li>Calls use <strong>WebRTC</strong>, with media encrypted by <strong>DTLS-SRTP</strong>. Call setup (offer and answer) travels as sealed, signed messages in one round trip.</li>
-      <li>Only accepted contacts can ring you, and offers older than <strong>90 seconds</strong> never ring.</li>
-      <li>STUN comes from the operator&rsquo;s server, with Cloudflare&rsquo;s public STUN as a fallback.</li>
-      <li>When a direct path fails, a <strong>TURN relay</strong> (coturn, UDP 3478) carries the encrypted media. Credentials are short-lived (1 hour), HMAC-based and given only to signed-in accounts. The relay can&rsquo;t decrypt calls.</li>
-      <li>Group calls are a full mesh of up to <strong>8</strong> people. During a call, the other person&rsquo;s computer sees your IP address.</li>
-    </ul>
-
-    <figure class="diag">
-      <svg viewBox="0 0 760 230" role="img" aria-label="Call path: offer and answer travel as sealed, signed messages. Media goes directly between the two computers with DTLS-SRTP, or through the TURN relay when no direct path works; the relay cannot decrypt it.">
-        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="rgba(235,226,208,.6)"/></marker>
-        <marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff3d8b"/></marker></defs>
-        <rect class="box hl" x="10" y="80" width="160" height="70" rx="8"/>
-        <text class="t" x="90" y="110" text-anchor="middle">Caller</text>
-        <text class="s" x="90" y="130" text-anchor="middle">WebRTC</text>
-        <rect class="box hl" x="590" y="80" width="160" height="70" rx="8"/>
-        <text class="t" x="670" y="110" text-anchor="middle">Callee</text>
-        <text class="s" x="670" y="130" text-anchor="middle">accepted contacts only</text>
-        <path class="ln" d="M170 92 L590 92" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
-        <text x="380" y="84" text-anchor="middle">offer / answer as sealed, signed messages &middot; one round trip</text>
-        <path class="ln m" d="M170 132 L590 132" marker-start="url(#arm)" marker-end="url(#arm)"/>
-        <text x="380" y="150" text-anchor="middle">media, direct: DTLS-SRTP</text>
-        <rect class="box op" x="300" y="180" width="160" height="40" rx="8"/>
-        <text x="380" y="205" text-anchor="middle">TURN relay &middot; UDP 3478</text>
-        <path class="ln dash m" d="M120 150 L120 200 L300 200"/>
-        <path class="ln dash m" d="M460 200 L640 200 L640 150"/>
-        <text class="s" x="150" y="194">fallback, still encrypted</text>
-        <text class="s" x="490" y="194">relay can&rsquo;t decrypt</text>
-      </svg>
-      <figcaption>Figure 2 &middot; Setting up and carrying a call</figcaption>
-    </figure>
-
-    <!-- ─────────── Moderation ─────────── -->
-    <h3 id="relay-moderation">Moderation</h3>
-    <ul class="facts">
-      <li><strong>Reports:</strong> a report may include up to the last 10 messages of that conversation, decrypted on the reporter&rsquo;s own computer and sent only if the reporter chooses.</li>
-      <li><strong>Automatic bans:</strong> three distinct reporters within 30 days ban an account automatically. Reporter accounts must be at least 72 hours old, and at most 5 different accounts per reporter count in 30 days.</li>
-      <li><strong>Strikes:</strong> a reporter whose reports led to bans that were later overturned gets a strike. At 2 strikes their reports no longer count.</li>
-      <li><strong>Ban list:</strong> bans are published as an operator-signed ban list on the network, and the person banned is shown a statement of reasons.</li>
-      <li><strong>Workspace reports</strong> go, sealed, to the workspace owner only. They are limited to 3 a day, and 1 per person a day.</li>
-    </ul>
-
-    <!-- ─────────── Accounts and data ─────────── -->
-    <h3 id="relay-data">Accounts and data</h3>
-    <ul class="facts">
-      <li><strong>The account:</strong> email and password, held by the AltNet account service, shared with AltNet Studio.</li>
-      <li><strong>Sessions:</strong> the app stores only a session token, never the password.</li>
-      <li><strong>Conversations, contacts and keys</strong> live on the user&rsquo;s computer. The only copy that leaves it is the locked copy below, which PANMOX can&rsquo;t open.</li>
-      <li><strong>Notifications</strong> never contain message text.</li>
-      <li><strong>Deleting an account</strong> needs an emailed code, the password, the account&rsquo;s name and a final confirmation. Each step is checked on the server. It removes the account and the server&rsquo;s record, erases the local data folder, and keeps the @name reserved forever.</li>
-      <li><strong>Signing in on another computer:</strong> the app keeps a locked copy of the account on the Relay server: identity keys, contacts, conversations and settings. It is sealed on the user&rsquo;s computer with <strong>AES-256-GCM</strong> under a key from <strong>PBKDF2-SHA256</strong> (600,000 rounds, random salt), refreshed automatically after changes, and at most 8 MB. Signing in elsewhere downloads and unlocks it with the password. One computer at a time: each install has a random device ID, signing in claims the account, and the previous computer signs itself out. Before sending, the new computer catches up each conversation&rsquo;s outgoing chain from the network. Users can turn the copy off (it is deleted), or start fresh with new keys and the same @name.</li>
-      <li><strong>Infrastructure:</strong> one VPS (Oracle Cloud, Frankfurt) runs the seed node, the Relay server (names, reports, bans), the account service and the call relay. Email is sent through Zoho (EU).</li>
-    </ul>
-
-    <figure class="diag">
-      <svg viewBox="0 0 760 210" role="img" aria-label="What runs where: users' computers hold conversations, contacts and keys. One VPS in Frankfurt runs the seed node, the Relay server, the account service and the call relay. Email goes through Zoho in the EU.">
-        <rect class="box hl" x="10" y="30" width="220" height="150" rx="8"/>
-        <text class="t" x="120" y="58" text-anchor="middle">Your computer</text>
-        <text x="120" y="88" text-anchor="middle">conversations</text>
-        <text x="120" y="108" text-anchor="middle">contacts</text>
-        <text x="120" y="128" text-anchor="middle">keys</text>
-        <text class="s" x="120" y="158" text-anchor="middle">session token, never the password</text>
-        <rect class="box op" x="300" y="10" width="300" height="190" rx="8"/>
-        <text class="t" x="450" y="38" text-anchor="middle">VPS &middot; Oracle Cloud, Frankfurt</text>
-        <rect class="box" x="320" y="54" width="125" height="58" rx="6"/><text x="382" y="80" text-anchor="middle">seed node</text><text class="s" x="382" y="98" text-anchor="middle">AltNet DHT</text>
-        <rect class="box" x="455" y="54" width="125" height="58" rx="6"/><text x="517" y="76" text-anchor="middle">Relay server</text><text class="s" x="517" y="92" text-anchor="middle">names, reports, bans,</text><text class="s" x="517" y="105" text-anchor="middle">locked account copies</text>
-        <rect class="box" x="320" y="122" width="125" height="58" rx="6"/><text x="382" y="148" text-anchor="middle">account</text><text class="s" x="382" y="166" text-anchor="middle">service</text>
-        <rect class="box" x="455" y="122" width="125" height="58" rx="6"/><text x="517" y="148" text-anchor="middle">call relay</text><text class="s" x="517" y="166" text-anchor="middle">STUN / TURN</text>
-        <rect class="box" x="650" y="80" width="100" height="50" rx="8"/>
-        <text x="700" y="102" text-anchor="middle">Zoho</text><text class="s" x="700" y="118" text-anchor="middle">email (EU)</text>
-        <path class="ln dash" d="M230 105 L300 105"/>
-        <path class="ln dash" d="M600 105 L650 105"/>
-      </svg>
-      <figcaption>Figure 3 &middot; What runs where</figcaption>
-    </figure>
-
-    <!-- ─────────── The app ─────────── -->
-    <h3 id="relay-app">The app</h3>
-    <ul class="facts">
-      <li>Written in <strong>Go</strong>, with a desktop shell built on <strong>Wails v2</strong>. The interface runs in the system&rsquo;s own web engine: WebView2 on Windows, WebKitGTK 4.1 on Linux, WKWebView on macOS.</li>
-      <li>It has no analytics, no third-party scripts and no web fonts.</li>
-      <li>There is a tray icon on Windows. The app starts with the computer through the Run key (Windows), a LaunchAgent (macOS) or XDG autostart (Linux).</li>
-    </ul>
-    <h4>Requirements</h4>
-    <div class="tbl"><table class="ref">
-      <thead><tr><th>System</th><th>Needs</th></tr></thead>
-      <tbody>
-        <tr><td>Windows</td><td>Windows 10 or 11, x64</td></tr>
-        <tr><td>Linux</td><td>x86-64 with glibc 2.34+ and WebKitGTK 4.1 (Ubuntu 22.04+, Debian 12+)</td></tr>
-        <tr><td>macOS</td><td>macOS 12+ (built locally from the kit, ad-hoc signed)</td></tr>
-      </tbody>
-    </table></div>
-
-    <!-- ─────────── Numbers ─────────── -->
-    <h3 id="relay-numbers">The numbers, in one place</h3>
-    <div class="tbl"><table class="ref">
-      <thead><tr><th>What</th><th>Value</th></tr></thead>
-      <tbody>
-        <tr><td>Messages shown from a stranger before accepting</td><td class="v">3</td></tr>
-        <tr><td>Text per message</td><td class="v">16 KiB</td></tr>
-        <tr><td>Stored piece size</td><td class="v">64 KiB</td></tr>
-        <tr><td>Kademlia lookup parallelism</td><td class="v">&alpha; = 3</td></tr>
-        <tr><td>Watch registration lifetime</td><td class="v">10 min</td></tr>
-        <tr><td>Name record validity</td><td class="v">90 days</td></tr>
-        <tr><td>Group size</td><td class="v">32</td></tr>
-        <tr><td>Workspace and channel size</td><td class="v">50</td></tr>
-        <tr><td>Group call (full mesh)</td><td class="v">8</td></tr>
-        <tr><td>Oldest call offer that still rings</td><td class="v">90 s</td></tr>
-        <tr><td>TURN credential lifetime</td><td class="v">1 h</td></tr>
-        <tr><td>Locked copy: PBKDF2-SHA256 rounds</td><td class="v">600,000</td></tr>
-        <tr><td>Locked copy: maximum size</td><td class="v">8 MB</td></tr>
-        <tr><td>Computers using an account at once</td><td class="v">1</td></tr>
-        <tr><td>Messages a report may include</td><td class="v">10</td></tr>
-        <tr><td>Distinct reporters for an automatic ban</td><td class="v">3 in 30 days</td></tr>
-        <tr><td>Minimum reporter account age</td><td class="v">72 h</td></tr>
-        <tr><td>Accounts one reporter can count against</td><td class="v">5 per 30 days</td></tr>
-        <tr><td>Strikes before reports stop counting</td><td class="v">2</td></tr>
-        <tr><td>Workspace reports</td><td class="v">3 a day &middot; 1 per person</td></tr>
-      </tbody>
-    </table></div>
-
-    <!-- ─────────── Known limits ─────────── -->
-    <h3 id="relay-limits">Known limits</h3>
-    <p>Said plainly, so you can judge for yourself.</p>
-    <dl class="limits">
-      <dt>Metadata on a small network</dt>
-      <dd>Message contents are always encrypted, but nodes can see IP addresses and which addresses are active. On a small network that picture is richer. Watch registrations can link an IP to the addresses it watches.</dd>
-      <dt>Stored messages and key compromise</dt>
-      <dd>Stored messages are sealed to a long-lived box key, so someone who later gets that key could open stored messages. Box keys don&rsquo;t rotate yet.</dd>
-      <dt>One computer at a time</dt>
-      <dd>An account is in use on one computer at a time (signing in on another moves it there). There is no simultaneous multi-device use yet.</dd>
-      <dt>The locked copy relies on the password</dt>
-      <dd>A stolen copy can only be opened by guessing the password, which PBKDF2 makes slow but not impossible for a weak one.</dd>
-      <dt>No phone apps yet</dt>
-      <dd>AltNet Relay runs on Windows, Linux and macOS only.</dd>
-      <dt>Unsigned installers</dt>
-      <dd>The installers aren&rsquo;t code-signed yet, and the Mac app is built on the user&rsquo;s Mac.</dd>
-      <dt>Not yet audited</dt>
-      <dd>There has been no independent security audit yet.</dd>
-      <dt>Operator key</dt>
-      <dd>Names and bans depend on the operator&rsquo;s signing key.</dd>
-    </dl>
-
-  </section>
-
-  <section class="p" id="altnet">
-    <h2 class="prod">AltNet</h2>
-    <p class="prod-sum">The network itself: the node software that every AltNet app runs. It stores and serves <code>.alt</code> sites from the computers of the people who use it. <code>.alt</code> is reserved by the IETF (RFC 9476) for names outside the regular DNS, so AltNet names never collide with the normal internet.</p>
-    <div class="prod-meta"><span>Go &middot; standard library + Go crypto only</span><span>GPL-3.0</span><a href="https://github.com/panmauk/AltNet" rel="noopener">Source</a></div>
-    <h3 id="altnet-transport">Identity and transport</h3>
-    <ul class="facts">
-      <li>Every node is an <strong>Ed25519</strong> key pair; its 32-byte node ID is derived from the public key.</li>
-      <li>Peer connections use a hand-rolled, Noise-XK-shaped handshake: each side sends its long-term Ed25519 key, a fresh <strong>X25519</strong> key and a signature over the session. The responder signs both ephemeral keys, binding its reply to that session.</li>
-      <li>After the handshake every frame is <strong>AES-256-GCM</strong>, with a separate key per direction and 12-byte counter nonces, so a replayed or reordered frame fails authentication. Keys come from a fresh X25519 exchange per connection, giving forward secrecy.</li>
-      <li>Frames are capped at about 1 MiB; the handshake times out after 10 s; idle connections send a keep-alive every 30 s; a node accepts up to 1,024 connections by default.</li>
-    </ul>
-
-    <h3 id="altnet-dht">Storage and routing</h3>
-    <ul class="facts">
-      <li>A <strong>Kademlia</strong> distributed hash table: buckets of <strong>K = 20</strong>, lookups with <strong>&alpha; = 3</strong> parallel requests, 5 s per request.</li>
-      <li>Files are split into <strong>64 KiB</strong> chunks addressed by their <strong>SHA-256</strong> hash, so tampering is detectable and identical content is stored once.</li>
-      <li>Each node keeps a persistent on-disk store with a budget (1 GiB by default, at most 64 MiB from any single peer); the oldest entries are evicted first.</li>
-      <li>Maintenance: stored values are republished every hour, peers are checked every 10 minutes, and bootstrap is retried every 30 s with back-off up to 5 minutes.</li>
-      <li>Nodes behind home routers register with a <strong>relay</strong> so other peers can reach them.</li>
-    </ul>
-
-    <h3 id="altnet-names">Names, revocation and blocking</h3>
-    <ul class="facts">
-      <li>A name is a signed record pointing <code>name &rarr; content root</code>, with a version number that only goes up and a default lifetime of <strong>7 days</strong>. Names are at most 253 characters; clocks may differ by up to 5 minutes.</li>
-      <li><strong>Permissioned naming</strong> is optional: a node configured with trusted registrar keys resolves only names signed by one of them. Empty by default (first writer wins).</li>
-      <li><strong>Signed revocation</strong>: a trusted authority can broadcast a signed <code>dht_revoke</code> that purges a name&rsquo;s chunks and blocklists them on every node that honours that key. Revocations older than 24 hours, or more than 5 minutes in the future, are rejected.</li>
-      <li>A <strong>content blocklist</strong> makes nodes refuse to store or serve known-bad hashes.</li>
-      <li>Security of naming and takedowns rests on the authority&rsquo;s private key, not on keeping the code closed.</li>
-    </ul>
-
-    <h3 id="altnet-browsing">Browsing with a normal browser</h3>
-    <ul class="facts">
-      <li>A small <strong>DNS resolver</strong> answers <code>.alt</code> queries and forwards everything else upstream.</li>
-      <li>An <strong>HTTP and HTTPS gateway</strong> serves sites by Host header. HTTPS uses a per-install local certificate authority (ECDSA P-256) that is <strong>name-constrained to <code>.alt</code></strong> (critical <code>PermittedDNSDomains</code>), so it cannot vouch for any other site. The CA is valid for 10 years; site certificates for 395 days.</li>
-      <li>The resolver and the gateway rate-limit each IP address with a token bucket.</li>
-      <li>An authenticated <strong>registrar API</strong> publishes content and registers, updates or revokes names; a JSON <strong>metrics</strong> endpoint reports node status.</li>
-    </ul>
-
-  </section>
-
-  <section class="p" id="studio">
-    <h2 class="prod">AltNet <em>Studio</em></h2>
-    <p class="prod-sum">The desktop app that runs an AltNet node, makes <code>.alt</code> addresses open in any browser, and lets approved accounts publish sites. Plain-words version: the <a href="studio.html">Studio page</a>.</p>
-    <div class="prod-meta"><span>v1.0</span><span>Go 1.23 &middot; Wails v2 &middot; vanilla JS</span><span>Windows &middot; Linux</span><span>GPL-3.0</span><a href="https://github.com/panmauk/AltNet-Studio" rel="noopener">Source</a></div>
-    <h3 id="studio-arch">How it is put together</h3>
-    <ul class="facts">
-      <li>One codebase for Windows and Linux. Operating-system-specific parts live in build-tagged files (for example <code>nrpt_windows.go</code> and <code>nrpt_linux.go</code>); Go compiles only the ones for the target system.</li>
-      <li>Studio starts the <code>altnet</code> node as a supervised child process and talks to it over loopback HTTP: the registrar API, metrics and the gateway.</li>
-      <li>Every install bootstraps from a seed node run by PANMOX (<code>seed.panmox.org</code>), plus any seeds the user adds.</li>
-      <li>The PANMOX naming and revocation keys are built in. Only names the registrar has signed (that is, admin-approved) resolve, and takedowns reach every Studio node.</li>
-      <li>Closing the window hides it; the node keeps running. Studio starts with the computer through the <code>Run</code> key (Windows) or XDG autostart (Linux).</li>
-    </ul>
-
-    <h3 id="studio-alt">Making <code>.alt</code> work in any browser</h3>
-    <ul class="facts">
-      <li><strong>Windows:</strong> an NRPT (Name Resolution Policy Table) rule sends every <code>*.alt</code> query to the node&rsquo;s resolver on <code>127.0.0.53:53</code>, which answers <code>127.0.0.1</code>; the local gateway then serves the site. The rule is installed once through an elevated PowerShell (one UAC prompt) and survives reboots.</li>
-      <li><strong>Linux:</strong> <code>127.0.0.53</code> belongs to systemd-resolved, so the node&rsquo;s resolver listens on <code>127.0.0.1:5354</code> and Studio adds <code>/etc/systemd/resolved.conf.d/altnet-alt.conf</code> with <code>Domains=~alt</code>, a routing-only domain: only <code>.alt</code> goes there, every other name resolves as before.</li>
-      <li><strong>HTTPS:</strong> the &ldquo;AltNet Local CA&rdquo; goes into the current user&rsquo;s Root store on Windows (no admin, this user only) and into the system store via <code>update-ca-certificates</code> on Linux, which WebKitGTK honours.</li>
-      <li>On Windows, optional per-site <code>hosts</code> entries give clean URLs; names are checked against DNS characters before anything is written.</li>
-    </ul>
-
-    <h3 id="studio-accounts">Accounts</h3>
-    <ul class="facts">
-      <li>Accounts and domain requests go to a separate account and registration service (not open source) over HTTPS with a bearer token.</li>
-      <li>The token stays in the Go side of the app and never reaches the user interface; the session is kept in the per-user config folder.</li>
-      <li>The same account is used by AltNet Relay.</li>
-    </ul>
-
-    <h4>Requirements</h4>
-    <div class="tbl"><table class="ref">
-      <thead><tr><th>System</th><th>Needs</th></tr></thead>
-      <tbody>
-        <tr><td>Windows</td><td class="v">x86-64</td></tr>
-        <tr><td>Debian / Ubuntu</td><td class="v">x86-64 &middot; GTK 3 + WebKit2GTK 4.1</td></tr>
-      </tbody>
-    </table></div>
-    <dl class="limits">
-      <dt>Linux needs root</dt>
-      <dd>Studio must run as root on Linux: it binds port 80, changes the resolver configuration and installs its CA. It asks through <code>pkexec</code>.</dd>
-      <dt>Chrome and Firefox on Linux</dt>
-      <dd>They keep their own certificate stores, so they don&rsquo;t trust the AltNet CA yet. WebKit-based browsers do.</dd>
-      <dt>No automatic updates</dt>
-      <dd>Version 1.0 doesn&rsquo;t update itself; new versions are published on panmox.org.</dd>
-    </dl>
-
-  </section>
-
   <section class="p" id="linuxsimplify">
     <h2 class="prod">Linux<em>Simplify</em></h2>
-    <p class="prod-sum">Helps people move from Windows to another Linux distribution. Plain-words version: the <a href="linuxsimplify.html">LinuxSimplify page</a>.</p>
-    <div class="prod-meta"><span>C# &middot; .NET 8</span><span>Windows: WPF &middot; Linux: Avalonia 11</span><span>GPL-3.0</span><a href="https://github.com/panmauk/LinuxSimplify" rel="noopener">Source</a></div>
+    <p class="prod-sum">Helps people move from Windows to Linux, or from one Linux distribution to another. Plain-words version: the <a href="linuxsimplify.html">LinuxSimplify page</a>.</p>
+    <div class="prod-meta"><span>C# &middot; .NET 8 (Windows), .NET 10 (Linux)</span><span>Windows: WPF &middot; Linux: Avalonia 11</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/LinuxSimplify" rel="noopener">Source</a></div>
     <ul class="facts">
       <li>Supports Ubuntu, Lubuntu, Linux Mint, Fedora, Pop!_OS, Zorin OS, Arch Linux, EndeavourOS, Debian and Trisquel.</li>
-      <li>Finds the latest ISO by reading each project&rsquo;s official release directory or mirror (for example <code>releases.ubuntu.com</code>, the kernel.org Linux Mint mirror, <code>dl.fedoraproject.org</code>), so links don&rsquo;t go stale.</li>
-      <li>Each distribution has minimum and recommended RAM and disk figures; the scanned hardware gives every distribution a fit score, and the list is sorted by it.</li>
-      <li>Downloads are checked against SHA-256 checksums, and the ISO is deleted after flashing.</li>
+      <li>Finds a current ISO from each project&rsquo;s release directory, a mirror or, for Pop!_OS, its build API (for example <code>releases.ubuntu.com</code>, the kernel.org Linux Mint mirror, <code>dl.fedoraproject.org</code>). If that fails, it uses a link built into the app, which can be older.</li>
+      <li>Each distribution has a minimum and a recommended RAM figure and a minimum disk figure; the scanned hardware gives every distribution a fit score, and the list is sorted by it. Distributions that don&rsquo;t fit are left out, and recommended ones come first. The Linux versions LinuxSimplify downloads are for 64-bit Intel and AMD PCs. On an ARM computer you can make a USB stick for such a PC, but not for the ARM computer itself.</li>
+      <li>Downloads are checked against the project&rsquo;s SHA-256 or SHA-512 checksum when one is published and can be fetched; otherwise the app says it could not verify the download. The ISO is deleted after a successful flash.</li>
       <li><strong>Windows:</strong> reads the hardware through WMI (<code>Win32_Processor</code>, <code>Win32_PhysicalMemory</code>, <code>Win32_VideoController</code>, <code>Win32_DiskDrive</code>), clears the stick with <code>diskpart clean</code>, locks and dismounts its volumes, and writes the image raw to <code>\\.\PhysicalDriveN</code>. Needs administrator rights.</li>
-      <li><strong>Linux:</strong> lists drives with <code>lsblk</code>, unmounts the stick&rsquo;s partitions, writes with <code>dd bs=4M conv=fsync</code>, then <code>sync</code> and <code>partprobe</code>, elevating through <code>pkexec</code>.</li>
-      <li>Both builds are self-contained single-file executables (Windows x64, Linux x64).</li>
+      <li><strong>Linux:</strong> lists drives with <code>lsblk</code>, unmounts the stick&rsquo;s partitions, writes with <code>dd bs=4M conv=fsync</code>, then <code>sync</code> and <code>blockdev --rereadpt</code>, elevating through <code>pkexec</code>.</li>
+      <li>Both builds are self-contained, so .NET doesn&rsquo;t have to be installed (Windows x64; Linux x64 and ARM64).</li>
     </ul>
 
   </section>
 
   <section class="p" id="neuralxp">
     <h2 class="prod">Neural<em>XP</em></h2>
-    <p class="prod-sum">A small language model that runs entirely offline on Windows XP-era hardware. Plain-words version: the <a href="neuralxp.html">NeuralXP page</a>.</p>
-    <div class="prod-meta"><span>v1.0.3</span><span>C++ &middot; Win32</span><span>Windows XP SP2/SP3 32-bit</span><span>GPL-3.0</span><a href="https://github.com/panmauk/NeuralXP" rel="noopener">Source</a></div>
+    <p class="prod-sum">A small language model that runs offline on Windows XP-era hardware. Plain-words version: the <a href="neuralxp.html">NeuralXP page</a>.</p>
+    <div class="prod-meta"><span>v1.0.3</span><span>Windows: C++, Win32 &middot; Linux: C, GTK 3</span><span>Windows XP SP2 or newer &middot; Linux x86_64 and ARM64</span><span>GPL-3.0</span><a href="https://github.com/panmauk/NeuralXP" rel="noopener">Source</a></div>
     <h3 id="neuralxp-build">Built for old machines</h3>
     <ul class="facts">
-      <li>A native <strong>Win32</strong> program: no .NET and no web engine. Cross-compiled with MinGW-w64 i686 (GCC 10.5, MSVCRT runtime), statically linked, targeting Windows XP (<code>_WIN32_WINNT=0x0501</code>).</li>
-      <li>Compiled for the <strong>Pentium M</strong>: SSE2 only (<code>-march=pentium-m -mno-sse3</code>, BMI2 off). Newer instructions would crash with &ldquo;illegal instruction&rdquo; on real XP hardware.</li>
-      <li>Inference is <strong>llama.cpp / ggml</strong>, patched for XP: the Vista-only threading primitives (<code>SRWLOCK</code>, <code>CONDITION_VARIABLE</code>) are replaced with <code>CRITICAL_SECTION</code> and Event objects.</li>
+      <li><strong>Windows:</strong> a native <strong>Win32</strong> program: no .NET and no web engine. Cross-compiled with MinGW-w64 i686 (GCC 10.5, MSVCRT runtime), statically linked, targeting Windows XP (<code>_WIN32_WINNT=0x0501</code>).</li>
+      <li><strong>Windows:</strong> compiled for the <strong>Pentium M</strong>: SSE2 only (<code>-march=pentium-m -mno-sse3</code>, BMI2 off). Newer instructions would crash with &ldquo;illegal instruction&rdquo; on real XP hardware.</li>
+      <li><strong>Linux:</strong> a native GTK 3 program that picks the fastest engine your processor supports.</li>
+      <li>Inference is <strong>llama.cpp / ggml</strong>. The Windows version is patched for XP: the Vista-only threading primitives (<code>SRWLOCK</code>, <code>CONDITION_VARIABLE</code>) are replaced with <code>CRITICAL_SECTION</code> and Event objects.</li>
     </ul>
 
     <h3 id="neuralxp-model">The model and each answer</h3>
     <ul class="facts">
-      <li>The model is <strong>Qwen2.5-0.5B-Instruct</strong>, quantised to GGUF <strong>Q2_K</strong> (about 300 MB), and loaded from a local file. A smaller SmolLM-135M model is used if it is present instead.</li>
-      <li>For every answer the window starts <code>llama-simple-chat-headless.exe</code> with a <strong>256-token</strong> context, at most <strong>80</strong> new tokens and temperature <strong>0.8</strong>, under a fixed system prompt. The previous exchange is passed along as short context.</li>
-      <li>Chats are saved as plain <code>.txt</code> files in a <code>chats</code> folder next to the program.</li>
-      <li>The NeuralXP program contains no networking code; prompts stay on the machine.</li>
+      <li>The model is <strong>Qwen2.5-0.5B-Instruct</strong>, quantised to GGUF <strong>Q2_K</strong> (about 415 MB), and loaded from a local file. A smaller SmolLM-135M model is used if it is present instead.</li>
+      <li>For every answer the window starts <code>llama-simple-chat-headless</code> with a <strong>512-token</strong> context, at most <strong>80</strong> new tokens and temperature <strong>0.8</strong>, under a fixed system prompt. When you reopen a saved chat, your last messages in it are passed along as short context.</li>
+      <li>Chats you give a name are saved as plain <code>.txt</code> files when you switch chats or close the program. Very short messages, such as &ldquo;hi&rdquo; or &ldquo;yes&rdquo;, are left out, together with any lines that follow in the same message. The files are in a <code>chats</code> folder next to the program on Windows, and in <code>~/.local/share/neuralxp/chats</code> on Linux. On Windows Vista or newer, or without administrator rights, Windows may not let the app write next to the program: chats can then end up in another folder or not be saved, unless NeuralXP is installed in a folder you can write to.</li>
+      <li>The Windows XP program contains no networking code. The Linux Lite edition downloads the model once. Prompts stay on the machine.</li>
     </ul>
 
     <h4>Measured</h4>
@@ -674,27 +330,27 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
       <tbody>
         <tr><td>Test machine</td><td class="v">Dell Inspiron 6000 &middot; Pentium M 1.6 GHz &middot; 2 GB</td></tr>
         <tr><td>Time for a short answer</td><td class="v">&asymp; 30 s</td></tr>
-        <tr><td>Model file</td><td class="v">&asymp; 300 MB</td></tr>
+        <tr><td>Model file</td><td class="v">&asymp; 415 MB</td></tr>
       </tbody>
     </table></div>
 
     <h4>Licences</h4>
     <ul class="facts">
-      <li>llama.cpp / ggml and cpp-httplib: MIT. Qwen2.5 model: Apache 2.0. GCC runtime: GPL v3 with the runtime exception. Full texts ship with the installer.</li>
+      <li>llama.cpp / ggml and cpp-httplib: MIT. Qwen2.5 model: Apache 2.0. GCC runtime: GPL v3 with the runtime exception. The Windows installer contains these licence texts. Every Linux package contains its licence texts too.</li>
     </ul>
 
   </section>
 
   <section class="p" id="lostengine">
     <h2 class="prod">Lost<em>Engine</em></h2>
-    <p class="prod-sum">A joke search engine: three modes, every answer wrong on purpose. Plain-words version: the <a href="lostengine.html">LostEngine page</a>.</p>
+    <p class="prod-sum">A joke search engine: three modes, none of which gives you what you searched for. Plain-words version: the <a href="lostengine.html">LostEngine page</a>.</p>
     <div class="prod-meta"><span>JavaScript</span><span>Cloudflare Pages + Functions</span><span>GPL-3.0</span><a href="https://github.com/panmauk/LostEngine" rel="noopener">Source</a></div>
     <h3 id="lostengine-arch">How it works</h3>
     <ul class="facts">
       <li>A static front end (HTML, CSS and plain JavaScript) on <strong>Cloudflare Pages</strong>, plus one server function, <code>search-stream</code>.</li>
       <li>Answers stream to the browser as <strong>Server-Sent Events</strong>, read with <code>fetch</code> and a stream reader, so text appears as it is written.</li>
-      <li>The text comes from <strong>Groq</strong>&rsquo;s OpenAI-compatible chat API, model <code>llama-3.1-8b-instant</code>. The API key is a Cloudflare secret, never in the page.</li>
-      <li>Images, videos and links come from <strong>DuckDuckGo</strong> and <strong>Bing</strong> image search, with a Google search link as the fallback.</li>
+      <li>The text comes from <strong>Groq</strong>&rsquo;s OpenAI-compatible chat API, model <code>llama-3.1-8b-instant</code>. Groq switched that model off on 16 August 2026, so LostEngine can&rsquo;t write answers at the moment. The API key is a Cloudflare secret, never in the page.</li>
+      <li>Videos come from <strong>DuckDuckGo</strong> and pictures from <strong>Bing</strong> image search. The link result is always a Google search link.</li>
     </ul>
 
     <h3 id="lostengine-modes">The three modes</h3>
@@ -705,29 +361,29 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     </ul>
     <dl class="limits">
       <dt>Your query leaves the site</dt>
-      <dd>To make the answers, your search text is sent to Groq, and to DuckDuckGo or Bing for results. The front-end code sets no cookies, uses no local storage and has no analytics.</dd>
+      <dd>To make the answers, your search text is sent to Groq, except in &ldquo;Searching something&rdquo;, where only the random word is sent, and for a few fixed answers. To find videos and pictures, DuckDuckGo and Bing receive search words that can be yours, a related word or a random one. The front-end code sets no cookies and uses no local storage. Cloudflare adds its visitor-statistics script to the page (see our <a href="legal/privacy.html">privacy policy</a>).</dd>
     </dl>
 
   </section>
 
   <section class="p" id="overbyte">
     <h2 class="prod">Over<em>Byte</em></h2>
-    <p class="prod-sum">Makes files bigger on purpose, while keeping them usable. Plain-words version: the <a href="overbyte.html">OverByte page</a>.</p>
-    <div class="prod-meta"><span>v1.0.1</span><span>C# &middot; .NET 10 &middot; WinForms</span><span>Windows x64</span><span>GPL-3.0</span><a href="https://github.com/panmauk/OverByte" rel="noopener">Source</a></div>
-    <h3 id="overbyte-padding">Padding that keeps the file valid</h3>
+    <p class="prod-sum">Makes files bigger on purpose. Many still open afterwards. Plain-words version: the <a href="overbyte.html">OverByte page</a>.</p>
+    <div class="prod-meta"><span>v1.0.2</span><span>C# &middot; .NET 10</span><span>Windows: WinForms &middot; Linux: Avalonia</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/OverByte" rel="noopener">Source</a></div>
+    <h3 id="overbyte-padding">Padding that many formats skip</h3>
     <ul class="facts">
-      <li>The original bytes are left intact. The padding goes where each format&rsquo;s readers skip it, chosen by file extension:</li>
+      <li>The original content is left intact; in ZIP-based files, only the stored position of the file list is updated. The padding goes where many formats&rsquo; readers skip it, chosen by file extension:</li>
       <li><strong>PNG:</strong> private <code>paDd</code> chunks (16 MiB each, with correct CRCs) before <code>IEND</code>, up to 2.5 GB; anything beyond that as zeros after <code>IEND</code>.</li>
       <li><strong>JPEG:</strong> comment (<code>COM</code>) segments of spaces before <code>EOI</code>, up to 2.5 GB; then zeros after <code>EOI</code>.</li>
       <li><strong>MP4 / MOV and relatives:</strong> an appended <code>free</code> box, which ISO/IEC 14496-12 parsers skip by definition.</li>
-      <li><strong>ZIP-based files</strong> (ZIP, DOCX, XLSX, PPTX, ODF, JAR, APK, EPUB, &hellip;): padding goes before the end-of-central-directory record, which is moved to the very end where readers look for it.</li>
+      <li><strong>ZIP-based files</strong> (ZIP, DOCX, XLSX, PPTX, ODF, JAR, APK, EPUB, &hellip;): padding goes before the central directory (the file list), which moves to the very end together with its end record, where readers look for it.</li>
       <li><strong>PDF:</strong> an incremental update: the padding is a stream object, followed by a new xref and trailer that point back to the original.</li>
       <li><strong>Everything else:</strong> zeros appended to the end (works for WAV, BMP, GIF, FLAC, ISO, EXE and others).</li>
       <li><strong>Folders:</strong> either zipped and padded as one file, or every file padded to a per-file target size.</li>
     </ul>
     <dl class="limits">
       <dt>No undo button</dt>
-      <dd>The app has no &ldquo;restore&rdquo; function. Because the original data is untouched, the file still opens normally, but removing the padding is up to you.</dd>
+      <dd>The app has no &ldquo;restore&rdquo; function. Because the original content is untouched, many files still open normally, but removing the padding is up to you.</dd>
     </dl>
 
   </section>
@@ -735,13 +391,12 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 </div>
 
 <footer>
-  <div class="ftxt">&copy; 2026 PANMOX &nbsp;&middot;&nbsp; <a href="index.html">Home</a> &nbsp;&middot;&nbsp; <span><a href="relay.html">AltNet Relay</a> &nbsp;&middot;&nbsp; </span><a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a></div>
-  <div class="tm">PANMOX&trade;, AltNet&trade;, AltNet Relay&trade;, AltNet Studio&trade;, LostEngine&trade;, NeuralXP&trade;, OverByte&trade;, and LinuxSimplify&trade; are trademarks of PANMOX. All other trademarks are property of their respective owners.</div>
+  <div class="ftxt">&copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="legal/licences/">Licences</a></div>
+  <div class="tm">PANMOX, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
 </footer>
 
 <script>
 (function(){var btn=document.getElementById('productsBtn');var dd=document.getElementById('productsDropdown');var ov=document.getElementById('dropdownOverlay');btn.addEventListener('click',function(){dd.classList.toggle('show');ov.classList.toggle('show');btn.classList.toggle('open');});ov.addEventListener('click',function(){dd.classList.remove('show');ov.classList.remove('show');btn.classList.remove('open');});})();
 </script>
-<script src="nav-more.js?v=2"></script>
 </body>
 </html>
