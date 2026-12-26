@@ -349,7 +349,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <ul class="facts">
       <li>A static front end (HTML, CSS and plain JavaScript) on <strong>Cloudflare Pages</strong>, plus one server function, <code>search-stream</code>.</li>
       <li>Answers stream to the browser as <strong>Server-Sent Events</strong>, read with <code>fetch</code> and a stream reader, so text appears as it is written.</li>
-      <li>The text comes from <strong>Groq</strong>&rsquo;s OpenAI-compatible chat API, model <code>llama-3.1-8b-instant</code>. The API key is a Cloudflare secret, never in the page.</li>
+      <li>The text comes from <strong>Groq</strong>&rsquo;s OpenAI-compatible chat API, model <code>llama-3.1-8b-instant</code>. Groq switched that model off on 16 August 2026, so LostEngine can&rsquo;t write answers at the moment. The API key is a Cloudflare secret, never in the page.</li>
       <li>Videos come from <strong>DuckDuckGo</strong> and pictures from <strong>Bing</strong> image search. The link result is always a Google search link.</li>
     </ul>
 
@@ -369,7 +369,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <section class="p" id="overbyte">
     <h2 class="prod">Over<em>Byte</em></h2>
     <p class="prod-sum">Makes files bigger on purpose. Many still open afterwards. Plain-words version: the <a href="overbyte.html">OverByte page</a>.</p>
-    <div class="prod-meta"><span>v1.0.1</span><span>C# &middot; .NET 10</span><span>Windows: WinForms &middot; Linux: Avalonia</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/OverByte" rel="noopener">Source</a></div>
+    <div class="prod-meta"><span>v1.0.2</span><span>C# &middot; .NET 10</span><span>Windows: WinForms &middot; Linux: Avalonia</span><span>Our code: GPL-3.0</span><a href="https://github.com/panmauk/OverByte" rel="noopener">Source</a></div>
     <h3 id="overbyte-padding">Padding that many formats skip</h3>
     <ul class="facts">
       <li>The original content is left intact; in ZIP-based files, only the stored position of the file list is updated. The padding goes where many formats&rsquo; readers skip it, chosen by file extension:</li>
@@ -391,7 +391,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 </div>
 
 <footer>
-  <div class="ftxt">&copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="legal/takedown.html">Report content</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="legal/licences/">Licences</a></div>
+  <div class="ftxt">&copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="legal/licences/">Licences</a></div>
   <div class="tm">PANMOX, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
 </footer>
 
