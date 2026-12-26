@@ -210,7 +210,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <h2 class="prod">The Measure of a Machine — <em>A STAR TREK FAN PRODUCTION</em></h2>
     <p class="prod-sum">An independent fan project, not a PANMOX product.</p>
 <h3 class="tmm-doc" id="tmm-how-it-works"><span class="n">01</span>The Measure of a Machine: how it works</h3>
-<p class="tmm-meta"><em>Technical overview. Version of 5 November 2026. The project is in active development and this document describes how it works today. Parts will change, and we update this document when they do.</em></p>
+<p class="tmm-meta"><em>Technical overview. Version of 5 November 2026. This document describes that version. The project has changed since.</em></p>
 <h4 id="tmm-how-it-works-in-one-paragraph">In one paragraph</h4>
 <p>The Measure of a Machine puts two minds in a 3D room: Data and his brother Lore, both androids from <em>Star Trek: The Next Generation</em>. Each mind is its own program. It sees the room through simulated senses, remembers what happens to it, wants things, decides what to do, and says what it means to say. A language model only does the last step. It turns what the mind has decided to say into a sentence, and a set of checks decides whether that sentence may be said. There is no script.</p>
 <h4 id="tmm-how-it-works-the-three-parts">The three parts</h4>
@@ -228,7 +228,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 <h4 id="tmm-how-it-works-where-to-go-next">Where to go next</h4>
 <ul class="facts"><li><a href="#tmm-the-mind">The mind</a>: memory, drives, goals, perception.</li><li><a href="#tmm-speech-and-language">Speech and the language model</a>: how a sentence is made, and how a bad one is stopped.</li><li><a href="#tmm-the-room-and-running-it">The room and running it</a>: the world, the cameras, the hardware it needs.</li></ul>
 <h3 class="tmm-doc" id="tmm-the-mind"><span class="n">02</span>The Measure of a Machine: the mind</h3>
-<p class="tmm-meta"><em>Technical document. Version of 5 November 2026. This describes the minds as they work today. They change often, and we update this page when they do.</em></p>
+<p class="tmm-meta"><em>Technical document. Version of 5 November 2026. This describes the minds in that version. The project has changed since.</em></p>
 <p>Each brother is one program built from the same parts. What makes Data Data and Lore Lore is not a different program. It is a different past, a different weighting of the same drives, and, for Data, a language model adjusted on his own dialogue.</p>
 <h4 id="tmm-the-mind-1-a-past-the-biography">1. A past: the biography</h4>
 <p>Each mind begins with the life the series gives him:</p>
@@ -249,7 +249,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 <h4 id="tmm-the-mind-what-a-mind-does-not-do">What a mind does not do</h4>
 <ul class="facts"><li>It has no access to the room's internal state. It knows the ship only from what it reads on consoles.</li><li>It has no script to follow. Its past is accounts in his own words, written from the episodes. When he recalls a scene he was in, he can also recall what was said in it, as a person recalls a conversation; what he does with that is his own to decide.</li><li>It carries no memory between demo runs. Each demo is a first waking on purpose, so every audience sees the same starting point and a different run.</li></ul>
 <h3 class="tmm-doc" id="tmm-speech-and-language"><span class="n">03</span>The Measure of a Machine: speech and the language model</h3>
-<p class="tmm-meta"><em>Technical document. Version of 5 November 2026. This page changes more often than any other, and we update it when it does.</em></p>
+<p class="tmm-meta"><em>Technical document. Version of 5 November 2026. This describes that version. The project has changed since.</em></p>
 <h4 id="tmm-speech-and-language-the-rule">The rule</h4>
 <p><strong>The mind decides what to say. The language model only says it.</strong></p>
 <p>Every line either brother speaks is made in four steps:</p>
@@ -258,7 +258,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 <p>The mind reads the question: who or what it is about, whether it is about his own life, the ship, the room or the world, and what he has already told this person. Then it picks <strong>claims</strong> from what it holds, each with its provenance. Asked "Who is Jean-Luc Picard?", Data's claims are his ties to Picard and what he knows of him. Asked about his trial, the claims are the ruling and his account of the hearing.</p>
 <p>A message with a statement and a question answers the question. Common typing slips are corrected before reading ("hte" becomes "the"), but only toward words in his own record, never by guessing.</p>
 <h5 id="tmm-speech-and-language-2-word">2. Word</h5>
-<p>The model gets the claims, the last few lines of the conversation, and nothing else. <strong>There are no style instructions in any prompt.</strong> Nowhere is the model told to "sound like Data" or "be formal". How Data talks comes from a model adjusted on dialogue from the episodes. How Lore talks is still being worked on. The register checks below keep both inside what each brother would say.</p>
+<p>The model gets the claims, the last few lines of the conversation, and nothing else. <strong>Data's prompts contain no style instructions.</strong> The model isn't told to "sound like Data" or "be formal". How Data talks comes from a model adjusted on dialogue from the episodes. The register checks below keep both inside what each brother would say.</p>
 <h5 id="tmm-speech-and-language-3-check">3. Check</h5>
 <p>A line is refused when it:</p>
 <ul class="facts"><li>names a person, place or number his record doesn't have;</li><li>denies something his own record says happened, or says he doesn't know someone he knows;</li><li>states the ship as it isn't ("the engines are online" while they are dead) or puts him somewhere he isn't;</li><li>announces an act he isn't doing ("I am going to the bridge" while he is staying below), refuses a trip he has already agreed to, or makes a threat nothing in the room gives him;</li><li>invents a fault in himself ("my memory files were damaged");</li><li>gets their shared story wrong (Lore was built first);</li><li>leaves the person out of a question about a person;</li><li>repeats, near word for word, something said a moment ago;</li><li>falls outside his register: for Data, contractions and claims to feelings he does not have.</li></ul>
@@ -269,9 +269,9 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 <ul class="facts"><li><strong>Language:</strong> a 4-billion-parameter open-weights model, run locally through llama.cpp. On computers with enough memory, a larger mixture-of-experts model can be selected instead.</li><li><strong>Voices:</strong> an open text-to-speech model run locally.</li><li>A laptop without a graphics card can use a language model on another computer, over an encrypted, password-protected connection. Its voices can come from there too.</li></ul>
 <p>Nothing is sent to a cloud AI service. The models run on hardware we control.</p>
 <h4 id="tmm-speech-and-language-how-we-test-it">How we test it</h4>
-<p>Every change runs through the automated suites: currently 1,056 checks across 14 suites, covering memory, attention, identity, language, addressing, inference, continuity, the world, the voice register and model selection. One sweep asks each brother about every person in his life, in several spellings, and fails if any answer misses the person. Lines that went wrong in live runs become test cases, so the same mistake is caught next time. The checks catch many bad lines but not all of them. Some still get through, and when one does, it becomes a test.</p>
+<p>Every change runs through the automated suites: in that version, 1,056 checks across 14 suites, covering memory, attention, identity, language, addressing, inference, continuity, the world, the voice register and model selection. One sweep asks each brother about every person in his life, in several spellings, and fails if any answer misses the person. Lines that went wrong in live runs become test cases, so the same mistake is caught next time. The checks catch many bad lines but not all of them. Some still get through, and when one does, it becomes a test.</p>
 <h3 class="tmm-doc" id="tmm-the-room-and-running-it"><span class="n">04</span>The Measure of a Machine: the room, and running it</h3>
-<p class="tmm-meta"><em>Technical document. Version of 5 November 2026. Requirements and features will change before any public release, and we update this page when they do.</em></p>
+<p class="tmm-meta"><em>Technical document. Version of 5 November 2026. This describes that version. Requirements and features may change.</em></p>
 <h4 id="tmm-the-room-and-running-it-the-room">The room</h4>
 <p>The room is built in the <strong>Godot 4</strong> engine.</p>
 <ul class="facts"><li><strong>Two decks:</strong> Main Engineering and the bridge, joined by a transporter console. Both are scaled to human size and coloured from reference photographs.</li><li><strong>The ship:</strong> power, the deuterium flow, the impulse engines, the helm, shields and heading are real state, kept by the room and saved between runs of the full game. In the demo every run starts derelict.</li><li><strong>Consoles</strong> with working controls: the engineering station, the master systems display, the console banks with their valves, and on the bridge the helm, tactical (sensor sweeps, shields) and the viewscreen, which shows the ship's exterior and nearby planets.</li><li><strong>A camera network:</strong> fixed cameras placed like a film crew would place them. The room cuts between them automatically, on framing and on who is speaking. Nobody operates them.</li><li><strong>Subtitles:</strong> what is said aloud, or, switched with Q, what each brother is thinking. A thought and a spoken line never look alike.</li></ul>
@@ -281,7 +281,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 <p>The demo has run on:</p>
 <ul class="facts"><li><strong>A desktop with a graphics card:</strong> everything on one computer: the room, both minds, the language model and the voices.</li><li><strong>A laptop with built-in graphics:</strong> the room and both minds on the laptop; the language model and voices on a computer with a graphics card, over the internet.</li></ul>
 <p>A built-in check (<em>check this computer</em>) measures the frame rate, the connection and the voice speed on the computer it runs on, and says plainly whether it is ready.</p>
-<p>The demo installs per user, with no administrator rights needed. A full public release is not available yet.</p>
+<p>There is no public version.</p>
 <h4 id="tmm-the-room-and-running-it-built-with">Built with</h4>
 <ul class="facts"><li>Godot 4 (MIT licence)</li><li>llama.cpp (MIT licence) and open-weights language models under their own licences</li><li>An open text-to-speech model under its own licence</li><li>Python</li></ul>
 <p>3D models and other assets made by others are credited in the legal notice and, where their terms require it, on the image itself or in a video's end credits.</p>
