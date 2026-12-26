@@ -48,7 +48,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(20px) s
 .nav-dropdown ul{list-style:none}.nav-dropdown li{margin-bottom:4px}
 .nav-dropdown li a{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.5px;color:var(--paper);text-decoration:none;display:inline-block;transition:color .25s,transform .25s}
 .nav-dropdown li a:hover{color:var(--cyan);transform:translateX(10px)}
-.acc-studio{color:var(--jade)}.acc-altnet{color:var(--cyan)}.acc-violet{color:var(--violet)}.acc-amber{color:var(--amber)}.acc-cyan{color:#00c8ff}.acc-green{color:#28c878}.acc-blue{color:#4a9eff}
+.acc-violet{color:var(--violet)}.acc-amber{color:var(--amber)}.acc-cyan{color:#00c8ff}.acc-green{color:#28c878}.acc-blue{color:#4a9eff}
 
 /* Hero */
 .hero{position:relative;z-index:5;min-height:80vh;padding:160px 32px 80px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
@@ -123,10 +123,10 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <div class="nav-dropdown-inner">
     <h4>// EXPLORE</h4>
     <ul>
-      <li><a href="relay.html"><span style="color:#00e5ff;">AltNet</span> Relay</a></li>
-      <li><a href="studio.html"><span class="acc-studio">AltNet</span> Studio</a></li>
-      <li><a href="altnet.html"><span class="acc-altnet">Alt</span>Net</a></li>
-      <li><button type="button" class="nav-other-btn" id="otherBtn" aria-expanded="false" aria-controls="otherPanel">Other<span class="nav-other-arrow" aria-hidden="true">&rarr;</span></button></li>
+      <li><a href="linuxsimplify.html?intro=1#whats-new"><span style="color:#4d8dff;">Linux</span>Simplify</a></li>
+      <li><a href="neuralxp.html#whats-new"><span style="color:#b765ff;">Neural</span>XP</a></li>
+      <li><a href="overbyte.html?intro=1#whats-new"><span style="color:#28c878;">Over</span>Byte</a></li>
+      <li><a href="lostengine.html#whats-new"><span style="color:#ff8c00;">Lost</span>Engine</a></li>
     </ul>
   </div>
 </div>
@@ -136,16 +136,16 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <h1 class="hero-mark">
     <span class="ch">A</span><span class="ch">b</span><span class="ch">o</span><em>ut.</em>
   </h1>
-  <p class="hero-sub">Who runs the studio. Who answers the wire when it rings.</p>
+  <p class="hero-sub">Who runs PANMOX. Who answers the wire when it rings.</p>
 </section>
 
 <section class="editorial">
   <div class="section-kicker">// WHO WE ARE</div>
   <p class="lede">PANMOX is a one-person project in Prague with one goal: <strong>free, open-source software that is actually simple to use.</strong> A clean, good-looking interface with real buttons &mdash; <em>so you never have to live in the terminal.</em></p>
 
-  <p class="lede">So far that means a private messenger, an internet run by its users, an A.I. for old computers, and a few stranger things. Our apps’ own code is released under the <strong>GNU GPL v3</strong>. The parts we build on keep their own licences. Our apps send us no telemetry. No ads. No subscriptions.</p>
+  <p class="lede">So far that means a tool for moving to Linux, an A.I. for old computers, and a few stranger things. Our apps’ own code is released under the <strong>GNU GPL v3</strong>. The parts we build on keep their own licences. Our apps send us no telemetry. No ads. No subscriptions.</p>
 
-  <p class="lede">We believe in transparency, user freedom, and putting control back in your hands. <em>Our offline apps don’t need a server to run.</em> Relay and AltNet accounts do.</p>
+  <p class="lede">We believe in transparency, user freedom, and putting control back in your hands. <em>None of our apps needs an account.</em></p>
 
   <p class="lede">Some of our projects are practical. Some are jokes. Some run on machines the rest of the world abandoned. <strong>All of them are yours to keep.</strong> We ship for Windows and GNU/Linux, with macOS versions on the way.</p>
 </section>
@@ -177,7 +177,7 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 
 <footer>
   <div class="ftxt">&copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="legal/takedown.html">Report content</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="legal/licences/">Licences</a></div>
-  <div class="tm">PANMOX, AltNet, AltNet Relay, AltNet Studio, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
+  <div class="tm">PANMOX, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
 </footer>
 
 <script>
@@ -185,7 +185,6 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 (function(){var dot=document.getElementById('cDot'),ring=document.getElementById('cRing');if(!dot||!ring)return;var x=0,y=0,rx=0,ry=0;window.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;dot.style.left=x+'px';dot.style.top=y+'px';});function tick(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);}requestAnimationFrame(tick);document.querySelectorAll('a, button, .contact-card').forEach(function(el){el.addEventListener('mouseenter',function(){dot.classList.add('hover');ring.classList.add('hover');});el.addEventListener('mouseleave',function(){dot.classList.remove('hover');ring.classList.remove('hover');});});})();
 (function(){var btn=document.getElementById('productsBtn');var dd=document.getElementById('productsDropdown');var ov=document.getElementById('dropdownOverlay');btn.addEventListener('click',function(){dd.classList.toggle('show');ov.classList.toggle('show');btn.classList.toggle('open');});ov.addEventListener('click',function(){dd.classList.remove('show');ov.classList.remove('show');btn.classList.remove('open');});})();
 </script>
-<script src="nav-more.js?v=2"></script>
 <script src="waterline.js?v=3"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.jpg">
 <meta name="description" content="PANMOX — free, open-source software that is simple to use. Our apps send us no telemetry.">
 <meta property="og:title" content="PANMOX — Free, open-source software">
-<meta property="og:description" content="Private messages, an internet run by its users, offline AI. Our apps send us no telemetry. No ads.">
+<meta property="og:description" content="An easier move to Linux, AI for old computers and a few jokes. Our apps send us no telemetry. No ads.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://panmox.org">
 <title>PANMOX — Free, open-source software</title>
@@ -150,8 +150,6 @@ nav {
   transition: color .25s, transform .25s;
 }
 .nav-dropdown li a:hover { color: var(--cyan); transform: translateX(10px); }
-.acc-studio  { color: var(--jade); }
-.acc-altnet  { color: var(--cyan); }
 .acc-violet  { color: var(--violet); }
 .acc-amber   { color: var(--amber); }
 .acc-cyan    { color: #00c8ff; }
@@ -374,11 +372,11 @@ nav {
 }
 @keyframes dotPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.65); } }
 
-/* AltNet alone in the hero */
+/* PANMOX alone in the hero */
 .hero-split.single { grid-template-columns: 1fr; }
 .hero-split.single::before, .hero-split.single::after { display: none; }
 .hero-split.single .split-pane.left { max-width: 980px; margin: 0 auto; padding: 40px 64px; }
-.hero-split.single .split-mark { font-size: clamp(64px, 13vw, 224px); }
+.hero-split.single .split-mark { font-size: clamp(50px, 11vw, 168px); }
 .hero-split.single .split-tagline { max-width: 640px; }
 
 .split-pane {
@@ -545,47 +543,7 @@ nav {
   .split-pane.right { border-bottom: none; }
 }
 
-/* ═══════════════════ ALTNET RELAY HERO ═══════════════════ */
-section.relay-hero {
-  position: relative;
-  z-index: 5;
-  padding: calc(var(--nav-h, 64px) + 56px) 32px 96px;
-  text-align: center;
-}
-.relay-title {
-  font-family: var(--serif); font-weight: 400;
-  font-size: clamp(56px, 8vw, 116px); letter-spacing: -.04em; line-height: .95;
-  font-variation-settings: 'opsz' 144;
-  max-width: 900px; margin: 0 auto 22px;
-}
-.relay-title em { font-style: italic; font-weight: 300; color: var(--cyan); }
-.relay-tagline { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.5px; line-height: 1.25; color: var(--paper); margin: 0 auto 34px; font-variation-settings: 'opsz' 72; }
-.relay-tagline em { font-style: italic; font-weight: 300; color: var(--paper-dim); }
-.relay-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.relay-btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--mono); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600;
-  padding: 15px 28px; border-radius: 999px; text-decoration: none;
-  border: 1px solid rgba(235,226,208,.25); color: var(--paper);
-  transition: transform .3s, border-color .3s, color .3s, box-shadow .3s;
-}
-.relay-btn:hover { transform: translateY(-2px); border-color: var(--cyan); color: var(--cyan); }
-.relay-btn.primary { background: var(--cyan); border-color: var(--cyan); color: var(--ink); }
-.relay-btn.primary:hover { color: var(--ink); box-shadow: 0 14px 40px rgba(0,229,255,.4); }
-.relay-note { margin-top: 22px; font-family: var(--mono); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--paper-mute); }
-.relay-film {
-  position: relative; width: min(100%, 820px); margin: 48px auto 0; aspect-ratio: 16 / 9;
-  border-radius: 14px; overflow: hidden; background: #000;
-  border: 1px solid rgba(235,226,208,.12);
-  box-shadow: 0 50px 140px rgba(0,0,0,.7), 0 0 90px rgba(0,229,255,.08);
-}
-.relay-film iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
-@media (max-width: 720px) {
-  section.relay-hero { padding: calc(var(--nav-h, 64px) + 44px) 16px 80px; }
-  .relay-film { margin-top: 36px; border-radius: 10px; }
-}
-
-/* ═══════════════════ THE MEASURE OF A MACHINE (fan project band, above Relay) ═══════════════════ */
+/* ═══════════════════ THE MEASURE OF A MACHINE (fan project band) ═══════════════════ */
 section.tmm-band {
   position: relative; z-index: 5;
   padding: calc(var(--nav-h, 64px) + 56px) 32px 72px;
@@ -603,7 +561,6 @@ section.tmm-band {
 .tmm-line { font-size: clamp(18px, 2vw, 23px); color: var(--paper-dim); margin: 0 auto 28px; max-width: 36ch; line-height: 1.4; }
 .tmm-btn { display: inline-flex; font-family: var(--mono); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; padding: 15px 28px; border-radius: 999px; text-decoration: none; color: #120c05; background: #ff9f45; border: 1px solid #ff9f45; transition: transform .3s, box-shadow .3s; }
 .tmm-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,159,69,.35); }
-.tmm-band + section.relay-hero { padding-top: 72px; border-top: 1px solid var(--rule); }
 .tmm-video { position: relative; width: min(100%, 820px); margin: 44px auto 0; }
 .tmm-poster, .tmm-frame { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; padding: 0; border-radius: 14px; overflow: hidden; background: #05070d; border: 1px solid rgba(235,226,208,.12); box-shadow: 0 50px 140px rgba(0,0,0,.7), 0 0 90px rgba(255,159,69,.08); cursor: pointer; font: inherit; }
 .tmm-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -615,11 +572,13 @@ section.tmm-band {
 @media (max-width: 720px) { .tmm-video { margin-top: 32px; } .tmm-poster, .tmm-frame { border-radius: 10px; } .tmm-note { font-size: 12.5px; padding: 9px 12px; } .tmm-play { width: 66px; height: 46px; margin: -23px 0 0 -33px; top: 42%; } .tmm-play::after { left: 27px; top: 13px; border-width: 10px 0 10px 16px; } }
 @media (max-width: 720px) {
   section.tmm-band { padding: calc(var(--nav-h, 64px) + 40px) 16px 56px; }
-  .tmm-band + section.relay-hero { padding-top: 56px; }
 }
 
 #pmxFxToggle { top: calc(var(--nav-h, 64px) + 12px) !important; }
-.relay-hero + .hero-split { padding-top: 40px; border-top: 1px solid var(--rule); }
+.tmm-band + .hero-split { min-height: 0; padding-top: 40px; border-top: 1px solid var(--rule); }
+@media (max-width: 720px) { .hero-split.single .split-mark { letter-spacing: -2px; } }
+.tmm-own { font-size: 14px; line-height: 1.55; color: var(--paper-dim); max-width: 62ch; margin: 22px auto 0; }
+.tmm-own a { color: #ff9f45; }
 
 /* ═══════════════════ MARQUEE BANDS ═══════════════════ */
 .marquee {
@@ -705,64 +664,15 @@ section.explain-section, section.manifesto-section {
   line-height: 1.5;
 }
 
-/* ═══════════════════ ALTNET EXPLAINER ═══════════════════ */
+/* ═══════════════════ APPS ═══════════════════ */
 .explain-section { max-width: 1200px; margin: 0 auto; }
 .explain-section .section-title { font-size: clamp(40px, 7vw, 104px); }
 .explain-section .section-sub { margin-bottom: 40px; }
-.explain {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: stretch;
-  border: 1px solid var(--rule); border-radius: 20px; padding: 32px;
-  background: rgba(235,226,208,.015);
-}
-.explain-tabs { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
-.explain-tabs button {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
-  color: var(--paper-mute); background: none; border: 1px solid var(--rule); border-radius: 999px;
-  padding: 10px 18px; cursor: pointer; transition: color .25s, border-color .25s, background .25s;
-}
-.explain-tabs button:hover { color: var(--paper); border-color: rgba(235,226,208,.25); }
-.explain-tabs button.on { color: var(--cyan); border-color: rgba(0,229,255,.5); background: rgba(0,229,255,.06); }
-.explain-text { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-.explain-panel { display: none; }
-.explain-panel.on { display: block; animation: exIn .4s ease both; }
-@keyframes exIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.explain-panel h3 {
-  font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4vw, 52px); line-height: 1.08;
-  letter-spacing: -1px; color: var(--paper); margin-bottom: 18px; font-variation-settings: 'opsz' 144;
-}
-.explain-panel h3 em { font-style: italic; font-weight: 300; color: var(--cyan); }
-.explain-panel p { font-size: 17px; line-height: 1.6; color: var(--paper-dim); max-width: 520px; margin-bottom: 24px; }
-.explain-panel code { font-family: var(--mono); color: var(--magenta); background: rgba(255,61,139,.08); padding: 1px 6px; border-radius: 2px; }
-.explain-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
-.explain-links a {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
-  color: var(--cyan); text-decoration: none; transition: color .25s, transform .25s;
-}
-.explain-links a:hover { color: var(--paper); transform: translateX(4px); }
-.explain-net-wrap { min-width: 0; }
-.explain-net {
-  position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 440px; margin: 0 auto;
-  border: 1px solid var(--rule); border-radius: 16px; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 40%, rgba(0,229,255,.07), transparent 70%);
-}
-.explain-net svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.explain-net line { stroke: rgba(0,229,255,.22); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.explain-node {
-  position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0;
-  background: none; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center;
-}
-.explain-node::before {
-  content: ''; width: 14px; height: 14px; border-radius: 50%;
-  background: #0b2a3a; border: 1px solid rgba(0,229,255,.6);
-  transition: transform .3s, background .3s, box-shadow .3s;
-}
-.explain-node:hover::before { background: rgba(0,229,255,.4); }
-.explain-node.lit::before { background: var(--cyan); box-shadow: 0 0 22px var(--cyan); transform: scale(1.7); }
-.explain-node.you::before { background: rgba(0,255,136,.35); border-color: var(--jade); }
-.explain-hint {
-  font-family: var(--mono); font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
-  color: var(--paper-mute); text-align: center; margin-top: 14px;
-}
+.app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.app-card { display: block; padding: 32px; border: 1px solid var(--rule); border-radius: 20px; background: rgba(235,226,208,.015); text-decoration: none; transition: border-color .25s, background .25s, transform .25s; }
+.app-card:hover { border-color: rgba(0,229,255,.4); background: rgba(0,229,255,.04); transform: translateY(-3px); }
+.app-card h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -1px; color: var(--paper); margin-bottom: 12px; font-variation-settings: 'opsz' 144; }
+.app-card p { font-size: 17px; line-height: 1.6; color: var(--paper-dim); }
 
 /* ═══════════════════ MANIFESTO ═══════════════════ */
 .manifesto-section { max-width: 1100px; margin: 0 auto; }
@@ -839,8 +749,8 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
   .nav-inner { padding: 14px 20px; }
   .nav-links { gap: 18px; }
   section.explain-section, section.manifesto-section { padding: 72px 20px; }
-  .explain { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 24px; }
-  .explain-tabs button { padding: 9px 14px; letter-spacing: 2px; }
+  .app-grid { grid-template-columns: minmax(0, 1fr); }
+  .app-card { padding: 24px 20px; }
   .manifesto-body { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .manifesto-head { margin-bottom: 32px; }
   .stats { gap: 16px; }
@@ -897,10 +807,10 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
   <div class="nav-dropdown-inner">
     <h4>// EXPLORE</h4>
     <ul>
-      <li><a href="relay.html"><span style="color:#00e5ff;">AltNet</span> Relay</a></li>
-      <li><a href="studio.html"><span class="acc-studio">AltNet</span> Studio</a></li>
-      <li><a href="altnet.html"><span class="acc-altnet">Alt</span>Net</a></li>
-      <li><button type="button" class="nav-other-btn" id="otherBtn" aria-expanded="false" aria-controls="otherPanel">Other<span class="nav-other-arrow" aria-hidden="true">&rarr;</span></button></li>
+      <li><a href="linuxsimplify.html?intro=1#whats-new"><span style="color:#4d8dff;">Linux</span>Simplify</a></li>
+      <li><a href="neuralxp.html#whats-new"><span style="color:#b765ff;">Neural</span>XP</a></li>
+      <li><a href="overbyte.html?intro=1#whats-new"><span style="color:#28c878;">Over</span>Byte</a></li>
+      <li><a href="lostengine.html#whats-new"><span style="color:#ff8c00;">Lost</span>Engine</a></li>
     </ul>
   </div>
 </div>
@@ -912,6 +822,7 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
   <p class="tmm-sub">A STAR TREK FAN PRODUCTION</p>
   <p class="tmm-line">Two androids wake up on a dead starship. There is no script.</p>
   <a class="tmm-btn" href="the-measure-of-a-machine/index.html">Learn more</a>
+  <p class="tmm-own">A personal fan project, not a PANMOX product. Not affiliated with, endorsed or approved by CBS Studios or Paramount. All dialogue and voices are AI-generated. <a href="the-measure-of-a-machine/legal-notice.html">Legal notice</a></p>
   <figure class="tmm-video" data-youtube-id="bKM8_lzZYtI">
     <button type="button" class="tmm-poster" aria-label="Play the video. This loads it from YouTube.">
       <img src="the-measure-of-a-machine/poster.svg" alt="" width="1280" height="720" loading="lazy">
@@ -921,40 +832,19 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
   </figure>
 </section>
 
-<!-- ═══════════════════ ALTNET RELAY ═══════════════════ -->
-<section class="relay-hero" id="altnet-relay">
-  <h1 class="relay-title">AltNet <em>Relay.</em></h1>
-  <p class="relay-tagline">Private messages, for your life <em>and your work.</em><br>One account.</p>
-  <div class="relay-actions">
-    <a class="relay-btn primary" href="relay.html#download">Get AltNet Relay</a>
-    <a class="relay-btn" href="relay.html">Learn more</a>
-    <a class="relay-btn" href="https://github.com/panmauk/AltNet-Relay" target="_blank" rel="noopener">View source</a>
-  </div>
-  <div class="relay-note">Out now for Windows and Linux &middot; Mac version planned</div>
-
-  <div class="relay-film">
-    <button type="button" class="yt-load" data-yt="cy51IFVpRz8" data-title="Nobody in the Middle | PANMOX"><span class="yt-play" aria-hidden="true">&#9654;</span><span>Play &ldquo;Nobody in the Middle&rdquo;</span><small>Clicking loads the video from YouTube (Google).</small></button>
-  </div>
-
-</section>
-
 <!-- ═══════════════════ HERO ═══════════════════ -->
 <section class="hero-split single">
-
-  <!-- AltNet — the network, the flagship, the whole hero to itself -->
   <div class="split-pane left">
-    <div class="split-eyebrow">// THE NETWORK &middot; LIVE</div>
-    <h1 class="split-mark">
-      <span class="ch">A</span><span class="ch">l</span><span class="ch">t</span><span class="ch">N</span><span class="ch">e</span><span class="ch">t</span><span class="ch dot">.</span>
+    <div class="split-eyebrow">// MADE IN PRAGUE</div>
+    <h1 class="split-mark" aria-label="PANMOX">
+      <span class="ch">P</span><span class="ch">A</span><span class="ch">N</span><span class="ch">M</span><span class="ch">O</span><span class="ch">X</span>
     </h1>
-    <p class="split-tagline">A peer-to-peer internet. Your site, your name, <em>carried by the people who use it.</em></p>
-    <div class="split-stamp">Studio v1.0.1 &mdash; Available now</div>
+    <p class="split-tagline">Free, open-source software that is <em>actually easy to use.</em></p>
     <div class="split-actions">
-      <a href="studio.html" class="split-btn primary">Get AltNet Studio</a>
-      <a href="altnet.html" class="split-btn ghost">About AltNet</a>
+      <a href="#apps" class="split-btn primary">See the apps</a>
+      <a href="about.html" class="split-btn ghost">About PANMOX</a>
     </div>
   </div>
-
 </section>
 
 <!-- ═══════════════════ MARQUEE BAND ═══════════════════ -->
@@ -979,64 +869,16 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
   </div>
 </div>
 
-<!-- ═══════════════════ WHAT IS ALTNET ═══════════════════ -->
-<section class="explain-section" id="altnet-explained">
-  <div class="section-kicker">// WHAT IS ALTNET</div>
-  <h2 class="section-title">A peer-to-peer <em>internet.</em></h2>
-  <p class="section-sub">The web was supposed to belong to everyone. Three companies took it. We&rsquo;re building it back.</p>
-
-  <div class="explain" id="explain">
-    <div class="explain-tabs" role="tablist" aria-label="About AltNet">
-      <button type="button" role="tab" class="on" data-tab="sites" aria-selected="true">Sites</button>
-      <button type="button" role="tab" data-tab="names" aria-selected="false">Names</button>
-      <button type="button" role="tab" data-tab="nodes" aria-selected="false">Nodes</button>
-      <button type="button" role="tab" data-tab="apps" aria-selected="false">Apps</button>
-    </div>
-
-    <div class="explain-text">
-      <div class="explain-panel on" data-panel="sites" role="tabpanel">
-        <h3>Pick a folder. <em>It&rsquo;s a website.</em></h3>
-        <p>No hosting account and no monthly bill. Once we approve your <code>.alt</code> name, publish a folder from AltNet Studio and it&rsquo;s on the network at that address.</p>
-        <div class="explain-links"><a href="studio.html">Get AltNet Studio &rarr;</a></div>
-      </div>
-      <div class="explain-panel" data-panel="names" role="tabpanel">
-        <h3>Your name. <em>No renewal fees.</em></h3>
-        <p>Claim a <code>.alt</code> name and it&rsquo;s your address on the network. One free AltNet account signs you in to both Studio and Relay.</p>
-        <div class="explain-links"><a href="altnet.html">About AltNet &rarr;</a></div>
-      </div>
-      <div class="explain-panel" data-panel="nodes" role="tabpanel">
-        <h3>Everyone who runs it <em>helps carry it.</em></h3>
-        <p>Run a node and your computer helps pass sites and messages along. Sites are spread over many computers, not kept on one company’s server. Try the network on the right.</p>
-        <div class="explain-links"><a href="technical.html">How it works &rarr;</a></div>
-      </div>
-      <div class="explain-panel" data-panel="apps" role="tabpanel">
-        <h3>Apps made to be <em>simple.</em></h3>
-        <p>AltNet Relay is a private messenger for your life and your work. AltNet Studio runs your node and publishes your sites. Both are free and open source.</p>
-        <div class="explain-links"><a href="relay.html">AltNet Relay &rarr;</a><a href="studio.html">AltNet Studio &rarr;</a></div>
-      </div>
-    </div>
-
-    <div class="explain-net-wrap">
-      <div class="explain-net" id="exNet" aria-label="A small peer-to-peer network. Tap a node to send a message across it.">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <line x1="50" y1="12" x2="18" y2="34"/><line x1="50" y1="12" x2="82" y2="30"/>
-          <line x1="18" y1="34" x2="36" y2="62"/><line x1="82" y1="30" x2="68" y2="66"/>
-          <line x1="36" y1="62" x2="68" y2="66"/><line x1="18" y1="34" x2="12" y2="80"/>
-          <line x1="36" y1="62" x2="50" y2="88"/><line x1="68" y1="66" x2="50" y2="88"/>
-          <line x1="68" y1="66" x2="88" y2="84"/><line x1="82" y1="30" x2="88" y2="84"/>
-          <line x1="12" y1="80" x2="50" y2="88"/><line x1="50" y1="12" x2="36" y2="62"/>
-        </svg>
-        <button type="button" class="explain-node" style="left:50%;top:12%" data-n="0" aria-label="Node 1"></button>
-        <button type="button" class="explain-node" style="left:18%;top:34%" data-n="1" aria-label="Node 2"></button>
-        <button type="button" class="explain-node" style="left:82%;top:30%" data-n="2" aria-label="Node 3"></button>
-        <button type="button" class="explain-node" style="left:36%;top:62%" data-n="3" aria-label="Node 4"></button>
-        <button type="button" class="explain-node" style="left:68%;top:66%" data-n="4" aria-label="Node 5"></button>
-        <button type="button" class="explain-node" style="left:12%;top:80%" data-n="5" aria-label="Node 6"></button>
-        <button type="button" class="explain-node" style="left:50%;top:88%" data-n="6" aria-label="Node 7"></button>
-        <button type="button" class="explain-node" style="left:88%;top:84%" data-n="7" aria-label="Node 8"></button>
-      </div>
-      <div class="explain-hint">Tap a node &middot; it passes it on</div>
-    </div>
+<!-- ═══════════════════ APPS ═══════════════════ -->
+<section class="explain-section" id="apps">
+  <div class="section-kicker">// WHAT WE MAKE</div>
+  <h2 class="section-title">Four small <em>apps.</em></h2>
+  <p class="section-sub">All free. No account needed for any of them.</p>
+  <div class="app-grid">
+    <a class="app-card" href="linuxsimplify.html"><h3><span class="acc-blue">Linux</span>Simplify</h3><p>Switch from Windows to GNU/Linux, the easy way.</p></a>
+    <a class="app-card" href="neuralxp.html"><h3><span class="acc-violet">Neural</span>XP</h3><p>AI for Windows XP. A modern language model on machines the world forgot.</p></a>
+    <a class="app-card" href="overbyte.html"><h3><span class="acc-green">Over</span>Byte</h3><p>Reverse compression. Makes files bigger. On purpose.</p></a>
+    <a class="app-card" href="lostengine.html"><h3><span class="acc-amber">Lost</span>Engine</h3><p>The search engine that finds everything except what you&rsquo;re looking for.</p></a>
   </div>
 </section>
 
@@ -1061,23 +903,29 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
 <!-- ═══════════════════ MARQUEE BAND 2 ═══════════════════ -->
 <div class="marquee reverse">
   <div class="marquee-track">
-    <span>AltNet Studio</span>
-    <span class="hot">NeuralXP</span>
-    <span>LostEngine</span>
-    <span class="hot">OverByte</span>
-    <span>LinuxSimplify</span>
-    <span>AltNet Studio</span>
-    <span class="hot">NeuralXP</span>
-    <span>LostEngine</span>
-    <span class="hot">OverByte</span>
-    <span>LinuxSimplify</span>
+    <span>NeuralXP</span>
+    <span class="hot">LostEngine</span>
+    <span>OverByte</span>
+    <span class="hot">LinuxSimplify</span>
+    <span>NeuralXP</span>
+    <span class="hot">LostEngine</span>
+    <span>OverByte</span>
+    <span class="hot">LinuxSimplify</span>
+    <span>NeuralXP</span>
+    <span class="hot">LostEngine</span>
+    <span>OverByte</span>
+    <span class="hot">LinuxSimplify</span>
+    <span>NeuralXP</span>
+    <span class="hot">LostEngine</span>
+    <span>OverByte</span>
+    <span class="hot">LinuxSimplify</span>
   </div>
 </div>
 
 <!-- ═══════════════════ FOOTER ═══════════════════ -->
 <footer>
   <div class="ftxt">&copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="legal/takedown.html">Report content</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="legal/licences/">Licences</a></div>
-  <div class="tm">PANMOX, AltNet, AltNet Relay, AltNet Studio, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
+  <div class="tm">PANMOX, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
 </footer>
 
 <script>
@@ -1141,40 +989,6 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
     });
   })();
 
-  // ═══════ AltNet explainer: tabs + tap-a-node network ═══════
-  (function(){
-    var root = document.getElementById('explain');
-    if (!root) return;
-    var tabs = root.querySelectorAll('.explain-tabs button');
-    var panels = root.querySelectorAll('.explain-panel');
-    tabs.forEach(function(t){
-      t.addEventListener('click', function(){
-        var k = t.getAttribute('data-tab');
-        tabs.forEach(function(b){ var on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
-        panels.forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-panel') === k); });
-      });
-    });
-
-    var nodes = root.querySelectorAll('.explain-node');
-    var edges = [[0,1],[0,2],[1,3],[2,4],[3,4],[1,5],[3,6],[4,6],[4,7],[2,7],[5,6],[0,3]];
-    var adj = nodes.length ? Array.prototype.map.call(nodes, function(){ return []; }) : [];
-    edges.forEach(function(e){ adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });
-    var timers = [];
-    function send(from){
-      timers.forEach(clearTimeout); timers = [];
-      nodes.forEach(function(n){ n.classList.remove('lit', 'you'); });
-      var dist = {}; dist[from] = 0; var q = [from];
-      while (q.length) { var c = q.shift(); adj[c].forEach(function(nb){ if (dist[nb] === undefined) { dist[nb] = dist[c] + 1; q.push(nb); } }); }
-      nodes[from].classList.add('you');
-      Object.keys(dist).forEach(function(k){
-        timers.push(setTimeout(function(){ nodes[k].classList.add('lit'); }, dist[k] * 260));
-        timers.push(setTimeout(function(){ nodes[k].classList.remove('lit'); }, dist[k] * 260 + 900));
-      });
-      timers.push(setTimeout(function(){ nodes[from].classList.remove('you'); }, 2600));
-    }
-    nodes.forEach(function(n, i){ n.addEventListener('click', function(){ send(i); }); });
-  })();
-
   // ═══════ Nav dropdown ═══════
   (function(){
     var btn = document.getElementById('productsBtn');
@@ -1193,7 +1007,6 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
   navH(); window.addEventListener('resize', navH);
 })();
 </script>
-<script src="nav-more.js?v=2"></script>
 <script src="waterline.js?v=3"></script>
 <script>
 /* The Measure of a Machine video: nothing loads from YouTube until the visitor clicks. */
@@ -1211,6 +1024,5 @@ footer .ftxt a:hover { color: var(--cyan); border-color: var(--cyan); }
   });
 })();
 </script>
-<script src="yt-load.js"></script>
 </body>
 </html>

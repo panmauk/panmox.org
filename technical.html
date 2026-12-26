@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
 <link rel="apple-touch-icon" href="assets/favicon.jpg">
-<meta name="description" content="Technical details of PANMOX software: how AltNet Relay handles identity, messages, the network, calls, moderation and data, and its known limits.">
+<meta name="description" content="Technical details of PANMOX software: how LinuxSimplify, NeuralXP, LostEngine and OverByte work, and their limits.">
 <title>Technical &mdash; PANMOX</title>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
@@ -32,7 +32,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(20px) s
 .nav-dropdown ul{list-style:none}.nav-dropdown li{margin-bottom:4px}
 .nav-dropdown li a{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.5px;color:var(--paper);text-decoration:none;display:inline-block}
 .nav-dropdown li a:hover{color:var(--cyan)}
-.acc-studio{color:var(--jade)}.acc-altnet{color:var(--cyan)}.acc-violet{color:var(--violet)}.acc-amber{color:var(--amber)}.acc-green{color:#28c878}.acc-blue{color:#4a9eff}
+.acc-violet{color:var(--violet)}.acc-amber{color:var(--amber)}.acc-green{color:#28c878}.acc-blue{color:#4a9eff}
 
 .page{position:relative;z-index:5;max-width:1240px;margin:0 auto;padding:140px 32px 120px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px}
 .toc{position:sticky;top:100px;align-self:start;font-family:var(--mono);font-size:11px;letter-spacing:1px}
@@ -167,10 +167,10 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <div class="nav-dropdown-inner">
     <h4>// EXPLORE</h4>
     <ul>
-      <li><a href="relay.html"><span style="color:#00e5ff;">AltNet</span> Relay</a></li>
-      <li><a href="studio.html"><span class="acc-studio">AltNet</span> Studio</a></li>
-      <li><a href="altnet.html"><span class="acc-altnet">Alt</span>Net</a></li>
-      <li><button type="button" class="nav-other-btn" id="otherBtn" aria-expanded="false" aria-controls="otherPanel">Other<span class="nav-other-arrow" aria-hidden="true">&rarr;</span></button></li>
+      <li><a href="linuxsimplify.html?intro=1#whats-new"><span style="color:#4d8dff;">Linux</span>Simplify</a></li>
+      <li><a href="neuralxp.html#whats-new"><span style="color:#b765ff;">Neural</span>XP</a></li>
+      <li><a href="overbyte.html?intro=1#whats-new"><span style="color:#28c878;">Over</span>Byte</a></li>
+      <li><a href="lostengine.html#whats-new"><span style="color:#ff8c00;">Lost</span>Engine</a></li>
     </ul>
   </div>
 </div>
@@ -180,33 +180,6 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
     <!-- TMM:TOC:START --><div><h4><a href="#the-measure-of-a-machine">The Measure of a Machine</a></h4>
     <ul><li><a href="#tmm-how-it-works">How it works</a></li><li><a href="#tmm-the-mind">The mind</a></li><li><a href="#tmm-speech-and-language">Speech and the language model</a></li><li><a href="#tmm-the-room-and-running-it">The room, and running it</a></li></ul></div>
     <!-- TMM:TOC:END -->
-    <div><h4><a href="#relay">AltNet Relay</a></h4>
-    <ul>
-      <li><a href="#relay-identity">Identity</a></li>
-      <li><a href="#relay-messages">Messages</a></li>
-      <li><a href="#relay-network">Network</a></li>
-      <li><a href="#relay-names">Names</a></li>
-      <li><a href="#relay-groups">Groups &amp; workspaces</a></li>
-      <li><a href="#relay-calls">Calls</a></li>
-      <li><a href="#relay-moderation">Moderation</a></li>
-      <li><a href="#relay-data">Accounts &amp; data</a></li>
-      <li><a href="#relay-app">The app</a></li>
-      <li><a href="#relay-numbers">Numbers</a></li>
-      <li><a href="#relay-limits">Known limits</a></li>
-    </ul></div>
-    <div><h4><a href="#altnet">AltNet</a></h4>
-    <ul>
-      <li><a href="#altnet-transport">Identity &amp; transport</a></li>
-      <li><a href="#altnet-dht">Storage &amp; routing</a></li>
-      <li><a href="#altnet-names">Names &amp; revocation</a></li>
-      <li><a href="#altnet-browsing">Browsing</a></li>
-    </ul></div>
-    <div><h4><a href="#studio">AltNet Studio</a></h4>
-    <ul>
-      <li><a href="#studio-arch">Architecture</a></li>
-      <li><a href="#studio-alt">.alt in your browser</a></li>
-      <li><a href="#studio-accounts">Accounts</a></li>
-    </ul></div>
     <div><h4><a href="#linuxsimplify">LinuxSimplify</a></h4>
     <ul>
       <li><a href="#linuxsimplify">How it works</a></li>
@@ -230,8 +203,8 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
   <main class="doc">
     <div class="eyebrow">// Technical</div>
     <h1>How our software <em>works.</em></h1>
-    <p class="intro">For developers and security-minded readers: first, one independent fan project, then how each PANMOX product is built, what it does under the hood, and where the limits are. This page is written from our source code. Each app links to its published source. The account service and the fan project are not open source. For the plain-words versions, see each product&rsquo;s own page.</p>
-    <div class="prods"><!-- TMM:CHIP:START --><a href="#the-measure-of-a-machine">The Measure of a Machine</a><!-- TMM:CHIP:END --><a href="#relay">AltNet Relay</a><a href="#altnet">AltNet</a><a href="#studio">AltNet Studio</a><a href="#linuxsimplify">LinuxSimplify</a><a href="#neuralxp">NeuralXP</a><a href="#lostengine">LostEngine</a><a href="#overbyte">OverByte</a></div>
+    <p class="intro">For developers and security-minded readers: first, one independent fan project, then how each PANMOX product is built, what it does under the hood, and where the limits are. This page is written from our source code. Each app links to its published source. The fan project is not open source. For the plain-words versions, see each product&rsquo;s own page.</p>
+    <div class="prods"><!-- TMM:CHIP:START --><a href="#the-measure-of-a-machine">The Measure of a Machine</a><!-- TMM:CHIP:END --><a href="#linuxsimplify">LinuxSimplify</a><a href="#neuralxp">NeuralXP</a><a href="#lostengine">LostEngine</a><a href="#overbyte">OverByte</a></div>
 
   <!-- TMM:BODY:START --><section class="p tmm" id="the-measure-of-a-machine">
     <h2 class="prod">The Measure of a Machine — <em>A STAR TREK FAN PRODUCTION</em></h2>
@@ -314,325 +287,6 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 <p>3D models and other assets made by others are credited in the legal notice and, where their terms require it, on the image itself or in a video's end credits.</p>
     <div class="tmm-foot"><p><em>The Measure of a Machine is an independent fan project. It is not affiliated with, endorsed by or sponsored by Paramount or CBS Studios. Star Trek and related names are trademarks of their respective owners.</em></p><p><a href="the-measure-of-a-machine/legal-notice.html">Legal notice</a> · <a href="the-measure-of-a-machine/privacy.html">Privacy</a></p></div>
   </section><!-- TMM:BODY:END -->
-
-  <section class="p" id="relay">
-    <h2 class="prod">AltNet <em>Relay</em></h2>
-    <p class="prod-sum">The private messenger. Identity, messages, the network, calls, moderation, what we run, and where the limits are. Plain-words version: the <a href="relay.html">AltNet Relay page</a>.</p>
-    <div class="prod-meta"><span>Version 1.0.8</span><span>Go &middot; Wails v2</span><span>Windows and Linux &middot; Mac version planned</span><span>GPL-3.0</span><a href="https://github.com/panmauk/AltNet-Relay" rel="noopener">Source</a></div>
-    <!-- ─────────── Identity ─────────── -->
-    <h3 id="relay-identity">Identity</h3>
-    <ul class="facts">
-      <li>Each user has an <strong>Ed25519</strong> key pair, made on their own computer.</li>
-      <li>Their ID (&ldquo;username&rdquo;) is the 64-character hex <strong>SHA-256</strong> of the public key.</li>
-      <li>This identity is separate from the computer&rsquo;s network node key, so it isn&rsquo;t the node&rsquo;s address on the network. Computers that store message records can see the sender&rsquo;s and recipient&rsquo;s IDs.</li>
-      <li>An <strong>X25519 &ldquo;box&rdquo; key</strong> for receiving is published in a signed profile record. The record is looked up by ID, which an @name also leads to, and it contains the @name if there is one. The network can&rsquo;t be browsed or searched.</li>
-    </ul>
-
-    <!-- ─────────── Messages ─────────── -->
-    <h3 id="relay-messages">Messages</h3>
-    <ul class="facts">
-      <li>Each message is sealed to the recipient with an <strong>ephemeral X25519</strong> key exchange and <strong>AES-256-GCM</strong>.</li>
-      <li>It is signed with <strong>Ed25519</strong> and kept in a per-conversation chain: hash-linked, sequence-numbered per direction.</li>
-      <li>Storage addresses are derived by hashing the two IDs (domain-separated), so the addresses can&rsquo;t be worked out without the IDs.</li>
-      <li>First contact goes through a <strong>&ldquo;doorbell&rdquo; address</strong>. Until accepted, the recipient&rsquo;s app shows at most the first 3 messages from someone who shares no group or workspace with them; this is enforced by the receiver.</li>
-      <li>Text is limited to <strong>16 KiB</strong> per message. Data is stored in <strong>64 KiB</strong> pieces, sealed before splitting.</li>
-    </ul>
-
-    <figure class="diag">
-      <svg viewBox="0 0 760 250" role="img" aria-label="Message path: the sender seals and signs, stores to the AltNet network at an address derived from both IDs, and also delivers directly when both are online. The recipient is notified through a watch registration and opens the message.">
-        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(235,226,208,.6)"/></marker>
-        <marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00e5ff"/></marker></defs>
-        <rect class="box hl" x="10" y="70" width="170" height="100" rx="8"/>
-        <text class="t" x="95" y="96" text-anchor="middle">Sender app</text>
-        <text x="95" y="120" text-anchor="middle">seal: X25519 (eph.)</text>
-        <text x="95" y="138" text-anchor="middle">+ AES-256-GCM</text>
-        <text x="95" y="156" text-anchor="middle">sign: Ed25519</text>
-        <rect class="box" x="290" y="20" width="180" height="110" rx="8"/>
-        <text class="t" x="380" y="46" text-anchor="middle">AltNet network</text>
-        <text x="380" y="70" text-anchor="middle">Kademlia DHT</text>
-        <text x="380" y="88" text-anchor="middle">address = H(domain,</text>
-        <text x="380" y="106" text-anchor="middle">ID&#8321;, ID&#8322;)</text>
-        <text class="s" x="380" y="122" text-anchor="middle">stored sealed, replicated</text>
-        <rect class="box hl" x="580" y="70" width="170" height="100" rx="8"/>
-        <text class="t" x="665" y="96" text-anchor="middle">Recipient app</text>
-        <text x="665" y="120" text-anchor="middle">verify signature</text>
-        <text x="665" y="138" text-anchor="middle">open with box key</text>
-        <text x="665" y="156" text-anchor="middle">check chain</text>
-        <path class="ln" d="M180 100 L290 70" marker-end="url(#ar)"/>
-        <text class="s" x="200" y="72">1 &middot; store</text>
-        <path class="ln" d="M470 70 L580 100" marker-end="url(#ar)"/>
-        <text class="s" x="490" y="66">2 &middot; watch push (10-min TTL)</text>
-        <path class="ln dash c" d="M180 150 L580 150" marker-end="url(#arc)"/>
-        <text class="s" x="380" y="170" text-anchor="middle">also delivered directly when both are online</text>
-        <text class="s" x="380" y="232" text-anchor="middle">Nothing between sender and recipient can open the message.</text>
-      </svg>
-      <figcaption>Figure 1 &middot; A message, from one app to another</figcaption>
-    </figure>
-
-    <!-- ─────────── Network ─────────── -->
-    <h3 id="relay-network">Network</h3>
-    <ul class="facts">
-      <li>AltNet is a <strong>Kademlia</strong> distributed hash table (&alpha; = 3) with exact-key lookups only.</li>
-      <li>Values are replicated to the closest nodes, and each node has a storage budget.</li>
-      <li>Connections between live peers use a <strong>Noise-XK-style</strong> handshake: X25519 + Ed25519 + AES-256-GCM, with forward secrecy.</li>
-      <li>Computers behind home routers are reached through a <strong>rendezvous relay</strong> that forwards only encrypted bytes.</li>
-      <li>When both people are online, a message is also handed over directly, straight away. It is stored on the network too, so someone who is offline can still get it.</li>
-      <li>New messages arrive push-style, through short-lived <strong>watch registrations</strong> (10-minute TTL), with periodic reconciliation.</li>
-    </ul>
-
-    <!-- ─────────── Names ─────────── -->
-    <h3 id="relay-names">Names (@names)</h3>
-    <ul class="facts">
-      <li>@names are unique. They are claimed with an account, and the operator&rsquo;s server signs a name record with the <strong>operator key</strong>.</li>
-      <li>Records are valid for <strong>90 days</strong> and renewed by the app.</li>
-      <li>The app trusts only the operator&rsquo;s public key for names.</li>
-      <li>Reserved names (<code>admin</code>, <code>support</code>, <code>panmox</code>, &hellip;) and vulgar names are refused.</li>
-      <li>A deleted account&rsquo;s name is never reissued.</li>
-    </ul>
-
-    <!-- ─────────── Groups ─────────── -->
-    <h3 id="relay-groups">Groups and workspaces</h3>
-    <ul class="facts">
-      <li>Every group message is sealed separately to each member: <strong>fan-out, no shared group key.</strong></li>
-      <li>Groups are capped at <strong>32</strong> members, workspaces and channels at <strong>50</strong>.</li>
-      <li>Membership comes from admin-owned, numbered snapshots. Nobody joins a group or workspace without accepting. Workspace members can be added to its channels straight away.</li>
-    </ul>
-
-    <!-- ─────────── Calls ─────────── -->
-    <h3 id="relay-calls">Calls</h3>
-    <ul class="facts">
-      <li>Calls use <strong>WebRTC</strong>, with media encrypted by <strong>DTLS-SRTP</strong>. Call setup (offer and answer) travels as sealed, signed messages in one round trip.</li>
-      <li>Only accepted contacts, and members of your groups and workspaces, can ring you, and offers older than <strong>3 minutes</strong> never ring.</li>
-      <li>STUN comes from the operator&rsquo;s server, with Cloudflare&rsquo;s public STUN as a fallback.</li>
-      <li>When a direct path fails, a <strong>TURN relay</strong> (coturn, UDP 3478) carries the encrypted media. Credentials are short-lived (1 hour), HMAC-based and given only to signed-in accounts. The relay can&rsquo;t decrypt calls.</li>
-      <li>Group calls are a full mesh of up to <strong>8</strong> people. During a call, the other person&rsquo;s computer sees your IP address.</li>
-    </ul>
-
-    <figure class="diag">
-      <svg viewBox="0 0 760 230" role="img" aria-label="Call path: offer and answer travel as sealed, signed messages. Media goes directly between the two computers with DTLS-SRTP, or through the TURN relay when no direct path works; the relay cannot decrypt it.">
-        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="rgba(235,226,208,.6)"/></marker>
-        <marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff3d8b"/></marker></defs>
-        <rect class="box hl" x="10" y="80" width="160" height="70" rx="8"/>
-        <text class="t" x="90" y="110" text-anchor="middle">Caller</text>
-        <text class="s" x="90" y="130" text-anchor="middle">WebRTC</text>
-        <rect class="box hl" x="590" y="80" width="160" height="70" rx="8"/>
-        <text class="t" x="670" y="110" text-anchor="middle">Callee</text>
-        <text class="s" x="670" y="130" text-anchor="middle">contacts, members</text>
-        <path class="ln" d="M170 92 L590 92" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
-        <text x="380" y="84" text-anchor="middle">offer / answer as sealed, signed messages &middot; one round trip</text>
-        <path class="ln m" d="M170 132 L590 132" marker-start="url(#arm)" marker-end="url(#arm)"/>
-        <text x="380" y="150" text-anchor="middle">media, direct: DTLS-SRTP</text>
-        <rect class="box op" x="300" y="180" width="160" height="40" rx="8"/>
-        <text x="380" y="205" text-anchor="middle">TURN relay &middot; UDP 3478</text>
-        <path class="ln dash m" d="M120 150 L120 200 L300 200"/>
-        <path class="ln dash m" d="M460 200 L640 200 L640 150"/>
-        <text class="s" x="150" y="194">fallback, still encrypted</text>
-        <text class="s" x="490" y="194">relay can&rsquo;t decrypt</text>
-      </svg>
-      <figcaption>Figure 2 &middot; Setting up and carrying a call</figcaption>
-    </figure>
-
-    <!-- ─────────── Moderation ─────────── -->
-    <h3 id="relay-moderation">Moderation</h3>
-    <ul class="facts">
-      <li><strong>Reports:</strong> a report may include up to the last 10 messages of that conversation, decrypted on the reporter&rsquo;s own computer and sent only if the reporter chooses.</li>
-      <li><strong>Automatic bans:</strong> three distinct reporters within 30 days ban an account automatically. Reporter accounts must be at least 72 hours old. Reports from someone who has reported more than 5 different accounts in 30 days don&rsquo;t count.</li>
-      <li><strong>Strikes:</strong> a reporter whose reports led to bans that were later overturned gets a strike. At 2 strikes their reports no longer count.</li>
-      <li><strong>Ban list:</strong> bans are published as an operator-signed ban list on the network, and the person banned is shown a statement of reasons.</li>
-      <li><strong>Workspace reports</strong> go, sealed, to the workspace owner only. They are limited to 3 a day, and 1 per person a day.</li>
-    </ul>
-
-    <!-- ─────────── Accounts and data ─────────── -->
-    <h3 id="relay-data">Accounts and data</h3>
-    <ul class="facts">
-      <li><strong>The account:</strong> email and password, held by the AltNet account service, shared with AltNet Studio.</li>
-      <li><strong>Sessions:</strong> the app stores a session token and a key made from the password, which locks the copy. That key stays on the computer even if the copy is turned off. The password itself is never stored.</li>
-      <li><strong>Conversations, contacts and keys</strong> live on the user&rsquo;s computer. Messages also leave it in sealed form: they are stored on the network, on other people&rsquo;s computers and ours. Apart from that, and from messages someone chooses to attach to a report, the only copy that leaves it is the locked copy below. PANMOX doesn&rsquo;t store the password that opens it.</li>
-      <li><strong>Notifications</strong> never contain message text.</li>
-      <li><strong>Deleting an account</strong> needs an emailed code, the password, the account&rsquo;s name and a final confirmation. Each step is checked on the server. It removes the account, the Relay server&rsquo;s account record and the locked copy, erases the local data folder, and keeps the @name reserved forever. Moderation logs, reports, older server backups and any <code>.alt</code> sites can stay; the <a href="legal/relay/privacy/">privacy policy</a> lists what.</li>
-      <li><strong>Signing in on another computer:</strong> the app keeps a locked copy of the account on the Relay server: identity keys, contacts and conversations. It is sealed on the user&rsquo;s computer with <strong>AES-256-GCM</strong> under a key from <strong>PBKDF2-SHA256</strong> (600,000 rounds, random salt), refreshed automatically after changes, and at most 8 MB. Signing in elsewhere downloads and unlocks it with the password. One computer at a time: each install has a random device ID, signing in claims the account, and the previous computer signs itself out. Before sending, the new computer catches up each conversation&rsquo;s outgoing chain from the network. Users can turn the copy off (it is deleted), or start fresh with new keys and the same @name.</li>
-      <li><strong>Infrastructure:</strong> one VPS (Oracle Cloud, Frankfurt) runs the seed node, the Relay server (names, reports, bans), the account service and the call relay. Email is sent through Zoho (EU).</li>
-    </ul>
-
-    <figure class="diag">
-      <svg viewBox="0 0 760 210" role="img" aria-label="What runs where: users' computers hold conversations, contacts and keys. One VPS in Frankfurt runs the seed node, the Relay server, the account service and the call relay. Email goes through Zoho in the EU.">
-        <rect class="box hl" x="10" y="30" width="220" height="150" rx="8"/>
-        <text class="t" x="120" y="58" text-anchor="middle">Your computer</text>
-        <text x="120" y="88" text-anchor="middle">conversations</text>
-        <text x="120" y="108" text-anchor="middle">contacts</text>
-        <text x="120" y="128" text-anchor="middle">keys</text>
-        <text class="s" x="120" y="158" text-anchor="middle">session token, never the password</text>
-        <rect class="box op" x="300" y="10" width="300" height="190" rx="8"/>
-        <text class="t" x="450" y="38" text-anchor="middle">VPS &middot; Oracle Cloud, Frankfurt</text>
-        <rect class="box" x="320" y="54" width="125" height="58" rx="6"/><text x="382" y="80" text-anchor="middle">seed node</text><text class="s" x="382" y="98" text-anchor="middle">AltNet DHT</text>
-        <rect class="box" x="455" y="54" width="125" height="58" rx="6"/><text x="517" y="76" text-anchor="middle">Relay server</text><text class="s" x="517" y="92" text-anchor="middle">names, reports, bans,</text><text class="s" x="517" y="105" text-anchor="middle">locked account copies</text>
-        <rect class="box" x="320" y="122" width="125" height="58" rx="6"/><text x="382" y="148" text-anchor="middle">account</text><text class="s" x="382" y="166" text-anchor="middle">service</text>
-        <rect class="box" x="455" y="122" width="125" height="58" rx="6"/><text x="517" y="148" text-anchor="middle">call relay</text><text class="s" x="517" y="166" text-anchor="middle">STUN / TURN</text>
-        <rect class="box" x="650" y="80" width="100" height="50" rx="8"/>
-        <text x="700" y="102" text-anchor="middle">Zoho</text><text class="s" x="700" y="118" text-anchor="middle">email (EU)</text>
-        <path class="ln dash" d="M230 105 L300 105"/>
-        <path class="ln dash" d="M600 105 L650 105"/>
-      </svg>
-      <figcaption>Figure 3 &middot; What runs where</figcaption>
-    </figure>
-
-    <!-- ─────────── The app ─────────── -->
-    <h3 id="relay-app">The app</h3>
-    <ul class="facts">
-      <li>Written in <strong>Go</strong>, with a desktop shell built on <strong>Wails v2</strong>. The interface runs in the system&rsquo;s own web engine: WebView2 on Windows, WebKitGTK 4.1 on Linux, WKWebView on macOS.</li>
-      <li>We put no analytics, third-party scripts or web fonts in it. On Windows, Microsoft&rsquo;s WebView2 component collects diagnostic data for Microsoft.</li>
-      <li>There is a tray icon on Windows. The app starts with the computer through the Run key (Windows), a LaunchAgent (macOS) or XDG autostart (Linux).</li>
-    </ul>
-    <h4>Requirements</h4>
-    <div class="tbl"><table class="ref">
-      <thead><tr><th>System</th><th>Needs</th></tr></thead>
-      <tbody>
-        <tr><td>Windows</td><td>Windows 10 or 11, x64</td></tr>
-        <tr><td>Linux</td><td>x86-64 with glibc 2.34+ and WebKitGTK 4.1 (Ubuntu 22.04+, Debian 12+)</td></tr>
-        <tr><td>macOS</td><td>Planned, not released yet</td></tr>
-      </tbody>
-    </table></div>
-
-    <!-- ─────────── Numbers ─────────── -->
-    <h3 id="relay-numbers">The numbers, in one place</h3>
-    <div class="tbl"><table class="ref">
-      <thead><tr><th>What</th><th>Value</th></tr></thead>
-      <tbody>
-        <tr><td>Messages shown from a stranger before accepting</td><td class="v">3</td></tr>
-        <tr><td>Text per message</td><td class="v">16 KiB</td></tr>
-        <tr><td>Stored piece size</td><td class="v">64 KiB</td></tr>
-        <tr><td>Kademlia lookup parallelism</td><td class="v">&alpha; = 3</td></tr>
-        <tr><td>Watch registration lifetime</td><td class="v">10 min</td></tr>
-        <tr><td>Name record validity</td><td class="v">90 days</td></tr>
-        <tr><td>Group size</td><td class="v">32</td></tr>
-        <tr><td>Workspace and channel size</td><td class="v">50</td></tr>
-        <tr><td>Group call (full mesh)</td><td class="v">8</td></tr>
-        <tr><td>Oldest call offer that still rings</td><td class="v">3 min</td></tr>
-        <tr><td>TURN credential lifetime</td><td class="v">1 h</td></tr>
-        <tr><td>Locked copy: PBKDF2-SHA256 rounds</td><td class="v">600,000</td></tr>
-        <tr><td>Locked copy: maximum size</td><td class="v">8 MB</td></tr>
-        <tr><td>Computers using an account at once</td><td class="v">1</td></tr>
-        <tr><td>Messages a report may include</td><td class="v">10</td></tr>
-        <tr><td>Distinct reporters for an automatic ban</td><td class="v">3 in 30 days</td></tr>
-        <tr><td>Minimum reporter account age</td><td class="v">72 h</td></tr>
-        <tr><td>Accounts a person can report before their reports stop counting</td><td class="v">5 in 30 days</td></tr>
-        <tr><td>Strikes before reports stop counting</td><td class="v">2</td></tr>
-        <tr><td>Workspace reports</td><td class="v">3 a day &middot; 1 per person</td></tr>
-      </tbody>
-    </table></div>
-
-    <!-- ─────────── Known limits ─────────── -->
-    <h3 id="relay-limits">Known limits</h3>
-    <p>Said plainly, so you can judge for yourself.</p>
-    <dl class="limits">
-      <dt>Metadata on a small network</dt>
-      <dd>Message contents are always encrypted, but nodes can see IP addresses and which addresses are active. A node that stores a message record can see the sender&rsquo;s and recipient&rsquo;s IDs and the time. On a small network that picture is richer. Watch registrations can link an IP to the addresses it watches.</dd>
-      <dt>Stored messages and key compromise</dt>
-      <dd>Stored messages are sealed to a long-lived box key, so someone who later gets that key could open stored messages. Box keys don&rsquo;t rotate yet.</dd>
-      <dt>One computer at a time</dt>
-      <dd>An account is in use on one computer at a time (signing in on another moves it there). There is no simultaneous multi-device use yet.</dd>
-      <dt>The locked copy relies on the password</dt>
-      <dd>Someone who steals a copy has to guess the password, which PBKDF2 makes slow but not impossible for a weak one. The account server receives the password at sign-in and doesn&rsquo;t store it, so this lock also relies on that server being honest and secure.</dd>
-      <dt>No calls on Linux yet</dt>
-      <dd>Voice and video calls work only in the Windows version. The Linux version uses the system&rsquo;s own web component (WebKitGTK), which doesn&rsquo;t give the app the calling technology it needs.</dd>
-      <dt>No phone apps yet</dt>
-      <dd>AltNet Relay runs on Windows and Linux. A Mac version is planned.</dd>
-      <dt>Unsigned installers</dt>
-      <dd>The installers aren&rsquo;t code-signed yet.</dd>
-      <dt>Not yet audited</dt>
-      <dd>There has been no independent security audit yet.</dd>
-      <dt>Operator key</dt>
-      <dd>Names and bans depend on the operator&rsquo;s signing key.</dd>
-    </dl>
-
-  </section>
-
-  <section class="p" id="altnet">
-    <h2 class="prod">AltNet</h2>
-    <p class="prod-sum">The network itself: the node software that every AltNet app runs. It stores and serves <code>.alt</code> sites from the computers of the people who use it. <code>.alt</code> is reserved by the IETF (RFC 9476) for names outside the regular DNS, so AltNet names never collide with the normal internet.</p>
-    <div class="prod-meta"><span>Go &middot; standard library + Go crypto only</span><span>GPL-3.0</span><a href="https://github.com/panmauk/AltNet" rel="noopener">Source</a></div>
-    <h3 id="altnet-transport">Identity and transport</h3>
-    <ul class="facts">
-      <li>Every node is an <strong>Ed25519</strong> key pair; its 32-byte node ID is derived from the public key.</li>
-      <li>Peer connections use a hand-rolled, Noise-XK-shaped handshake: each side sends its long-term Ed25519 key, a fresh <strong>X25519</strong> key and a signature over the session. The responder signs both ephemeral keys, binding its reply to that session.</li>
-      <li>After the handshake every frame is <strong>AES-256-GCM</strong>, with a separate key per direction and 12-byte counter nonces, so a replayed or reordered frame fails authentication. Keys come from a fresh X25519 exchange per connection, giving forward secrecy.</li>
-      <li>Frames are capped at about 1 MiB; the handshake times out after 10 s; idle connections send a keep-alive every 30 s; a node accepts up to 1,024 connections by default.</li>
-    </ul>
-
-    <h3 id="altnet-dht">Storage and routing</h3>
-    <ul class="facts">
-      <li>A <strong>Kademlia</strong> distributed hash table: buckets of <strong>K = 20</strong>, lookups with <strong>&alpha; = 3</strong> parallel requests, 5 s per request.</li>
-      <li>Files are split into <strong>64 KiB</strong> chunks addressed by their <strong>SHA-256</strong> hash, so tampering is detectable and identical content is stored once.</li>
-      <li>Each node keeps a persistent on-disk store with a budget (1 GiB by default, at most 64 MiB from any single peer); the least recently used entries are evicted first.</li>
-      <li>Maintenance: stored values are republished every hour, peers are checked every 10 minutes, and bootstrap is retried every 30 s with back-off up to 5 minutes.</li>
-      <li>Nodes behind home routers register with a <strong>relay</strong> so other peers can reach them.</li>
-    </ul>
-
-    <h3 id="altnet-names">Names, revocation and blocking</h3>
-    <ul class="facts">
-      <li>A name is a signed record pointing <code>name &rarr; content root</code>, with a version number that only goes up and a default lifetime of <strong>7 days</strong>. Names are at most 253 characters; clocks may differ by up to 5 minutes.</li>
-      <li><strong>Permissioned naming</strong> is optional: a node configured with trusted registrar keys resolves only names signed by one of them. Empty by default (first writer wins).</li>
-      <li><strong>Signed revocation</strong>: a trusted authority can broadcast a signed <code>dht_revoke</code> that deletes a name’s chunks, and refuses them until the next restart, on online nodes set up to trust that key. Studio nodes trust it. Relay nodes don’t yet. Revocations older than 24 hours, or more than 5 minutes in the future, are rejected.</li>
-      <li>The code can refuse hashes on a <strong>blocklist</strong>. We ship no list of known illegal content. Unless the person running the node adds a list of their own, it fills only from signed delete orders and is empty after a restart.</li>
-      <li>Security of naming and takedowns rests on the authority&rsquo;s private key, not on keeping the code closed.</li>
-    </ul>
-
-    <h3 id="altnet-browsing">Browsing with a normal browser</h3>
-    <ul class="facts">
-      <li>A small <strong>DNS resolver</strong> answers <code>.alt</code> queries and forwards everything else upstream.</li>
-      <li>An <strong>HTTP and HTTPS gateway</strong> serves sites by Host header. HTTPS uses a per-install local certificate authority (ECDSA P-256) that is <strong>name-constrained to <code>.alt</code></strong> (critical <code>PermittedDNSDomains</code>), so it cannot vouch for any other site. The CA is valid for 10 years; site certificates for 395 days.</li>
-      <li>The resolver and the gateway rate-limit each IP address with a token bucket.</li>
-      <li>An authenticated <strong>registrar API</strong> publishes content and registers, updates or revokes names; a JSON <strong>metrics</strong> endpoint reports node status.</li>
-    </ul>
-
-  </section>
-
-  <section class="p" id="studio">
-    <h2 class="prod">AltNet <em>Studio</em></h2>
-    <p class="prod-sum">The desktop app that runs an AltNet node, makes <code>.alt</code> addresses open in your browser, and lets people with an approved name publish sites. Plain-words version: the <a href="studio.html">Studio page</a>.</p>
-    <div class="prod-meta"><span>v1.0.1</span><span>Go 1.23 &middot; Wails v2 &middot; vanilla JS</span><span>Windows &middot; Linux</span><span>GPL-3.0</span><a href="https://github.com/panmauk/AltNet-Studio" rel="noopener">Source</a></div>
-    <h3 id="studio-arch">How it is put together</h3>
-    <ul class="facts">
-      <li>One codebase for Windows and Linux. Operating-system-specific parts live in build-tagged files (for example <code>nrpt_windows.go</code> and <code>nrpt_linux.go</code>); Go compiles only the ones for the target system.</li>
-      <li>Studio starts the <code>altnet</code> node as a supervised child process and talks to it over loopback HTTP: the registrar API, metrics and the gateway.</li>
-      <li>Every install bootstraps from a seed node run by PANMOX (<code>seed.panmox.org</code>), plus any seeds the user adds.</li>
-      <li>The PANMOX naming and revocation keys are built in. Only names the registrar has signed (that is, admin-approved) resolve, and takedowns reach Studio nodes that are online. A node forgets the block when it restarts, and Relay nodes don’t follow takedowns yet.</li>
-      <li>Closing the window hides it; the node keeps running. On Windows, Studio starts with the computer through the <code>Run</code> key. On Linux it has to be opened after login.</li>
-    </ul>
-
-    <h3 id="studio-alt">Making <code>.alt</code> work in your browser</h3>
-    <ul class="facts">
-      <li><strong>Windows:</strong> an NRPT (Name Resolution Policy Table) rule sends every <code>*.alt</code> query to the node&rsquo;s resolver on <code>127.0.0.53:53</code>, which answers <code>127.0.0.1</code>; the local gateway then serves the site. The rule is installed once through an elevated PowerShell (one UAC prompt) and survives reboots.</li>
-      <li><strong>Linux:</strong> <code>127.0.0.53</code> belongs to systemd-resolved, so the node&rsquo;s resolver listens on <code>127.0.0.1:5354</code> and Studio adds <code>/etc/systemd/resolved.conf.d/altnet-alt.conf</code> with <code>Domains=~alt</code>, a routing-only domain: only <code>.alt</code> goes there, every other name resolves as before.</li>
-      <li><strong>HTTPS:</strong> the &ldquo;AltNet Local CA&rdquo; goes into the current user&rsquo;s Root store on Windows (no admin, this user only) and into the system store via <code>update-ca-certificates</code> on Linux, which WebKitGTK honours.</li>
-      <li>On Windows, optional per-site <code>hosts</code> entries give clean URLs; names are checked against DNS characters before anything is written.</li>
-    </ul>
-
-    <h3 id="studio-accounts">Accounts</h3>
-    <ul class="facts">
-      <li>Accounts and domain requests go to a separate account and registration service (not open source) over HTTPS with a bearer token.</li>
-      <li>The token stays in the Go side of the app and never reaches the user interface; the session is kept in the per-user config folder.</li>
-      <li>The same account is used by AltNet Relay.</li>
-    </ul>
-
-    <h4>Requirements</h4>
-    <div class="tbl"><table class="ref">
-      <thead><tr><th>System</th><th>Needs</th></tr></thead>
-      <tbody>
-        <tr><td>Windows</td><td class="v">x86-64</td></tr>
-        <tr><td>Debian / Ubuntu</td><td class="v">x86-64 &middot; GTK 3 + WebKit2GTK 4.1</td></tr>
-      </tbody>
-    </table></div>
-    <dl class="limits">
-      <dt>Linux needs root</dt>
-      <dd>Studio must run as root on Linux: it binds port 80, changes the resolver configuration and installs its CA. It asks through <code>pkexec</code>.</dd>
-      <dt>Chrome and Firefox on Linux</dt>
-      <dd>They keep their own certificate stores, so they don&rsquo;t trust the AltNet CA yet. WebKit-based browsers do.</dd>
-      <dt>No automatic updates</dt>
-      <dd>Version 1.0.1 doesn&rsquo;t update itself; new versions are published on panmox.org.</dd>
-    </dl>
-
-  </section>
 
   <section class="p" id="linuxsimplify">
     <h2 class="prod">Linux<em>Simplify</em></h2>
@@ -738,12 +392,11 @@ footer .ftxt a:hover{color:var(--cyan);border-color:var(--cyan)}
 
 <footer>
   <div class="ftxt">&copy; 2026 Gabriel Wenzel &nbsp;&middot;&nbsp; <a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="legal/operator/">Who runs this</a> &nbsp;&middot;&nbsp; <a href="legal/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="legal/takedown.html">Report content</a> &nbsp;&middot;&nbsp; <a href="legal/">Legal</a> &nbsp;&middot;&nbsp; <a href="legal/licences/">Licences</a></div>
-  <div class="tm">PANMOX, AltNet, AltNet Relay, AltNet Studio, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
+  <div class="tm">PANMOX, LostEngine, NeuralXP, OverByte and LinuxSimplify are names of PANMOX projects. Other names and trademarks belong to their owners.</div>
 </footer>
 
 <script>
 (function(){var btn=document.getElementById('productsBtn');var dd=document.getElementById('productsDropdown');var ov=document.getElementById('dropdownOverlay');btn.addEventListener('click',function(){dd.classList.toggle('show');ov.classList.toggle('show');btn.classList.toggle('open');});ov.addEventListener('click',function(){dd.classList.remove('show');ov.classList.remove('show');btn.classList.remove('open');});})();
 </script>
-<script src="nav-more.js?v=2"></script>
 </body>
 </html>
